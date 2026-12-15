@@ -1,0 +1,16 @@
+{
+  "name": "overlap_docs_smoke_umiacs",
+  "description": "8-run smoke test for overlap_docs: every document x both workloads at its largest setting (n=16, 16K), 8 steps. Checks each document reaches 16K tokens, the general question bank works, and the new edge-token metrics are written. About 3 minutes on one A5000.",
+  "base": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "steps": 8, "temperature": 0.8, "chunk": 2048,
+           "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384, "siblings": 16},
+  "grids": [
+    {"seed": [0], "doc": [null, "data/docs/pride_and_prejudice.txt", "data/docs/origin_of_species.txt",
+                          "data/docs/federalist_papers.txt"],
+     "workload": ["best_of_n"],
+     "question": ["Summarize this document in detail. Cite specific passages, names and details."]},
+    {"seed": [0], "doc": [null, "data/docs/pride_and_prejudice.txt", "data/docs/origin_of_species.txt",
+                          "data/docs/federalist_papers.txt"],
+     "workload": ["many_questions"], "questions_file": ["data/questions/general.txt"]}
+  ],
+  "reference": {"siblings": 16, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384}
+}

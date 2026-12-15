@@ -1,0 +1,22 @@
+
+=== 2026-11-18T18:03:09-05:00  (in-process) /tmp/sibyl_24126999_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model meta-llama/Llama-3.1-8B-Instruct --workload many_questions --siblings 4 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 1024 --seed 0 --prefix-tokens 16384 --tag many_questions_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_af7f0090 --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama/data --doc data/docs/pride_and_prejudice.txt --questions-file data/questions/general.txt --sibling-batch 4 --save-selections
+[18:03:09 +794s] workload many_questions: shared prefix: 16421 tokens, 4 siblings, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [15, 18, 25, 27]
+prefill 5.9s
+[18:03:15 +800s] KV prefix 2.005 GiB -> 8.018 GiB after repeat for 4 siblings (x4.0)
+[18:03:16 +800s] siblings 0-3: step    0 [0s]
+[18:03:24 +809s] siblings 0-3: step   64 [9s]
+[18:03:32 +817s] siblings 0-3: step  127 [17s]
+step    0  distinct=2  jaccard tok=0.517 blk=0.717  union_factor=1.31 (of 4; 1.31 w/o edges)  implied_o=0.898  mass@k=0.918
+step   16  distinct=4  jaccard tok=0.302 blk=0.581  union_factor=1.50 (of 4; 1.51 w/o edges)  implied_o=0.833  mass@k=0.906
+step   32  distinct=4  jaccard tok=0.230 blk=0.562  union_factor=1.50 (of 4; 1.51 w/o edges)  implied_o=0.833  mass@k=0.908
+step   48  distinct=4  jaccard tok=0.175 blk=0.514  union_factor=1.60 (of 4; 1.61 w/o edges)  implied_o=0.801  mass@k=0.923
+step   64  distinct=4  jaccard tok=0.190 blk=0.505  union_factor=1.63 (of 4; 1.64 w/o edges)  implied_o=0.791  mass@k=0.905
+step   80  distinct=4  jaccard tok=0.165 blk=0.489  union_factor=1.64 (of 4; 1.65 w/o edges)  implied_o=0.788  mass@k=0.898
+step   96  distinct=4  jaccard tok=0.189 blk=0.501  union_factor=1.63 (of 4; 1.65 w/o edges)  implied_o=0.789  mass@k=0.907
+step  112  distinct=4  jaccard tok=0.189 blk=0.492  union_factor=1.67 (of 4; 1.68 w/o edges)  implied_o=0.777  mass@k=0.895
+step  127  distinct=4  jaccard tok=0.198 blk=0.537  union_factor=1.56 (of 4; 1.57 w/o edges)  implied_o=0.814  mass@k=0.894
+[18:03:38 +823s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=14.965 prefill_s=5.89 kv_prefix_gib=2.005 sibling_batch=4 kv_after_repeat_gib=8.018 kv_copy_factor=4.0 repeat_alloc_gib=6.014 decode_s=17.09 decode_ms_per_step=133.6 run_s=29.27 peak_alloc_gib=24.538 peak_reserved_gib=38.277 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama/data/overlap_many_questions_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_af7f0090_selections.pt
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama/data/overlap_many_questions_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_af7f0090.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama/data/overlap_many_questions_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_af7f0090.png

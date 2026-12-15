@@ -1,0 +1,18 @@
+{
+ "base": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "prefix_tokens": 4096,
+  "siblings": 4,
+  "doc": "data/docs/pride_and_prejudice.txt",
+  "outdir": "results/sparse_decode/smoke"
+ },
+ "runs": [
+  {
+   "task": "needle"
+  },
+  {
+   "task": "fidelity",
+   "steps": 16
+  }
+ ]
+}

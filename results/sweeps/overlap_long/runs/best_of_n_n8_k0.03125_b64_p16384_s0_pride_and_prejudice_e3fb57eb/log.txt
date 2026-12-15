@@ -1,0 +1,97 @@
+
+=== 2026-11-16T22:39:37-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 8 --steps 1024 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag best_of_n_n8_k0.03125_b64_p16384_s0_pride_and_prejudice_e3fb57eb --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_long/data --doc data/docs/pride_and_prejudice.txt --question Summarize this document in detail. Cite specific passages, names and details.
+--- Logging error ---
+Traceback (most recent call last):
+  File "/opt/local/stow/Python3-3.11.11/lib/python3.11/logging/__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/run_sweep.py", line 58, in <module>
+    sys.exit(main())
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/run_sweep.py", line 51, in main
+    c = run_sweep(spec, a.root, executor=executor, max_attempts=a.max_attempts, force=a.force, only=a.only,
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/../sibylkv_exp/runner.py", line 289, in run_sweep
+    rc = executor(cmd, paths.log(cfg.run_id), timeout)
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/../sibylkv_exp/runner.py", line 171, in __call__
+    self._load_main()(argv, models=self.models)
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py", line 137, in main
+    doc_ids = tok(load_document(a.doc), add_special_tokens=False).input_ids[: a.prefix_tokens]
+  File "/fs/classhomes/vpuranam/.venvs/sibylkv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2543, in __call__
+    encodings = self._encode_plus(
+  File "/fs/classhomes/vpuranam/.venvs/sibylkv/lib/python3.11/site-packages/transformers/tokenization_utils_tokenizers.py", line 1127, in _encode_plus
+    self._eventual_warn_about_too_long_sequence(input_ids, max_length, verbose)
+  File "/fs/classhomes/vpuranam/.venvs/sibylkv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2993, in _eventual_warn_about_too_long_sequence
+    logger.warning(
+Message: 'Token indices sequence length is longer than the specified maximum sequence length for this model (171750 > 131072). Running this sequence through the model will result in indexing errors'
+Arguments: ()
+[22:39:38 +366s] workload best_of_n: shared prefix: 16437 tokens, 8 siblings, top-k 512 (3.1%), block 64
+prefill 3.7s
+[22:39:41 +370s] KV prefix 0.439 GiB -> 3.511 GiB after repeat for 8 siblings (x8.0)
+step    0  distinct=5  jaccard tok=0.621 blk=0.725  union_factor=1.57 (of 8; 1.58 w/o edges)  implied_o=0.919  mass@k=0.905  [0s]
+step   16  distinct=8  jaccard tok=0.360 blk=0.556  union_factor=1.83 (of 8; 1.85 w/o edges)  implied_o=0.881  mass@k=0.866  [3s]
+step   32  distinct=8  jaccard tok=0.316 blk=0.532  union_factor=1.93 (of 8; 1.95 w/o edges)  implied_o=0.867  mass@k=0.874  [6s]
+step   48  distinct=8  jaccard tok=0.230 blk=0.481  union_factor=1.93 (of 8; 1.94 w/o edges)  implied_o=0.868  mass@k=0.842  [9s]
+step   64  distinct=8  jaccard tok=0.247 blk=0.500  union_factor=1.90 (of 8; 1.91 w/o edges)  implied_o=0.872  mass@k=0.822  [12s]
+step   80  distinct=8  jaccard tok=0.239 blk=0.503  union_factor=1.88 (of 8; 1.89 w/o edges)  implied_o=0.875  mass@k=0.809  [14s]
+step   96  distinct=8  jaccard tok=0.240 blk=0.529  union_factor=1.81 (of 8; 1.82 w/o edges)  implied_o=0.885  mass@k=0.800  [17s]
+step  112  distinct=8  jaccard tok=0.255 blk=0.539  union_factor=1.75 (of 8; 1.76 w/o edges)  implied_o=0.893  mass@k=0.806  [20s]
+step  128  distinct=8  jaccard tok=0.212 blk=0.509  union_factor=1.86 (of 8; 1.88 w/o edges)  implied_o=0.877  mass@k=0.807  [23s]
+step  144  distinct=8  jaccard tok=0.219 blk=0.500  union_factor=1.89 (of 8; 1.90 w/o edges)  implied_o=0.873  mass@k=0.800  [26s]
+step  160  distinct=8  jaccard tok=0.216 blk=0.482  union_factor=1.92 (of 8; 1.94 w/o edges)  implied_o=0.868  mass@k=0.824  [29s]
+step  176  distinct=8  jaccard tok=0.205 blk=0.461  union_factor=2.01 (of 8; 2.03 w/o edges)  implied_o=0.856  mass@k=0.790  [32s]
+step  192  distinct=8  jaccard tok=0.196 blk=0.455  union_factor=1.94 (of 8; 1.96 w/o edges)  implied_o=0.865  mass@k=0.804  [35s]
+step  208  distinct=8  jaccard tok=0.213 blk=0.460  union_factor=1.99 (of 8; 2.01 w/o edges)  implied_o=0.859  mass@k=0.817  [38s]
+step  224  distinct=8  jaccard tok=0.201 blk=0.468  union_factor=1.94 (of 8; 1.96 w/o edges)  implied_o=0.865  mass@k=0.808  [40s]
+step  240  distinct=8  jaccard tok=0.205 blk=0.453  union_factor=2.00 (of 8; 2.02 w/o edges)  implied_o=0.856  mass@k=0.813  [43s]
+step  256  distinct=8  jaccard tok=0.254 blk=0.484  union_factor=1.98 (of 8; 2.00 w/o edges)  implied_o=0.860  mass@k=0.839  [46s]
+step  272  distinct=8  jaccard tok=0.208 blk=0.473  union_factor=1.94 (of 8; 1.95 w/o edges)  implied_o=0.866  mass@k=0.811  [49s]
+step  288  distinct=8  jaccard tok=0.196 blk=0.475  union_factor=1.91 (of 8; 1.92 w/o edges)  implied_o=0.871  mass@k=0.831  [52s]
+step  304  distinct=8  jaccard tok=0.212 blk=0.474  union_factor=1.95 (of 8; 1.97 w/o edges)  implied_o=0.864  mass@k=0.828  [55s]
+step  320  distinct=8  jaccard tok=0.207 blk=0.475  union_factor=1.92 (of 8; 1.94 w/o edges)  implied_o=0.868  mass@k=0.827  [58s]
+step  336  distinct=8  jaccard tok=0.225 blk=0.481  union_factor=1.96 (of 8; 1.97 w/o edges)  implied_o=0.864  mass@k=0.843  [61s]
+step  352  distinct=8  jaccard tok=0.256 blk=0.518  union_factor=1.86 (of 8; 1.88 w/o edges)  implied_o=0.877  mass@k=0.847  [64s]
+step  368  distinct=8  jaccard tok=0.266 blk=0.528  union_factor=1.89 (of 8; 1.90 w/o edges)  implied_o=0.873  mass@k=0.856  [67s]
+step  384  distinct=8  jaccard tok=0.233 blk=0.501  union_factor=1.94 (of 8; 1.96 w/o edges)  implied_o=0.865  mass@k=0.851  [69s]
+step  400  distinct=8  jaccard tok=0.248 blk=0.536  union_factor=1.83 (of 8; 1.85 w/o edges)  implied_o=0.881  mass@k=0.846  [72s]
+step  416  distinct=8  jaccard tok=0.217 blk=0.499  union_factor=1.93 (of 8; 1.95 w/o edges)  implied_o=0.867  mass@k=0.855  [75s]
+step  432  distinct=8  jaccard tok=0.288 blk=0.545  union_factor=1.82 (of 8; 1.84 w/o edges)  implied_o=0.882  mass@k=0.862  [78s]
+step  448  distinct=8  jaccard tok=0.256 blk=0.534  union_factor=1.86 (of 8; 1.88 w/o edges)  implied_o=0.877  mass@k=0.850  [81s]
+step  464  distinct=8  jaccard tok=0.293 blk=0.555  union_factor=1.83 (of 8; 1.84 w/o edges)  implied_o=0.882  mass@k=0.866  [84s]
+step  480  distinct=8  jaccard tok=0.264 blk=0.518  union_factor=1.93 (of 8; 1.95 w/o edges)  implied_o=0.867  mass@k=0.856  [87s]
+step  496  distinct=8  jaccard tok=0.253 blk=0.517  union_factor=1.93 (of 8; 1.95 w/o edges)  implied_o=0.867  mass@k=0.868  [90s]
+step  512  distinct=8  jaccard tok=0.275 blk=0.541  union_factor=1.84 (of 8; 1.85 w/o edges)  implied_o=0.881  mass@k=0.870  [93s]
+step  528  distinct=8  jaccard tok=0.257 blk=0.508  union_factor=1.93 (of 8; 1.95 w/o edges)  implied_o=0.867  mass@k=0.860  [96s]
+step  544  distinct=8  jaccard tok=0.215 blk=0.502  union_factor=1.90 (of 8; 1.92 w/o edges)  implied_o=0.871  mass@k=0.860  [99s]
+step  560  distinct=8  jaccard tok=0.232 blk=0.510  union_factor=1.89 (of 8; 1.90 w/o edges)  implied_o=0.873  mass@k=0.851  [102s]
+step  576  distinct=8  jaccard tok=0.218 blk=0.495  union_factor=1.93 (of 8; 1.95 w/o edges)  implied_o=0.867  mass@k=0.856  [105s]
+step  592  distinct=8  jaccard tok=0.230 blk=0.495  union_factor=1.96 (of 8; 1.97 w/o edges)  implied_o=0.863  mass@k=0.849  [107s]
+step  608  distinct=8  jaccard tok=0.200 blk=0.480  union_factor=1.95 (of 8; 1.97 w/o edges)  implied_o=0.864  mass@k=0.837  [110s]
+step  624  distinct=8  jaccard tok=0.247 blk=0.520  union_factor=1.90 (of 8; 1.92 w/o edges)  implied_o=0.871  mass@k=0.860  [113s]
+step  640  distinct=8  jaccard tok=0.211 blk=0.491  union_factor=1.96 (of 8; 1.97 w/o edges)  implied_o=0.864  mass@k=0.847  [116s]
+step  656  distinct=8  jaccard tok=0.203 blk=0.490  union_factor=1.92 (of 8; 1.94 w/o edges)  implied_o=0.868  mass@k=0.851  [119s]
+step  672  distinct=8  jaccard tok=0.245 blk=0.517  union_factor=1.89 (of 8; 1.91 w/o edges)  implied_o=0.872  mass@k=0.860  [122s]
+step  688  distinct=8  jaccard tok=0.273 blk=0.540  union_factor=1.82 (of 8; 1.84 w/o edges)  implied_o=0.883  mass@k=0.865  [125s]
+step  704  distinct=8  jaccard tok=0.245 blk=0.516  union_factor=1.92 (of 8; 1.94 w/o edges)  implied_o=0.869  mass@k=0.863  [128s]
+step  720  distinct=8  jaccard tok=0.263 blk=0.539  union_factor=1.83 (of 8; 1.85 w/o edges)  implied_o=0.881  mass@k=0.855  [131s]
+step  736  distinct=8  jaccard tok=0.260 blk=0.535  union_factor=1.83 (of 8; 1.85 w/o edges)  implied_o=0.881  mass@k=0.859  [134s]
+step  752  distinct=8  jaccard tok=0.238 blk=0.515  union_factor=1.88 (of 8; 1.90 w/o edges)  implied_o=0.874  mass@k=0.858  [137s]
+step  768  distinct=8  jaccard tok=0.227 blk=0.510  union_factor=1.91 (of 8; 1.93 w/o edges)  implied_o=0.870  mass@k=0.857  [140s]
+step  784  distinct=8  jaccard tok=0.231 blk=0.527  union_factor=1.84 (of 8; 1.85 w/o edges)  implied_o=0.880  mass@k=0.853  [143s]
+step  800  distinct=8  jaccard tok=0.238 blk=0.529  union_factor=1.84 (of 8; 1.85 w/o edges)  implied_o=0.880  mass@k=0.862  [146s]
+step  816  distinct=8  jaccard tok=0.263 blk=0.535  union_factor=1.85 (of 8; 1.86 w/o edges)  implied_o=0.879  mass@k=0.860  [149s]
+step  832  distinct=8  jaccard tok=0.284 blk=0.564  union_factor=1.75 (of 8; 1.77 w/o edges)  implied_o=0.893  mass@k=0.863  [152s]
+step  848  distinct=8  jaccard tok=0.262 blk=0.535  union_factor=1.85 (of 8; 1.87 w/o edges)  implied_o=0.878  mass@k=0.853  [155s]
+step  864  distinct=8  jaccard tok=0.258 blk=0.528  union_factor=1.88 (of 8; 1.90 w/o edges)  implied_o=0.874  mass@k=0.852  [158s]
+step  880  distinct=8  jaccard tok=0.217 blk=0.507  union_factor=1.91 (of 8; 1.93 w/o edges)  implied_o=0.869  mass@k=0.852  [161s]
+step  896  distinct=8  jaccard tok=0.223 blk=0.511  union_factor=1.91 (of 8; 1.93 w/o edges)  implied_o=0.870  mass@k=0.847  [164s]
+step  912  distinct=8  jaccard tok=0.244 blk=0.523  union_factor=1.88 (of 8; 1.90 w/o edges)  implied_o=0.874  mass@k=0.857  [167s]
+step  928  distinct=8  jaccard tok=0.217 blk=0.513  union_factor=1.88 (of 8; 1.90 w/o edges)  implied_o=0.874  mass@k=0.849  [170s]
+step  944  distinct=8  jaccard tok=0.200 blk=0.497  union_factor=1.93 (of 8; 1.94 w/o edges)  implied_o=0.868  mass@k=0.851  [172s]
+step  960  distinct=8  jaccard tok=0.224 blk=0.516  union_factor=1.85 (of 8; 1.87 w/o edges)  implied_o=0.878  mass@k=0.849  [175s]
+step  976  distinct=8  jaccard tok=0.266 blk=0.544  union_factor=1.82 (of 8; 1.83 w/o edges)  implied_o=0.883  mass@k=0.847  [178s]
+step  992  distinct=8  jaccard tok=0.262 blk=0.541  union_factor=1.83 (of 8; 1.84 w/o edges)  implied_o=0.882  mass@k=0.856  [181s]
+step 1008  distinct=8  jaccard tok=0.224 blk=0.520  union_factor=1.85 (of 8; 1.87 w/o edges)  implied_o=0.878  mass@k=0.852  [184s]
+step 1023  distinct=8  jaccard tok=0.250 blk=0.533  union_factor=1.84 (of 8; 1.85 w/o edges)  implied_o=0.881  mass@k=0.848  [187s]
+[22:42:48 +557s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.66 kv_prefix_gib=0.439 kv_after_repeat_gib=3.511 kv_copy_factor=8.0 repeat_alloc_gib=3.071 decode_s=187.24 decode_ms_per_step=182.9 run_s=191.47 peak_alloc_gib=7.834 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_long/data/overlap_best_of_n_n8_k0.03125_b64_p16384_s0_pride_and_prejudice_e3fb57eb.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_long/data/overlap_best_of_n_n8_k0.03125_b64_p16384_s0_pride_and_prejudice_e3fb57eb.png

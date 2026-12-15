@@ -1,0 +1,30 @@
+
+=== 2026-11-18T12:34:57-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 64 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag many_questions_n64_k0.03125_b64_p16384_s0_57badf6e --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_groups/data --questions-file data/questions/general64.txt --sibling-batch 16
+[12:34:59 +970s] workload many_questions: shared prefix: 16415 tokens, 64 siblings in batches of 16, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [19, 13, 20, 15, 16, 14, 18, 20, 16, 14, 17, 17, 25, 16, 17, 18, 18, 18, 18, 18, 27, 17, 17, 18, 20, 14, 17, 15, 18, 15, 19, 15, 13, 13, 21, 21, 15, 15, 19, 16, 14, 15, 17, 18, 18, 14, 17, 15, 21, 16, 22, 18, 13, 16, 16, 17, 13, 20, 17, 23, 16, 15, 14, 18]
+prefill 3.7s
+[12:35:03 +974s] KV prefix 0.438 GiB -> 7.013 GiB after repeat for 16 siblings (x16.0)
+[12:35:04 +974s] siblings 0-15: step    0 [0s]
+[12:35:21 +991s] siblings 0-15: step   64 [17s]
+[12:35:37 +1008s] siblings 0-15: step  127 [34s]
+[12:35:38 +1009s] siblings 16-31: step    0 [0s]
+[12:35:55 +1025s] siblings 16-31: step   64 [17s]
+[12:36:12 +1042s] siblings 16-31: step  127 [34s]
+[12:36:12 +1043s] siblings 32-47: step    0 [0s]
+[12:36:29 +1060s] siblings 32-47: step   64 [17s]
+[12:36:46 +1077s] siblings 32-47: step  127 [34s]
+[12:36:47 +1077s] siblings 48-63: step    0 [0s]
+[12:37:04 +1094s] siblings 48-63: step   64 [17s]
+[12:37:20 +1111s] siblings 48-63: step  127 [34s]
+step    0  distinct=18  jaccard tok=0.541 blk=0.679  union_factor=1.93 (of 64; 1.95 w/o edges)  implied_o=0.985  mass@k=0.889
+step   16  distinct=64  jaccard tok=0.334 blk=0.554  union_factor=2.28 (of 64; 2.31 w/o edges)  implied_o=0.980  mass@k=0.866
+step   32  distinct=64  jaccard tok=0.283 blk=0.519  union_factor=2.36 (of 64; 2.38 w/o edges)  implied_o=0.978  mass@k=0.853
+step   48  distinct=64  jaccard tok=0.273 blk=0.515  union_factor=2.36 (of 64; 2.39 w/o edges)  implied_o=0.978  mass@k=0.845
+step   64  distinct=64  jaccard tok=0.267 blk=0.504  union_factor=2.41 (of 64; 2.44 w/o edges)  implied_o=0.978  mass@k=0.843
+step   80  distinct=64  jaccard tok=0.255 blk=0.506  union_factor=2.33 (of 64; 2.36 w/o edges)  implied_o=0.979  mass@k=0.835
+step   96  distinct=64  jaccard tok=0.249 blk=0.497  union_factor=2.36 (of 64; 2.39 w/o edges)  implied_o=0.978  mass@k=0.834
+step  112  distinct=64  jaccard tok=0.253 blk=0.505  union_factor=2.35 (of 64; 2.38 w/o edges)  implied_o=0.979  mass@k=0.837
+step  127  distinct=64  jaccard tok=0.251 blk=0.504  union_factor=2.37 (of 64; 2.40 w/o edges)  implied_o=0.978  mass@k=0.835
+[12:37:27 +1117s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.66 kv_prefix_gib=0.438 sibling_batch=16 kv_after_repeat_gib=7.013 kv_copy_factor=16.0 repeat_alloc_gib=7.013 decode_s=137.45 decode_ms_per_step=1073.8 run_s=150.01 peak_alloc_gib=12.664 peak_reserved_gib=18.223 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_groups/data/overlap_many_questions_n64_k0.03125_b64_p16384_s0_57badf6e.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_groups/data/overlap_many_questions_n64_k0.03125_b64_p16384_s0_57badf6e.png

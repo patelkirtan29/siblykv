@@ -1,0 +1,26 @@
+{
+ "adopted": true,
+ "attempts": 0,
+ "config": {
+  "block_size": 64,
+  "chunk": 2048,
+  "doc": null,
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "prefix_tokens": 16384,
+  "question": null,
+  "questions_file": null,
+  "seed": 0,
+  "siblings": 8,
+  "steps": 128,
+  "temperature": 0.8,
+  "topk_ratio": 0.03125,
+  "workload": "best_of_n"
+ },
+ "finished_at": "2026-11-16T13:40:10-05:00",
+ "outputs": {
+  "csv": "/fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data/overlap_best_of_n_n8_k0.03125_b64_p16384_s0_491f876a.csv",
+  "samples": "/fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data/overlap_best_of_n_n8_k0.03125_b64_p16384_s0_491f876a_samples.json"
+ },
+ "run_id": "best_of_n_n8_k0.03125_b64_p16384_s0_491f876a",
+ "state": "done"
+}

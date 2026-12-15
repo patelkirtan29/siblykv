@@ -1,0 +1,18 @@
+
+=== 2026-11-13T22:52:49-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 16 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 2 --prefix-tokens 16384 --tag many_questions_n16_k0.03125_b64_p16384_s2_b663842c --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data
+[22:52:50 +604s] workload many_questions: shared prefix: 16415 tokens, 16 siblings, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [14, 13, 17, 15, 15, 18, 21, 19, 14, 17, 16, 18, 16, 19, 20, 19]
+prefill 3.6s
+[22:52:54 +608s] KV prefix 0.438 GiB -> 7.013 GiB after repeat for 16 siblings (x16.0)
+step    0  distinct=9  jaccard tok=0.543 blk=0.680  union_factor=1.69 (of 16)  implied_o=0.954  mass@k=0.893  [0s]
+step   16  distinct=16  jaccard tok=0.326 blk=0.565  union_factor=1.98 (of 16)  implied_o=0.935  mass@k=0.851  [5s]
+step   32  distinct=16  jaccard tok=0.276 blk=0.518  union_factor=2.12 (of 16)  implied_o=0.925  mass@k=0.836  [9s]
+step   48  distinct=16  jaccard tok=0.248 blk=0.520  union_factor=2.05 (of 16)  implied_o=0.930  mass@k=0.824  [14s]
+step   64  distinct=16  jaccard tok=0.232 blk=0.504  union_factor=2.07 (of 16)  implied_o=0.928  mass@k=0.822  [18s]
+step   80  distinct=16  jaccard tok=0.239 blk=0.496  union_factor=2.11 (of 16)  implied_o=0.926  mass@k=0.834  [23s]
+step   96  distinct=16  jaccard tok=0.230 blk=0.488  union_factor=2.16 (of 16)  implied_o=0.923  mass@k=0.842  [27s]
+step  112  distinct=16  jaccard tok=0.235 blk=0.493  union_factor=2.11 (of 16)  implied_o=0.926  mass@k=0.838  [32s]
+step  127  distinct=16  jaccard tok=0.240 blk=0.486  union_factor=2.15 (of 16)  implied_o=0.923  mass@k=0.839  [36s]
+[22:53:30 +644s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.65 kv_prefix_gib=0.438 kv_after_repeat_gib=7.013 kv_copy_factor=16.0 repeat_alloc_gib=6.573 decode_s=35.9 decode_ms_per_step=280.4 run_s=40.8 peak_alloc_gib=12.046 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data/overlap_many_questions_n16_k0.03125_b64_p16384_s2_b663842c.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data/overlap_many_questions_n16_k0.03125_b64_p16384_s2_b663842c.png

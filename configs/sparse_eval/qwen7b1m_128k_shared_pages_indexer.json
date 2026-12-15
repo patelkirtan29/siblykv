@@ -1,0 +1,35 @@
+{
+ "base": {
+  "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+  "prefix_tokens": 131072,
+  "doc": "data/docs/pride_and_prejudice.txt",
+  "topk_ratios": [
+   0.03125,
+   0.015625
+  ],
+  "block_sizes": [
+   64,
+   16
+  ],
+  "modes": [
+   "dense",
+   "shared_blk"
+  ],
+  "outdir": "results/sparse_decode/qwen7b1m_128k_shared_pages_indexer",
+  "device_map": "auto",
+  "share_bonuses": [
+   0.1
+  ],
+  "selector": "indexer",
+  "indexer_ckpt": "~/sibylkv-ckpt/indexer_Qwen2.5-7B-Instruct-1M.pt"
+ },
+ "runs": [
+  {
+   "task": "fidelity",
+   "siblings": 32,
+   "steps": 128,
+   "seed": 0,
+   "save_pages": true
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "overlap_smoke",
+  "description": "Tiny end-to-end check for the GPU machine: both workloads, 4K prefix, 8 steps (~minutes).",
+  "base": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "steps": 8, "temperature": 0.8},
+  "grid": {"seed": [0], "workload": ["best_of_n", "many_questions"], "siblings": [2, 4],
+           "prefix_tokens": [4096]},
+  "reference": {"siblings": 4, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 4096}
+}

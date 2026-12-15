@@ -1,0 +1,3 @@
+
+=== 2026-11-11T03:10:50-05:00  /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 4 --steps 8 --topk 128 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 4096 --tag best_of_n_n4_k0.03125_b64_p4096_s0_a651de41 --outdir results/sweeps/overlap_smoke/data
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

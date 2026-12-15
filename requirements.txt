@@ -1,0 +1,5 @@
+torch>=2.4
+transformers>=5.20,<6
+accelerate
+matplotlib
+pytest

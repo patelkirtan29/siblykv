@@ -1,0 +1,101 @@
+{
+ "base": {
+  "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+  "prefix_tokens": 65536,
+  "doc": "data/docs/pride_and_prejudice.txt",
+  "topk_ratios": [
+   0.03125
+  ],
+  "block_sizes": [
+   64
+  ],
+  "outdir": "results/sparse_decode/quant3_64k",
+  "needle_style": "hard",
+  "answer_tokens": 24,
+  "selector": "indexer",
+  "indexer_ckpt": "~/sibylkv-ckpt/indexer_Qwen2.5-7B-Instruct-1M_long.pt",
+  "modes": [
+   "dense",
+   "topk_blk",
+   "union_blk"
+  ]
+ },
+ "runs": [
+  {
+   "kv_precision": "fp8",
+   "kv_skip_layers": [
+    0,
+    1,
+    27
+   ],
+   "task": "needle",
+   "siblings": 32,
+   "seed": 0
+  },
+  {
+   "kv_precision": "fp8",
+   "kv_skip_layers": [
+    0,
+    1,
+    27
+   ],
+   "task": "fidelity",
+   "siblings": 8,
+   "steps": 128,
+   "seed": 0
+  },
+  {
+   "kv_precision": "int4_kc",
+   "kv_skip_layers": [
+    0,
+    1,
+    27
+   ],
+   "task": "needle",
+   "siblings": 32,
+   "seed": 0
+  },
+  {
+   "kv_precision": "int4_kc",
+   "kv_skip_layers": [
+    0,
+    1,
+    27
+   ],
+   "task": "fidelity",
+   "siblings": 8,
+   "steps": 128,
+   "seed": 0
+  },
+  {
+   "kv_precision": "fp8",
+   "kv_keep_keys": true,
+   "task": "needle",
+   "siblings": 32,
+   "seed": 0
+  },
+  {
+   "kv_precision": "fp8",
+   "kv_keep_keys": true,
+   "task": "fidelity",
+   "siblings": 8,
+   "steps": 128,
+   "seed": 0
+  },
+  {
+   "kv_precision": "int4_kc",
+   "kv_keep_keys": true,
+   "task": "needle",
+   "siblings": 32,
+   "seed": 0
+  },
+  {
+   "kv_precision": "int4_kc",
+   "kv_keep_keys": true,
+   "task": "fidelity",
+   "siblings": 8,
+   "steps": 128,
+   "seed": 0
+  }
+ ]
+}

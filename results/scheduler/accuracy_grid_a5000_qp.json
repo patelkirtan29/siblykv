@@ -1,0 +1,206 @@
+{
+ "65536": {
+  "bf16": {
+   "needle": 0.9479166666666666,
+   "needle_drop": 0.0,
+   "top1": 0.947265625,
+   "kl": 0.036090146750211716,
+   "seeds": 3,
+   "fidelity_seeds": 2,
+   "needle_by_seed": {
+    "0": 0.96875,
+    "1": 0.90625,
+    "2": 0.96875
+   },
+   "drop_seeds": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "131072": {
+  "bf16": {
+   "needle": 0.953125,
+   "needle_drop": 0.0,
+   "top1": 0.9638671875,
+   "kl": 0.008477695286273956,
+   "seeds": 2,
+   "fidelity_seeds": 1,
+   "needle_by_seed": {
+    "0": 0.96875,
+    "1": 0.9375
+   },
+   "drop_seeds": [
+    0,
+    1
+   ]
+  },
+  "fp8": {
+   "needle": 0.953125,
+   "needle_drop": 0.0,
+   "top1": 0.962890625,
+   "kl": 0.011550700291991234,
+   "seeds": 2,
+   "fidelity_seeds": 1,
+   "needle_by_seed": {
+    "0": 0.96875,
+    "1": 0.9375
+   },
+   "drop_seeds": [
+    0,
+    1
+   ]
+  },
+  "int4_kc": {
+   "needle": 0.90625,
+   "needle_drop": 4.6875,
+   "top1": 0.9453125,
+   "kl": 0.018381968140602112,
+   "seeds": 2,
+   "fidelity_seeds": 1,
+   "needle_by_seed": {
+    "0": 0.96875,
+    "1": 0.84375
+   },
+   "drop_seeds": [
+    0,
+    1
+   ]
+  }
+ },
+ "262144": {
+  "bf16": {
+   "needle": 0.984375,
+   "needle_drop": 0.0,
+   "top1": 0.931640625,
+   "kl": 0.028235258534550667,
+   "seeds": 2,
+   "fidelity_seeds": 1,
+   "needle_by_seed": {
+    "0": 0.96875,
+    "1": 1.0
+   },
+   "drop_seeds": [
+    0,
+    1
+   ]
+  },
+  "fp8": {
+   "needle": 0.984375,
+   "needle_drop": 0.0,
+   "top1": 0.935546875,
+   "kl": 0.031122328713536263,
+   "seeds": 2,
+   "fidelity_seeds": 1,
+   "needle_by_seed": {
+    "0": 0.96875,
+    "1": 1.0
+   },
+   "drop_seeds": [
+    0,
+    1
+   ]
+  },
+  "int4_kc": {
+   "needle": 0.9375,
+   "needle_drop": 4.6875,
+   "top1": 0.923828125,
+   "kl": 0.024643845856189728,
+   "seeds": 2,
+   "fidelity_seeds": 1,
+   "needle_by_seed": {
+    "0": 0.90625,
+    "1": 0.96875
+   },
+   "drop_seeds": [
+    0,
+    1
+   ]
+  }
+ },
+ "_meta": {
+  "mode": "topk_blk",
+  "k": 0.03125,
+  "page": 64,
+  "selector": "indexer",
+  "indexer_ckpt": "indexer_Qwen2.5-7B-Instruct-1M_long.pt",
+  "model": "Qwen2.5-7B-Instruct-1M",
+  "skip_layers": [
+   0,
+   1,
+   27
+  ],
+  "kv_store": "real",
+  "kv_prefill": "quant",
+  "inputs": [
+   "results/sparse_decode"
+  ],
+  "needle_drop": "100 * (bf16 - precision) needle accuracy, points, on drop_seeds (seeds shared with bf16)"
+ },
+ "_sources": {
+  "65536": {
+   "bf16": [
+    "results/sparse_decode/qwen7b1m_64k_indexer_long/fidelity_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p65536_n8_s0_ffc51ba9.json",
+    "results/sparse_decode/qwen7b1m_64k_indexer_long/fidelity_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p65536_n8_s1_dbdf7ea0.json",
+    "results/sparse_decode/qwen7b1m_64k_indexer_long/needle_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p65536_n32_s0_e8fed73b.json",
+    "results/sparse_decode/qwen7b1m_64k_indexer_long/needle_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p65536_n32_s1_262f171e.json",
+    "results/sparse_decode/qwen7b1m_64k_indexer_long/needle_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p65536_n32_s2_82ee7399.json"
+   ]
+  },
+  "131072": {
+   "bf16": [
+    "results/sparse_decode/qwen7b1m_128k_indexer_long/fidelity_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p131072_n8_s0_1ca04449.json",
+    "results/sparse_decode/qwen7b1m_128k_indexer_long/needle_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p131072_n32_s0_c21a61eb.json",
+    "results/sparse_decode/qwen7b1m_128k_indexer_long/needle_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p131072_n32_s1_4028c9f9.json"
+   ],
+   "fp8": [
+    "results/sparse_decode/acc_grid_128k_qp/fidelity_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p131072_n8_s0_b599c77f.json",
+    "results/sparse_decode/acc_grid_128k_qp/needle_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p131072_n32_s0_f9a68e79.json",
+    "results/sparse_decode/acc_grid_128k_qp/needle_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p131072_n32_s1_b3df5a78.json"
+   ],
+   "int4_kc": [
+    "results/sparse_decode/acc_grid_128k_qp/fidelity_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p131072_n8_s0_ead0d0e5.json",
+    "results/sparse_decode/acc_grid_128k_qp/needle_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p131072_n32_s0_1635e47a.json",
+    "results/sparse_decode/acc_grid_128k_qp/needle_Qwen2.5-7B-Instruct-1M_pride_and_prejudice_p131072_n32_s1_88a983f4.json"
+   ]
+  },
+  "262144": {
+   "bf16": [
+    "results/sparse_decode/acc_grid_256k/fidelity_Qwen2.5-7B-Instruct-1M_war_and_peace_p260000_n8_s0_3effb9ce.json",
+    "results/sparse_decode/acc_grid_256k/needle_Qwen2.5-7B-Instruct-1M_war_and_peace_p260000_n32_s0_27475d0c.json",
+    "results/sparse_decode/acc_grid_256k/needle_Qwen2.5-7B-Instruct-1M_war_and_peace_p260000_n32_s1_d1df3ec6.json"
+   ],
+   "fp8": [
+    "results/sparse_decode/acc_grid_256k_qp/fidelity_Qwen2.5-7B-Instruct-1M_war_and_peace_p260000_n8_s0_7e8e50c8.json",
+    "results/sparse_decode/acc_grid_256k_qp/needle_Qwen2.5-7B-Instruct-1M_war_and_peace_p260000_n32_s0_b69657f9.json",
+    "results/sparse_decode/acc_grid_256k_qp/needle_Qwen2.5-7B-Instruct-1M_war_and_peace_p260000_n32_s1_bed0a03b.json"
+   ],
+   "int4_kc": [
+    "results/sparse_decode/acc_grid_256k_qp/fidelity_Qwen2.5-7B-Instruct-1M_war_and_peace_p260000_n8_s0_8942e2f5.json",
+    "results/sparse_decode/acc_grid_256k_qp/needle_Qwen2.5-7B-Instruct-1M_war_and_peace_p260000_n32_s0_2f014a06.json",
+    "results/sparse_decode/acc_grid_256k_qp/needle_Qwen2.5-7B-Instruct-1M_war_and_peace_p260000_n32_s1_c74a87c4.json"
+   ]
+  }
+ },
+ "_missing": [
+  [
+   "65536",
+   "fp8",
+   [
+    "needle",
+    "needle_drop",
+    "fidelity"
+   ]
+  ],
+  [
+   "65536",
+   "int4_kc",
+   [
+    "needle",
+    "needle_drop",
+    "fidelity"
+   ]
+  ]
+ ]
+}

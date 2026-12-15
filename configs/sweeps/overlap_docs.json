@@ -1,0 +1,16 @@
+{
+  "name": "overlap_docs",
+  "description": "Does overlap_main's result hold beyond one document? 4 documents (asyncio code, narrative, expository, essays) x both workloads x n in {4, 8, 16} x 3 seeds at the reference point = 72 runs, ~35 min on one A5000. Same best-of-n question and the same general question bank for every document. Records the edge-token metrics (sink + recency dropped).",
+  "base": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "steps": 128, "temperature": 0.8, "chunk": 2048,
+           "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384},
+  "grids": [
+    {"seed": [0, 1, 2], "doc": [null, "data/docs/pride_and_prejudice.txt", "data/docs/origin_of_species.txt",
+                                "data/docs/federalist_papers.txt"],
+     "workload": ["best_of_n"], "siblings": [4, 8, 16],
+     "question": ["Summarize this document in detail. Cite specific passages, names and details."]},
+    {"seed": [0, 1, 2], "doc": [null, "data/docs/pride_and_prejudice.txt", "data/docs/origin_of_species.txt",
+                                "data/docs/federalist_papers.txt"],
+     "workload": ["many_questions"], "siblings": [4, 8, 16], "questions_file": ["data/questions/general.txt"]}
+  ],
+  "reference": {"siblings": 8, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384}
+}

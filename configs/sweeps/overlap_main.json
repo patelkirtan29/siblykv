@@ -1,0 +1,18 @@
+{
+  "name": "overlap_main",
+  "description": "Reference point x both workloads x 3 seeds, plus one-axis-at-a-time sweeps around it. Edit `grids` for a full factorial.",
+  "base": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "steps": 128, "temperature": 0.8, "chunk": 2048},
+  "grids": [
+    {"seed": [0, 1, 2], "workload": ["best_of_n", "many_questions"],
+     "siblings": [8], "topk_ratio": [0.03125], "block_size": [64], "prefix_tokens": [16384]},
+    {"seed": [0, 1, 2], "workload": ["best_of_n", "many_questions"],
+     "siblings": [2, 4, 16], "topk_ratio": [0.03125], "block_size": [64], "prefix_tokens": [16384]},
+    {"seed": [0, 1, 2], "workload": ["best_of_n", "many_questions"],
+     "siblings": [8], "topk_ratio": [0.015625, 0.0625, 0.125], "block_size": [64], "prefix_tokens": [16384]},
+    {"seed": [0, 1, 2], "workload": ["best_of_n", "many_questions"],
+     "siblings": [8], "topk_ratio": [0.03125], "block_size": [16, 32, 128], "prefix_tokens": [16384]},
+    {"seed": [0, 1, 2], "workload": ["best_of_n", "many_questions"],
+     "siblings": [8], "topk_ratio": [0.03125], "block_size": [64], "prefix_tokens": [4096, 8192]}
+  ],
+  "reference": {"siblings": 8, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384}
+}

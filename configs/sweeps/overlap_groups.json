@@ -1,0 +1,14 @@
+{
+  "name": "overlap_groups",
+  "description": "Bigger sibling groups (the design doc's RL-rollout range is 8-64): does the union factor keep leveling off past n=16? Code + narrative documents x both workloads x n in {16, 32, 64} x 3 seeds = 36 runs at the reference point, siblings decoded 16 at a time so n=64 fits one A5000 (~1 h; use 2 shards). Many-questions draws from a 64-question bank (data/questions/general64.txt), so its n=16 runs ask different questions than overlap_docs.",
+  "base": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "steps": 128, "temperature": 0.8, "chunk": 2048,
+           "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384, "sibling_batch": 16},
+  "grids": [
+    {"seed": [0, 1, 2], "doc": [null, "data/docs/pride_and_prejudice.txt"], "workload": ["best_of_n"],
+     "siblings": [16, 32, 64],
+     "question": ["Summarize this document in detail. Cite specific passages, names and details."]},
+    {"seed": [0, 1, 2], "doc": [null, "data/docs/pride_and_prejudice.txt"], "workload": ["many_questions"],
+     "siblings": [16, 32, 64], "questions_file": ["data/questions/general64.txt"]}
+  ],
+  "reference": {"siblings": 32, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384}
+}

@@ -1,0 +1,14 @@
+{
+  "name": "overlap_llama_smoke",
+  "description": "Smoke test for overlap_llama on one A100: n=8 in two batches of 4, 8 decode steps, one run per workload (~5 min incl. model load). Checks that Llama-3.1-8B loads offline, fits, and writes selections before the full sweep.",
+  "base": {"model": "meta-llama/Llama-3.1-8B-Instruct", "steps": 8, "temperature": 0.8, "chunk": 1024,
+           "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384, "sibling_batch": 4,
+           "save_selections": true},
+  "grids": [
+    {"seed": [0], "doc": ["data/docs/pride_and_prejudice.txt"], "workload": ["best_of_n"], "siblings": [8],
+     "question": ["Summarize this document in detail. Cite specific passages, names and details."]},
+    {"seed": [0], "doc": ["data/docs/pride_and_prejudice.txt"], "workload": ["many_questions"], "siblings": [8],
+     "questions_file": ["data/questions/general.txt"]}
+  ],
+  "reference": {"siblings": 8, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384}
+}

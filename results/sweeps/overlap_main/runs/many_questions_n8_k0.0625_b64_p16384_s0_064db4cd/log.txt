@@ -1,0 +1,18 @@
+
+=== 2026-11-13T22:55:15-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 8 --steps 128 --topk 1024 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag many_questions_n8_k0.0625_b64_p16384_s0_064db4cd --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data
+[22:55:15 +750s] workload many_questions: shared prefix: 16415 tokens, 8 siblings, top-k 1024 (6.2%), block 64
+per-sibling suffix tokens: [16, 19, 16, 19, 14, 18, 19, 13]
+prefill 3.7s
+[22:55:19 +753s] KV prefix 0.438 GiB -> 3.507 GiB after repeat for 8 siblings (x8.0)
+step    0  distinct=7  jaccard tok=0.523 blk=0.766  union_factor=1.36 (of 8)  implied_o=0.949  mass@k=0.913  [0s]
+step   16  distinct=8  jaccard tok=0.369 blk=0.684  union_factor=1.44 (of 8)  implied_o=0.937  mass@k=0.901  [3s]
+step   32  distinct=8  jaccard tok=0.322 blk=0.662  union_factor=1.48 (of 8)  implied_o=0.931  mass@k=0.891  [5s]
+step   48  distinct=8  jaccard tok=0.284 blk=0.615  union_factor=1.55 (of 8)  implied_o=0.922  mass@k=0.882  [8s]
+step   64  distinct=8  jaccard tok=0.263 blk=0.606  union_factor=1.55 (of 8)  implied_o=0.922  mass@k=0.872  [10s]
+step   80  distinct=8  jaccard tok=0.286 blk=0.620  union_factor=1.51 (of 8)  implied_o=0.926  mass@k=0.874  [13s]
+step   96  distinct=8  jaccard tok=0.286 blk=0.616  union_factor=1.54 (of 8)  implied_o=0.923  mass@k=0.883  [16s]
+step  112  distinct=8  jaccard tok=0.248 blk=0.591  union_factor=1.56 (of 8)  implied_o=0.920  mass@k=0.878  [18s]
+step  127  distinct=8  jaccard tok=0.267 blk=0.605  union_factor=1.54 (of 8)  implied_o=0.923  mass@k=0.876  [20s]
+[22:55:40 +774s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.66 kv_prefix_gib=0.438 kv_after_repeat_gib=3.507 kv_copy_factor=8.0 repeat_alloc_gib=3.066 decode_s=20.48 decode_ms_per_step=160.0 run_s=24.89 peak_alloc_gib=7.834 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data/overlap_many_questions_n8_k0.0625_b64_p16384_s0_064db4cd.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data/overlap_many_questions_n8_k0.0625_b64_p16384_s0_064db4cd.png

@@ -1,0 +1,5 @@
+run_id,seed,workload,siblings,topk_ratio,block_size,prefix_tokens,jaccard_tok,jaccard_blk,union_factor_blk,implied_overlap_blk,blocks_per_sibling,prefix_mass_in_topk,union_factor_pred,gather_savings,peak_alloc_gib,peak_reserved_gib,kv_copy_factor,prefill_s,decode_ms_per_step,run_s
+best_of_n_n16_k0.03125_b64_p16384_s0_5311e561,0,best_of_n,16,0.03125,64,16384,0.676362,0.787006,1.40827,0.972781,102.744,0.912694,2.94247,12.0925,11.784,17.469,16.0,3.63,278.1,6.17
+best_of_n_n2_k0.03125_b64_p4096_s0_a59d629f,0,best_of_n,2,0.03125,64,4096,0.445837,0.630513,1.23635,0.76365,24.5,0.885656,1.23634,1.6305,4.567,5.656,2.0,1.0,92.9,2.35
+many_questions_n16_k0.03125_b64_p16384_s0_69491322,0,many_questions,16,0.03125,64,16384,0.415081,0.6098,1.85878,0.94275,100.125,0.909175,4.64134,8.61305,12.046,17.469,16.0,3.63,278.4,7.07
+many_questions_n2_k0.03125_b64_p4096_s0_c58fc9c1,0,many_questions,2,0.03125,64,4096,0.3641,0.624563,1.2327,0.7673,26.4375,0.889325,1.23267,1.62452,4.567,5.656,2.0,0.45,68.3,1.31

@@ -1,0 +1,20 @@
+
+=== 2026-11-18T17:00:10-05:00  (in-process) /tmp/sibyl_24127175_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 8 --steps 128 --topk 512 --block-size 16 --temperature 0.8 --chunk 2048 --seed 2 --prefix-tokens 16384 --tag best_of_n_n8_k0.03125_b16_p16384_s2_dd4a4ce8 --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_main/data
+[17:00:10 +1071s] workload best_of_n: shared prefix: 16442 tokens, 8 siblings, top-k 512 (3.1%), block 16
+prefill 1.8s
+[17:00:12 +1073s] KV prefix 0.439 GiB -> 3.512 GiB after repeat for 8 siblings (x8.0)
+[17:00:12 +1073s] siblings 0-7: step    0 [0s]
+[17:00:17 +1078s] siblings 0-7: step   64 [5s]
+[17:00:22 +1084s] siblings 0-7: step  127 [10s]
+step    0  distinct=1  jaccard tok=1.000 blk=1.000  union_factor=1.00 (of 8; 1.00 w/o edges)  implied_o=1.000  mass@k=0.914
+step   16  distinct=8  jaccard tok=0.333 blk=0.439  union_factor=2.29 (of 8; 2.34 w/o edges)  implied_o=0.816  mass@k=0.874
+step   32  distinct=8  jaccard tok=0.320 blk=0.416  union_factor=2.42 (of 8; 2.48 w/o edges)  implied_o=0.797  mass@k=0.870
+step   48  distinct=8  jaccard tok=0.291 blk=0.397  union_factor=2.47 (of 8; 2.52 w/o edges)  implied_o=0.791  mass@k=0.836
+step   64  distinct=8  jaccard tok=0.282 blk=0.393  union_factor=2.47 (of 8; 2.52 w/o edges)  implied_o=0.790  mass@k=0.819
+step   80  distinct=8  jaccard tok=0.287 blk=0.395  union_factor=2.49 (of 8; 2.55 w/o edges)  implied_o=0.787  mass@k=0.824
+step   96  distinct=8  jaccard tok=0.311 blk=0.423  union_factor=2.35 (of 8; 2.39 w/o edges)  implied_o=0.807  mass@k=0.807
+step  112  distinct=8  jaccard tok=0.259 blk=0.368  union_factor=2.70 (of 8; 2.76 w/o edges)  implied_o=0.756  mass@k=0.823
+step  127  distinct=8  jaccard tok=0.273 blk=0.391  union_factor=2.51 (of 8; 2.56 w/o edges)  implied_o=0.784  mass@k=0.837
+[17:00:27 +1088s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=2.884 prefill_s=1.8 kv_prefix_gib=0.439 sibling_batch=8 kv_after_repeat_gib=3.512 kv_copy_factor=8.0 repeat_alloc_gib=3.072 decode_s=10.31 decode_ms_per_step=80.5 run_s=17.27 peak_alloc_gib=7.837 peak_reserved_gib=17.48 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_main/data/overlap_best_of_n_n8_k0.03125_b16_p16384_s2_dd4a4ce8.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_main/data/overlap_best_of_n_n8_k0.03125_b16_p16384_s2_dd4a4ce8.png

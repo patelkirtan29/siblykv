@@ -1,0 +1,39 @@
+{
+ "base": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "prefix_tokens": 16384,
+  "doc": "data/docs/pride_and_prejudice.txt",
+  "topk_ratios": [
+   0.03125,
+   0.015625
+  ],
+  "block_sizes": [
+   64,
+   16
+  ],
+  "outdir": "results/sparse_decode/qwen16k_v2"
+ },
+ "runs": [
+  {
+   "task": "needle",
+   "siblings": 16,
+   "seed": 0
+  },
+  {
+   "task": "needle",
+   "siblings": 16,
+   "seed": 1
+  },
+  {
+   "task": "needle",
+   "siblings": 16,
+   "seed": 2
+  },
+  {
+   "task": "fidelity",
+   "siblings": 8,
+   "steps": 128,
+   "seed": 0
+  }
+ ]
+}

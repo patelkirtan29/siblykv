@@ -1,0 +1,548 @@
+{
+ "runs": [
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 4,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_d9955766"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 8,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n8_k0.03125_b64_p16384_s0_pride_and_prejudice_1a554aaa"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s0_pride_and_prejudice_6f76940c"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 4,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n4_k0.03125_b64_p16384_s0_origin_of_species_a7b12365"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 8,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n8_k0.03125_b64_p16384_s0_origin_of_species_325703fb"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s0_origin_of_species_b7359214"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 4,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n4_k0.03125_b64_p16384_s1_pride_and_prejudice_6f2e94a0"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 8,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n8_k0.03125_b64_p16384_s1_pride_and_prejudice_c7cf095c"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s1_pride_and_prejudice_c5e2d635"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 4,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n4_k0.03125_b64_p16384_s1_origin_of_species_acb3a649"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 8,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n8_k0.03125_b64_p16384_s1_origin_of_species_38806333"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s1_origin_of_species_23a1e746"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 4,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_af7f0090"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 8,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n8_k0.03125_b64_p16384_s0_pride_and_prejudice_938ea550"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s0_pride_and_prejudice_19bbf57f"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 4,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n4_k0.03125_b64_p16384_s0_origin_of_species_6e96c455"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 8,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n8_k0.03125_b64_p16384_s0_origin_of_species_01f66e87"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 0,
+    "sibling_batch": 4,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s0_origin_of_species_f3ffca66"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 4,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n4_k0.03125_b64_p16384_s1_pride_and_prejudice_3d4f3612"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 8,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n8_k0.03125_b64_p16384_s1_pride_and_prejudice_f3c2e123"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s1_pride_and_prejudice_ab99427d"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 4,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n4_k0.03125_b64_p16384_s1_origin_of_species_c7f4f795"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 8,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n8_k0.03125_b64_p16384_s1_origin_of_species_3a5ea283"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 1024,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": true,
+    "seed": 1,
+    "sibling_batch": 4,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s1_origin_of_species_4dd9189b"
+  }
+ ],
+ "spec": {
+  "base": {
+   "block_size": 64,
+   "chunk": 1024,
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "prefix_tokens": 16384,
+   "save_selections": true,
+   "sibling_batch": 4,
+   "steps": 128,
+   "temperature": 0.8,
+   "topk_ratio": 0.03125
+  },
+  "grids": [
+   {
+    "doc": [
+     "data/docs/pride_and_prejudice.txt",
+     "data/docs/origin_of_species.txt"
+    ],
+    "question": [
+     "Summarize this document in detail. Cite specific passages, names and details."
+    ],
+    "seed": [
+     0,
+     1
+    ],
+    "siblings": [
+     4,
+     8,
+     16
+    ],
+    "workload": [
+     "best_of_n"
+    ]
+   },
+   {
+    "doc": [
+     "data/docs/pride_and_prejudice.txt",
+     "data/docs/origin_of_species.txt"
+    ],
+    "questions_file": [
+     "data/questions/general.txt"
+    ],
+    "seed": [
+     0,
+     1
+    ],
+    "siblings": [
+     4,
+     8,
+     16
+    ],
+    "workload": [
+     "many_questions"
+    ]
+   }
+  ],
+  "name": "overlap_llama",
+  "reference": {
+   "block_size": 64,
+   "prefix_tokens": 16384,
+   "siblings": 8,
+   "topk_ratio": 0.03125
+  }
+ }
+}

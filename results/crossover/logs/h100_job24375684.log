@@ -1,0 +1,95 @@
+[17:27:37] job 24375684 on gpu-a6-3.zaratan.umd.edu: 2 x NVIDIA H100 80GB HBM3, 595.71.05
+  	[4mGPU0	GPU1	NIC0	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+  GPU0	 X 	NV6	NODE	0,2,4,6	0		N/A
+  GPU1	NV6	 X 	SYS	17,19,21,23	1		N/A
+  NIC0	NODE	SYS	 X 				
+  
+  Legend:
+  
+    X    = Self
+    SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+    NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+    PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+    PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+    PIX  = Connection traversing at most a single PCIe bridge
+    NV#  = Connection traversing a bonded set of # NVLinks
+  
+  NIC Legend:
+  
+    NIC0: mlx5_0
+  
+[17:27:37] unpacking /home/kpatel3/venv_h100.tar
+[17:28:44] unpacked
+torch 2.14.1+cu130 cuda 13.0 triton 3.8.0 flashinfer 0.7.6
+[17:28:47] GPU tests
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+../../../tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/cute_dsl/availability.py:136
+  /tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+362 passed, 18 warnings in 75.04s (0:01:15)
+[17:30:06] pytest exit 0
+[17:30:06] grid d=2: lengths 65536 | siblings 4,32 | overlaps low,high | kv bf16,fp8_token_head | sibyl_fi_union -> results/crossover/h100_w2_quick.csv
+/tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+NCCL version 2.30.7+cuda13.3
+/tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+synth_P65536_b64       n=4  L0  low      sibyl_fi_union/bf16 allgather      local   0.023 comm   0.076 merge  0.014 total   0.113 | unsharded   0.023  x 0.21  union/shard 57/55  err 4.2e-04  fused=yes graphs=yes  select 0.0263+0.1684 vs 0.0331 match 1.0000 e2e x0.184
+/tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/tmp/sibyl_xover_24375684/venv/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+synth_P65536_b64       n=4  L0  low      sibyl_fi_union/bf16 reduce_scatter local   0.024 comm   0.214 merge  0.010 total   0.258 | unsharded   0.023  x 0.09  union/shard 57/55  err 4.2e-04  fused=n/a graphs=yes  select 0.0263+0.1684 vs 0.0331 match 1.0000 e2e x0.128
+synth_P65536_b64       n=4  L0  high     sibyl_fi_union/bf16 allgather      local   0.020 comm   0.056 merge  0.013 total   0.089 | unsharded   0.019  x 0.22  union/shard 20/20  err 8.1e-04  fused=yes graphs=yes  select 0.0262+0.1338 vs 0.0326 match 1.0000 e2e x0.21
+synth_P65536_b64       n=4  L0  high     sibyl_fi_union/bf16 reduce_scatter local   0.022 comm   0.205 merge  0.009 total   0.242 | unsharded   0.019  x 0.08  union/shard 20/20  err 8.1e-04  fused=n/a graphs=yes  select 0.0262+0.1338 vs 0.0326 match 1.0000 e2e x0.13
+synth_P65536_b64       n=32 L0  low      sibyl_fi_union/bf16 allgather      local   0.030 comm   0.041 merge  0.013 total   0.085 | unsharded   0.035  x 0.41  union/shard 61/51  err 5.9e-04  fused=yes graphs=yes  select 0.0385+0.1259 vs 0.0584 match 1.0000 e2e x0.375
+synth_P65536_b64       n=32 L0  low      sibyl_fi_union/bf16 reduce_scatter local   0.033 comm   0.214 merge  0.010 total   0.258 | unsharded   0.035  x 0.14  union/shard 61/51  err 5.9e-04  fused=n/a graphs=yes  select 0.0385+0.1259 vs 0.0584 match 1.0000 e2e x0.222
+synth_P65536_b64       n=32 L0  high     sibyl_fi_union/bf16 allgather      local   0.024 comm   0.048 merge  0.013 total   0.087 | unsharded   0.028  x 0.32  union/shard 17/23  err 8.1e-04  fused=yes graphs=yes  select 0.0375+0.1219 vs 0.058 match 1.0000 e2e x0.349
+synth_P65536_b64       n=32 L0  high     sibyl_fi_union/bf16 reduce_scatter local   0.027 comm   0.219 merge  0.010 total   0.255 | unsharded   0.028  x 0.11  union/shard 17/23  err 8.1e-04  fused=n/a graphs=yes  select 0.0375+0.1219 vs 0.058 match 1.0000 e2e x0.21
+synth_P65536_b64       n=4  L0  low      sibyl_fi_union/fp8_token_head allgather      local   0.023 comm   0.048 merge  0.013 total   0.091 | unsharded   0.025  x 0.28  union/shard 57/55  err 5.0e-04  fused=yes graphs=yes  select 0.0276+0.1529 vs 0.0325 match 1.0000 e2e x0.212
+synth_P65536_b64       n=4  L0  low      sibyl_fi_union/fp8_token_head reduce_scatter local   0.025 comm   0.214 merge  0.010 total   0.250 | unsharded   0.025  x 0.10  union/shard 57/55  err 5.0e-04  fused=n/a graphs=yes  select 0.0276+0.1529 vs 0.0325 match 1.0000 e2e x0.136
+synth_P65536_b64       n=4  L0  high     sibyl_fi_union/fp8_token_head allgather      local   0.023 comm   0.056 merge  0.013 total   0.094 | unsharded   0.022  x 0.23  union/shard 20/20  err 5.4e-04  fused=yes graphs=yes  select 0.0257+0.1273 vs 0.0324 match 1.0000 e2e x0.221
+synth_P65536_b64       n=4  L0  high     sibyl_fi_union/fp8_token_head reduce_scatter local   0.025 comm   0.208 merge  0.010 total   0.263 | unsharded   0.022  x 0.08  union/shard 20/20  err 5.4e-04  fused=n/a graphs=yes  select 0.0257+0.1273 vs 0.0324 match 1.0000 e2e x0.131
+synth_P65536_b64       n=32 L0  low      sibyl_fi_union/fp8_token_head allgather      local   0.033 comm   0.040 merge  0.012 total   0.089 | unsharded   0.040  x 0.45  union/shard 61/51  err 5.4e-04  fused=yes graphs=yes  select 0.0376+0.1176 vs 0.0585 match 1.0000 e2e x0.403
+synth_P65536_b64       n=32 L0  low      sibyl_fi_union/fp8_token_head reduce_scatter local   0.035 comm   0.210 merge  0.010 total   0.254 | unsharded   0.040  x 0.16  union/shard 61/51  err 5.4e-04  fused=n/a graphs=yes  select 0.0376+0.1176 vs 0.0585 match 1.0000 e2e x0.241
+synth_P65536_b64       n=32 L0  high     sibyl_fi_union/fp8_token_head allgather      local   0.028 comm   0.044 merge  0.013 total   0.086 | unsharded   0.030  x 0.34  union/shard 17/23  err 8.6e-04  fused=yes graphs=yes  select 0.0377+0.1144 vs 0.0584 match 1.0000 e2e x0.37
+synth_P65536_b64       n=32 L0  high     sibyl_fi_union/fp8_token_head reduce_scatter local   0.031 comm   0.203 merge  0.010 total   0.251 | unsharded   0.030  x 0.12  union/shard 17/23  err 8.6e-04  fused=n/a graphs=yes  select 0.0377+0.1144 vs 0.0584 match 1.0000 e2e x0.218
+wrote results/crossover/h100_w2_quick.csv (16 rows)
+[17:30:14] grid exit 0

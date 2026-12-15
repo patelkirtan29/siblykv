@@ -1,0 +1,211 @@
+{
+ "runs": [
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "siblings": 16,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s0_a5527978"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "siblings": 16,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s0_pride_and_prejudice_3bfe8293"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "siblings": 16,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s0_origin_of_species_200407bc"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/federalist_papers.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "siblings": 16,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s0_federalist_papers_5d77154b"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": false,
+    "seed": 0,
+    "siblings": 16,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s0_feea4c31"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": false,
+    "seed": 0,
+    "siblings": 16,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s0_pride_and_prejudice_dee91022"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/origin_of_species.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": false,
+    "seed": 0,
+    "siblings": 16,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s0_origin_of_species_c540556c"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/federalist_papers.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general.txt",
+    "save_selections": false,
+    "seed": 0,
+    "siblings": 16,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s0_federalist_papers_327373e4"
+  }
+ ],
+ "spec": {
+  "base": {
+   "block_size": 64,
+   "chunk": 2048,
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "prefix_tokens": 16384,
+   "siblings": 16,
+   "steps": 8,
+   "temperature": 0.8,
+   "topk_ratio": 0.03125
+  },
+  "grids": [
+   {
+    "doc": [
+     null,
+     "data/docs/pride_and_prejudice.txt",
+     "data/docs/origin_of_species.txt",
+     "data/docs/federalist_papers.txt"
+    ],
+    "question": [
+     "Summarize this document in detail. Cite specific passages, names and details."
+    ],
+    "seed": [
+     0
+    ],
+    "workload": [
+     "best_of_n"
+    ]
+   },
+   {
+    "doc": [
+     null,
+     "data/docs/pride_and_prejudice.txt",
+     "data/docs/origin_of_species.txt",
+     "data/docs/federalist_papers.txt"
+    ],
+    "questions_file": [
+     "data/questions/general.txt"
+    ],
+    "seed": [
+     0
+    ],
+    "workload": [
+     "many_questions"
+    ]
+   }
+  ],
+  "name": "overlap_docs_smoke_umiacs",
+  "reference": {
+   "block_size": 64,
+   "prefix_tokens": 16384,
+   "siblings": 16,
+   "topk_ratio": 0.03125
+  }
+ }
+}

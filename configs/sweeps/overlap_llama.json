@@ -1,0 +1,15 @@
+{
+  "name": "overlap_llama",
+  "description": "The design doc's model, Llama-3.1-8B-Instruct, with the oracle indexer: does the Qwen-1.5B overlap result carry over? Two documents x both workloads x n in {4, 8, 16} x 2 seeds = 24 runs, same questions as overlap_docs. Needs a 40 GB A100 (Zaratan, one job, ~1 h): 16 GB of weights plus a 2 GiB prefix KV copy per sibling, so siblings decode 4 at a time. Saves selections, so the decode-step replay can also run on real Llama selections. Llama's tokenizer differs from Qwen's, so the same 16384-token prefix covers a different amount of text.",
+  "base": {"model": "meta-llama/Llama-3.1-8B-Instruct", "steps": 128, "temperature": 0.8, "chunk": 1024,
+           "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384, "sibling_batch": 4,
+           "save_selections": true},
+  "grids": [
+    {"seed": [0, 1], "doc": ["data/docs/pride_and_prejudice.txt", "data/docs/origin_of_species.txt"],
+     "workload": ["best_of_n"], "siblings": [4, 8, 16],
+     "question": ["Summarize this document in detail. Cite specific passages, names and details."]},
+    {"seed": [0, 1], "doc": ["data/docs/pride_and_prejudice.txt", "data/docs/origin_of_species.txt"],
+     "workload": ["many_questions"], "siblings": [4, 8, 16], "questions_file": ["data/questions/general.txt"]}
+  ],
+  "reference": {"siblings": 8, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384}
+}

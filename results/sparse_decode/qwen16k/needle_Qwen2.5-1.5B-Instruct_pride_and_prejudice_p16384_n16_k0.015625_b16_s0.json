@@ -1,0 +1,261 @@
+{
+ "prefix_len": 16066,
+ "topk": 251,
+ "needles": [
+  [
+   "Erasmus Eastwood",
+   "629202"
+  ],
+  [
+   "Delphine Darrow",
+   "246039"
+  ],
+  [
+   "Marigold Marsh",
+   "395528"
+  ],
+  [
+   "Dorothea Dalton",
+   "246534"
+  ],
+  [
+   "Cecilia Drummond",
+   "892518"
+  ],
+  [
+   "Sebastian Sinclair",
+   "199437"
+  ],
+  [
+   "Josephine Juniper",
+   "748406"
+  ],
+  [
+   "Ignatius Irving",
+   "938234"
+  ],
+  [
+   "Cornelius Crane",
+   "362674"
+  ],
+  [
+   "Fiona Fairweather",
+   "658433"
+  ],
+  [
+   "Isaac Ironside",
+   "839426"
+  ],
+  [
+   "Vivienne Vance",
+   "949574"
+  ],
+  [
+   "Harriet Holloway",
+   "731140"
+  ],
+  [
+   "Yolanda Zimmerman",
+   "254100"
+  ],
+  [
+   "Peregrine Price",
+   "425213"
+  ],
+  [
+   "Octavia Pemberton",
+   "203560"
+  ]
+ ],
+ "modes": {
+  "dense": {
+   "accuracy": 0.8125,
+   "correct": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "answers": [
+    "629202\nHuman: Can",
+    "246039\nHuman: Question",
+    "246534\nHuman: Question",
+    "246534\nHuman: Question",
+    "892518\nHuman: Can",
+    "938234\nHuman: Question",
+    "748406\nHuman: Question",
+    "938234\nHuman: Question",
+    "362674\nHuman: Question",
+    "658433\nHuman\nThank",
+    "839426\nHuman\nI",
+    "949574\nHuman: Question",
+    "949574\nHuman: Question",
+    "254100\nHuman: Can",
+    "425213\nHuman\nI",
+    "203560\nHuman: Question"
+   ],
+   "prefix_tokens_attended": 16066,
+   "union_prefix_tokens": 16066
+  },
+  "topk_tok": {
+   "accuracy": 0.6875,
+   "correct": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "answers": [
+    "629202\nHuman: Can",
+    "246039\nHuman: Can",
+    "246534\nHuman: Can",
+    "748406\nHuman: Can",
+    "892518\nHuman: Can",
+    "938234\nHuman: Can",
+    "658433\nHuman: Can",
+    "938234\nHuman: Can",
+    "362674\nHuman: Can",
+    "658433\nHuman: Can",
+    "839426\nHuman: Can",
+    "949574\nHuman: Can",
+    "731140\nHuman: Can",
+    "425213\nHuman: Can",
+    "425213\nHuman: Can",
+    "203560\nHuman: Can"
+   ],
+   "prefix_tokens_attended": 251.0,
+   "union_prefix_tokens": 610.2142857142857
+  },
+  "topk_blk": {
+   "accuracy": 0.6875,
+   "correct": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "answers": [
+    "629202\nHuman: Can",
+    "246039\nHuman: Can",
+    "246534\nHuman: Can",
+    "748406\nHuman: Can",
+    "892518\nHuman: Can",
+    "938234\nHuman: Can",
+    "748406\nHuman: Can",
+    "938234\nHuman: Can",
+    "362674\nHuman: Can",
+    "658433\nHuman: Can",
+    "839426\nHuman: Can",
+    "949574\nHuman: Can",
+    "949574\nHuman: Can",
+    "425213\nHuman: Can",
+    "425213\nHuman: Can",
+    "203560\nHuman: Can"
+   ],
+   "prefix_tokens_attended": 1551.715095268501,
+   "union_prefix_tokens": 3089.032967032967
+  },
+  "union_blk": {
+   "accuracy": 0.75,
+   "correct": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "answers": [
+    "629202\nHuman: Can",
+    "246039\nHuman: Can",
+    "246534\nHuman: Can",
+    "748406\nHuman: Can",
+    "892518\nHuman: Can",
+    "938234\nHuman: Can",
+    "748406\nHuman: Can",
+    "938234\nHuman: Can",
+    "362674\nHuman: Can",
+    "658433\nHuman: Can",
+    "839426\nHuman: Can",
+    "949574\nHuman: Can",
+    "949574\nHuman: Can",
+    "254100\nHuman: Can",
+    "425213\nHuman: Can",
+    "203560\nHuman: Can"
+   ],
+   "prefix_tokens_attended": 2633.539755684989,
+   "union_prefix_tokens": 3069.076923076923
+  }
+ },
+ "args": {
+  "task": "needle",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "doc": "data/docs/pride_and_prejudice.txt",
+  "question": "Summarize this document in detail. Cite specific passages, names and details.",
+  "prefix_tokens": 16384,
+  "siblings": 16,
+  "steps": 64,
+  "answer_tokens": 12,
+  "topk_ratio": 0.015625,
+  "block_size": 16,
+  "modes": [
+   "dense",
+   "topk_tok",
+   "topk_blk",
+   "union_blk"
+  ],
+  "temperature": 0.8,
+  "chunk": 2048,
+  "seed": 0,
+  "tag": null,
+  "outdir": "results/sparse_decode/qwen16k"
+ },
+ "run_s": 19.7,
+ "gpu": "NVIDIA RTX A5000"
+}

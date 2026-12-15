@@ -1,0 +1,20 @@
+
+=== 2026-11-18T16:45:01-05:00  (in-process) /tmp/sibyl_24127175_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 16 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag best_of_n_n16_k0.03125_b64_p16384_s0_5b4463fc --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_main/data
+[16:45:02 +163s] workload best_of_n: shared prefix: 16442 tokens, 16 siblings, top-k 512 (3.1%), block 64
+prefill 1.8s
+[16:45:04 +165s] KV prefix 0.439 GiB -> 7.025 GiB after repeat for 16 siblings (x16.0)
+[16:45:04 +165s] siblings 0-15: step    0 [0s]
+[16:45:13 +174s] siblings 0-15: step   64 [9s]
+[16:45:22 +183s] siblings 0-15: step  127 [19s]
+step    0  distinct=2  jaccard tok=0.949 blk=0.964  union_factor=1.15 (of 16; 1.16 w/o edges)  implied_o=0.990  mass@k=0.915
+step   16  distinct=16  jaccard tok=0.383 blk=0.566  union_factor=2.01 (of 16; 2.03 w/o edges)  implied_o=0.933  mass@k=0.867
+step   32  distinct=16  jaccard tok=0.339 blk=0.536  union_factor=2.08 (of 16; 2.10 w/o edges)  implied_o=0.928  mass@k=0.858
+step   48  distinct=16  jaccard tok=0.302 blk=0.524  union_factor=2.03 (of 16; 2.05 w/o edges)  implied_o=0.932  mass@k=0.823
+step   64  distinct=16  jaccard tok=0.284 blk=0.516  union_factor=2.08 (of 16; 2.10 w/o edges)  implied_o=0.928  mass@k=0.826
+step   80  distinct=16  jaccard tok=0.298 blk=0.514  union_factor=2.14 (of 16; 2.16 w/o edges)  implied_o=0.924  mass@k=0.825
+step   96  distinct=16  jaccard tok=0.272 blk=0.502  union_factor=2.12 (of 16; 2.14 w/o edges)  implied_o=0.925  mass@k=0.827
+step  112  distinct=16  jaccard tok=0.288 blk=0.519  union_factor=2.07 (of 16; 2.09 w/o edges)  implied_o=0.929  mass@k=0.821
+step  127  distinct=16  jaccard tok=0.274 blk=0.506  union_factor=2.14 (of 16; 2.16 w/o edges)  implied_o=0.924  mass@k=0.826
+[16:45:28 +189s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=2.884 prefill_s=1.8 kv_prefix_gib=0.439 sibling_batch=16 kv_after_repeat_gib=7.025 kv_copy_factor=16.0 repeat_alloc_gib=6.583 decode_s=19.22 decode_ms_per_step=150.1 run_s=26.35 peak_alloc_gib=11.856 peak_reserved_gib=17.48 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_main/data/overlap_best_of_n_n16_k0.03125_b64_p16384_s0_5b4463fc.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_main/data/overlap_best_of_n_n16_k0.03125_b64_p16384_s0_5b4463fc.png

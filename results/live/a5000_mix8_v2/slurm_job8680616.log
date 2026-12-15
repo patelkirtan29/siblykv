@@ -1,0 +1,130 @@
+[18:15:12] job 8680616 on tron59.umiacs.umd.edu: 4 x NVIDIA RTX A5000, 620.70.06
+[18:15:12] CUDA_VISIBLE_DEVICES=0,1,2,3
+  0, NVIDIA RTX A5000, 1 MiB, 24564 MiB
+  1, NVIDIA RTX A5000, 1 MiB, 24564 MiB
+  2, NVIDIA RTX A5000, 1 MiB, 24564 MiB
+  3, NVIDIA RTX A5000, 1 MiB, 24564 MiB
+  	[4mGPU0	GPU1	GPU2	GPU3	NIC0	NIC1	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+  GPU0	 X 	NODE	SYS	SYS	SYS	SYS	16-23	0		N/A
+  GPU1	NODE	 X 	SYS	SYS	SYS	SYS	16-23	0		N/A
+  GPU2	SYS	SYS	 X 	NODE	NODE	NODE	24-31	1		N/A
+  GPU3	SYS	SYS	NODE	 X 	NODE	NODE	24-31	1		N/A
+  NIC0	SYS	SYS	NODE	NODE	 X 	PIX				
+  NIC1	SYS	SYS	NODE	NODE	PIX	 X 				
+  
+  Legend:
+  
+    X    = Self
+    SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+    NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+    PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+    PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+    PIX  = Connection traversing at most a single PCIe bridge
+    NV#  = Connection traversing a bonded set of # NVLinks
+  
+  NIC Legend:
+  
+    NIC0: mlx5_0
+    NIC1: mlx5_1
+  
+[18:15:13] GPU tests
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/cute_dsl/availability.py:136
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+tests/test_group_worker.py::test_gpu_graphs_equal_eager_and_shared_workspace[bf16]
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+341 passed, 19 warnings in 318.16s (0:05:18)
+[18:20:36] pytest exit 0
+[18:20:36] live run: 65536:4:high,65536:32:low,131072:8:high,131072:32:low,262144:4:high,262144:32:low,262144:16:mid,131072:16:mid
+== policy ours (pool 4, GPUs 0,1,2,3, lam 0)
+[    0.00s] ours: start g0_65536x4_high d=1 bf16 gpus=0 pred 2.34 ms/step x 512
+[    0.01s] ours: start g1_65536x32_low d=1 bf16 gpus=1 pred 12.49 ms/step x 512
+[    0.02s] ours: start g2_131072x8_high d=1 fp8 gpus=2 pred 3.95 ms/step x 512
+[    0.02s] ours: start g3_131072x32_low d=1 fp8 gpus=3 pred 26.57 ms/step x 512
+[   10.85s] ours: end   g0_65536x4_high rc=0 ok=True
+[   10.85s] ours: start g7_131072x16_mid d=1 fp8 gpus=0 pred 7.70 ms/step x 512
+[   12.06s] ours: end   g2_131072x8_high rc=0 ok=True
+[   17.88s] ours: end   g1_65536x32_low rc=0 ok=True
+[   17.88s] ours: start g4_262144x4_high d=2 bf16 gpus=1,2 pred 13.12 ms/step x 512
+[   26.30s] ours: end   g7_131072x16_mid rc=0 ok=True
+[   27.51s] ours: end   g3_131072x32_low rc=0 ok=True
+[   27.51s] ours: start g5_262144x32_low d=2 bf16 gpus=0,3 pred 36.06 ms/step x 512
+[   46.36s] ours: end   g4_262144x4_high rc=0 ok=True
+[   46.36s] ours: start g6_262144x16_mid d=2 bf16 gpus=1,2 pred 18.45 ms/step x 512
+[   64.98s] ours: end   g5_262144x32_low rc=0 ok=True
+[   68.19s] ours: end   g6_262144x16_mid rc=0 ok=True
+== policy length_rule (pool 4, GPUs 0,1,2,3, lam 0)
+[    0.00s] length_rule: start g0_65536x4_high d=1 bf16 gpus=0 pred 2.34 ms/step x 512
+[    0.01s] length_rule: start g1_65536x32_low d=1 bf16 gpus=1 pred 12.49 ms/step x 512
+[    0.02s] length_rule: start g2_131072x8_high d=2 bf16 gpus=2,3 pred 12.87 ms/step x 512
+[   21.46s] length_rule: end   g2_131072x8_high rc=0 ok=True
+[   21.46s] length_rule: start g3_131072x32_low d=2 bf16 gpus=2,3 pred 23.86 ms/step x 512
+[   25.68s] length_rule: end   g0_65536x4_high rc=0 ok=True
+[   27.48s] length_rule: end   g1_65536x32_low rc=0 ok=True
+[   27.49s] length_rule: start g4_262144x4_high d=2 bf16 gpus=0,1 pred 13.12 ms/step x 512
+[   46.52s] length_rule: end   g3_131072x32_low rc=0 ok=True
+[   46.52s] length_rule: start g5_262144x32_low d=2 bf16 gpus=2,3 pred 36.06 ms/step x 512
+[   50.14s] length_rule: end   g4_262144x4_high rc=0 ok=True
+[   50.14s] length_rule: start g6_262144x16_mid d=2 bf16 gpus=0,1 pred 18.45 ms/step x 512
+[   72.77s] length_rule: end   g6_262144x16_mid rc=0 ok=True
+[   72.77s] length_rule: start g7_131072x16_mid d=2 bf16 gpus=0,1 pred 15.06 ms/step x 512
+[   79.19s] length_rule: end   g5_262144x32_low rc=0 ok=True
+[  102.01s] length_rule: end   g7_131072x16_mid rc=0 ok=True
+== policy always_split (pool 4, GPUs 0,1,2,3, lam 0)
+[    0.00s] always_split: start g0_65536x4_high d=4 bf16 gpus=0,1,2,3 pred 14.30 ms/step x 512
+[   37.67s] always_split: end   g0_65536x4_high rc=0 ok=True
+[   37.68s] always_split: start g1_65536x32_low d=4 bf16 gpus=0,1,2,3 pred 37.57 ms/step x 512
+[   78.36s] always_split: end   g1_65536x32_low rc=0 ok=True
+[   78.36s] always_split: start g2_131072x8_high d=4 bf16 gpus=0,1,2,3 pred 17.58 ms/step x 512
+[  116.03s] always_split: end   g2_131072x8_high rc=0 ok=True
+[  116.03s] always_split: start g3_131072x32_low d=4 bf16 gpus=0,1,2,3 pred 41.27 ms/step x 512
+[  163.29s] always_split: end   g3_131072x32_low rc=0 ok=True
+[  163.29s] always_split: start g4_262144x4_high d=4 bf16 gpus=0,1,2,3 pred 14.89 ms/step x 512
+[  195.53s] always_split: end   g4_262144x4_high rc=0 ok=True
+[  195.54s] always_split: start g5_262144x32_low d=4 bf16 gpus=0,1,2,3 pred 48.69 ms/step x 512
+[  247.99s] always_split: end   g5_262144x32_low rc=0 ok=True
+[  248.00s] always_split: start g6_262144x16_mid d=4 bf16 gpus=0,1,2,3 pred 26.48 ms/step x 512
+[  282.83s] always_split: end   g6_262144x16_mid rc=0 ok=True
+[  282.84s] always_split: start g7_131072x16_mid d=4 bf16 gpus=0,1,2,3 pred 24.52 ms/step x 512
+[  321.06s] always_split: end   g7_131072x16_mid rc=0 ok=True
+
+policy         span s    GPU-s dec GPU-s     pred  mean ms    pred  p95 ms nofit queued fail
+ours            68.19   173.68     90.00    96.40    14.76   15.08   32.58     0      4    0
+length_rule    102.01   210.26    110.59   129.87    14.54   16.78   31.87     0      5    0
+always_split   321.06   921.47    351.89   461.42    21.48   28.16   39.06     0      7    0
+wrote results/live/a5000_mix8_v2/summary.json
+[18:29:11] live run exit 0

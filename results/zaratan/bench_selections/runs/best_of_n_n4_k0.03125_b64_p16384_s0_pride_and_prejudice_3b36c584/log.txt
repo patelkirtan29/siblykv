@@ -1,0 +1,45 @@
+
+=== 2026-11-18T16:42:20-05:00  (in-process) /tmp/sibyl_24127179_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 4 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag best_of_n_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_3b36c584 --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/bench_selections/data --doc data/docs/pride_and_prejudice.txt --question Summarize this document in detail. Cite specific passages, names and details. --save-selections
+--- Logging error ---
+Traceback (most recent call last):
+  File "/cvmfs/hpcsw.umd.edu/spack-software/2023.11.20/views/2023/linux-rhel8-zen2/gcc@11.3.0/python-3.10.10/._mpi-nocuda/qd63fn2w5jnqtlfannzt4ilfsbb2xx7q/linux-rhel8-zen2/gcc/11.3.0/lib/python3.10/logging/__init__.py", line 1103, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/run_sweep.py", line 58, in <module>
+    sys.exit(main())
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/run_sweep.py", line 51, in main
+    c = run_sweep(spec, a.root, executor=executor, max_attempts=a.max_attempts, force=a.force, only=a.only,
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/../sibylkv_exp/runner.py", line 289, in run_sweep
+    rc = executor(cmd, paths.log(cfg.run_id), timeout)
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/../sibylkv_exp/runner.py", line 171, in __call__
+    self._load_main()(argv, models=self.models)
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py", line 249, in main
+    doc_ids = tok(load_document(a.doc), add_special_tokens=False).input_ids[: a.prefix_tokens]
+  File "/tmp/sibyl_24127179_0/venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 2526, in __call__
+    encodings = self._encode_plus(
+  File "/tmp/sibyl_24127179_0/venv/lib/python3.10/site-packages/transformers/tokenization_utils_tokenizers.py", line 1108, in _encode_plus
+    self._eventual_warn_about_too_long_sequence(input_ids, max_length, verbose)
+  File "/tmp/sibyl_24127179_0/venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 2976, in _eventual_warn_about_too_long_sequence
+    logger.warning(
+Message: 'Token indices sequence length is longer than the specified maximum sequence length for this model (171750 > 131072). Running this sequence through the model will result in indexing errors'
+Arguments: ()
+[16:42:20 +114s] workload best_of_n: shared prefix: 16437 tokens, 4 siblings, top-k 512 (3.1%), block 64
+prefill 1.8s
+[16:42:22 +115s] KV prefix 0.439 GiB -> 1.756 GiB after repeat for 4 siblings (x4.0)
+[16:42:22 +115s] siblings 0-3: step    0 [0s]
+[16:42:25 +119s] siblings 0-3: step   64 [3s]
+[16:42:28 +122s] siblings 0-3: step  127 [6s]
+step    0  distinct=2  jaccard tok=0.768 blk=0.834  union_factor=1.21 (of 4; 1.21 w/o edges)  implied_o=0.931  mass@k=0.924
+step   16  distinct=4  jaccard tok=0.293 blk=0.528  union_factor=1.61 (of 4; 1.62 w/o edges)  implied_o=0.797  mass@k=0.872
+step   32  distinct=4  jaccard tok=0.259 blk=0.484  union_factor=1.68 (of 4; 1.69 w/o edges)  implied_o=0.773  mass@k=0.827
+step   48  distinct=4  jaccard tok=0.210 blk=0.451  union_factor=1.73 (of 4; 1.75 w/o edges)  implied_o=0.755  mass@k=0.805
+step   64  distinct=4  jaccard tok=0.225 blk=0.468  union_factor=1.70 (of 4; 1.71 w/o edges)  implied_o=0.768  mass@k=0.818
+step   80  distinct=4  jaccard tok=0.215 blk=0.462  union_factor=1.71 (of 4; 1.73 w/o edges)  implied_o=0.762  mass@k=0.817
+step   96  distinct=4  jaccard tok=0.310 blk=0.574  union_factor=1.52 (of 4; 1.53 w/o edges)  implied_o=0.828  mass@k=0.801
+step  112  distinct=4  jaccard tok=0.196 blk=0.472  union_factor=1.68 (of 4; 1.69 w/o edges)  implied_o=0.774  mass@k=0.801
+step  127  distinct=4  jaccard tok=0.205 blk=0.472  union_factor=1.69 (of 4; 1.70 w/o edges)  implied_o=0.770  mass@k=0.809
+[16:42:33 +127s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=2.884 prefill_s=1.81 kv_prefix_gib=0.439 sibling_batch=4 kv_after_repeat_gib=1.756 kv_copy_factor=4.0 repeat_alloc_gib=1.315 decode_s=6.22 decode_ms_per_step=48.6 run_s=13.53 peak_alloc_gib=7.837 peak_reserved_gib=17.48 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/bench_selections/data/overlap_best_of_n_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_3b36c584_selections.pt
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/bench_selections/data/overlap_best_of_n_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_3b36c584.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/bench_selections/data/overlap_best_of_n_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_3b36c584.png

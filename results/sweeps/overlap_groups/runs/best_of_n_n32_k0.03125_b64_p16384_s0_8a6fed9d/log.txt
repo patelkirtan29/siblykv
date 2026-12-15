@@ -1,0 +1,28 @@
+
+=== 2026-11-18T12:18:50-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 32 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag best_of_n_n32_k0.03125_b64_p16384_s0_8a6fed9d --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_groups/data --question Summarize this document in detail. Cite specific passages, names and details. --sibling-batch 16
+[12:18:50 +0s] importing torch
+[12:18:57 +7s] imported torch 2.15.0+cu132
+[12:19:13 +23s] loading Qwen/Qwen2.5-1.5B-Instruct
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   2%|▏         | 8/338 [00:00<00:05, 57.94it/s]Loading weights:   4%|▍         | 14/338 [00:00<00:08, 40.15it/s]Loading weights:   9%|▊         | 29/338 [00:00<00:04, 69.47it/s]Loading weights:  12%|█▏        | 42/338 [00:00<00:03, 87.48it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:04, 67.11it/s]Loading weights:  20%|██        | 68/338 [00:00<00:03, 70.58it/s]Loading weights:  25%|██▌       | 85/338 [00:01<00:03, 80.19it/s]Loading weights:  29%|██▉       | 98/338 [00:01<00:02, 84.02it/s]Loading weights:  32%|███▏      | 107/338 [00:01<00:02, 84.08it/s]Loading weights:  34%|███▍      | 116/338 [00:01<00:03, 65.32it/s]Loading weights:  38%|███▊      | 130/338 [00:01<00:03, 68.95it/s]Loading weights:  44%|████▍     | 148/338 [00:02<00:02, 73.28it/s]Loading weights:  48%|████▊     | 161/338 [00:02<00:02, 83.23it/s]Loading weights:  51%|█████     | 173/338 [00:02<00:01, 84.58it/s]Loading weights:  54%|█████▍    | 182/338 [00:02<00:02, 74.95it/s]Loading weights:  56%|█████▌    | 190/338 [00:02<00:02, 71.43it/s]Loading weights:  59%|█████▊    | 198/338 [00:02<00:02, 67.96it/s]Loading weights:  62%|██████▏   | 211/338 [00:02<00:01, 80.03it/s]Loading weights:  65%|██████▌   | 220/338 [00:02<00:01, 75.24it/s]Loading weights:  69%|██████▉   | 233/338 [00:03<00:01, 69.51it/s]Loading weights:  72%|███████▏  | 244/338 [00:03<00:01, 72.42it/s]Loading weights:  75%|███████▌  | 254/338 [00:03<00:01, 74.70it/s]Loading weights:  78%|███████▊  | 264/338 [00:03<00:01, 57.50it/s]Loading weights:  80%|████████  | 271/338 [00:03<00:01, 57.38it/s]Loading weights:  82%|████████▏ | 278/338 [00:03<00:01, 55.51it/s]Loading weights:  86%|████████▌ | 289/338 [00:04<00:00, 59.56it/s]Loading weights:  91%|█████████▏| 309/338 [00:04<00:00, 85.16it/s]Loading weights:  94%|█████████▍| 319/338 [00:04<00:00, 70.41it/s]Loading weights: 100%|██████████| 338/338 [00:04<00:00, 74.03it/s]
+[12:20:24 +94s] model loaded
+[12:20:24 +94s] workload best_of_n: shared prefix: 16437 tokens, 32 siblings in batches of 16, top-k 512 (3.1%), block 64
+prefill 5.2s
+[12:20:29 +100s] KV prefix 0.439 GiB -> 7.023 GiB after repeat for 16 siblings (x16.0)
+[12:20:31 +101s] siblings 0-15: step    0 [1s]
+[12:20:47 +117s] siblings 0-15: step   64 [17s]
+[12:21:04 +134s] siblings 0-15: step  127 [34s]
+[12:21:04 +134s] siblings 16-31: step    0 [0s]
+[12:21:21 +151s] siblings 16-31: step   64 [17s]
+[12:21:37 +168s] siblings 16-31: step  127 [34s]
+step    0  distinct=2  jaccard tok=0.849 blk=0.887  union_factor=1.13 (of 32; 1.13 w/o edges)  implied_o=0.996  mass@k=0.926
+step   16  distinct=32  jaccard tok=0.404 blk=0.600  union_factor=2.02 (of 32; 2.04 w/o edges)  implied_o=0.967  mass@k=0.873
+step   32  distinct=32  jaccard tok=0.374 blk=0.568  union_factor=2.11 (of 32; 2.13 w/o edges)  implied_o=0.964  mass@k=0.855
+step   48  distinct=32  jaccard tok=0.319 blk=0.541  union_factor=2.17 (of 32; 2.20 w/o edges)  implied_o=0.962  mass@k=0.848
+step   64  distinct=32  jaccard tok=0.304 blk=0.525  union_factor=2.24 (of 32; 2.26 w/o edges)  implied_o=0.960  mass@k=0.845
+step   80  distinct=32  jaccard tok=0.310 blk=0.535  union_factor=2.22 (of 32; 2.25 w/o edges)  implied_o=0.961  mass@k=0.834
+step   96  distinct=32  jaccard tok=0.330 blk=0.537  union_factor=2.24 (of 32; 2.27 w/o edges)  implied_o=0.960  mass@k=0.842
+step  112  distinct=32  jaccard tok=0.282 blk=0.515  union_factor=2.22 (of 32; 2.25 w/o edges)  implied_o=0.961  mass@k=0.833
+step  127  distinct=32  jaccard tok=0.298 blk=0.519  union_factor=2.23 (of 32; 2.26 w/o edges)  implied_o=0.960  mass@k=0.839
+[12:21:43 +173s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=5.18 kv_prefix_gib=0.439 sibling_batch=16 kv_after_repeat_gib=7.023 kv_copy_factor=16.0 repeat_alloc_gib=7.023 decode_s=68.05 decode_ms_per_step=531.6 run_s=79.59 peak_alloc_gib=12.285 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_groups/data/overlap_best_of_n_n32_k0.03125_b64_p16384_s0_8a6fed9d.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_groups/data/overlap_best_of_n_n32_k0.03125_b64_p16384_s0_8a6fed9d.png

@@ -1,0 +1,789 @@
+{
+ "runs": [
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s0_8c1508bc"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n32_k0.03125_b64_p16384_s0_8a6fed9d"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n64_k0.03125_b64_p16384_s0_cd59e55b"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s0_pride_and_prejudice_66a3ca4d"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n32_k0.03125_b64_p16384_s0_pride_and_prejudice_963ec36a"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n64_k0.03125_b64_p16384_s0_pride_and_prejudice_8117f029"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s1_3f1023bc"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n32_k0.03125_b64_p16384_s1_2f2babce"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n64_k0.03125_b64_p16384_s1_b8263b82"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s1_pride_and_prejudice_94b1fac1"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n32_k0.03125_b64_p16384_s1_pride_and_prejudice_0f12fe24"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n64_k0.03125_b64_p16384_s1_pride_and_prejudice_d1a7250e"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s2_80d7711c"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n32_k0.03125_b64_p16384_s2_d9b68870"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n64_k0.03125_b64_p16384_s2_c671cd45"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n16_k0.03125_b64_p16384_s2_pride_and_prejudice_adcbd45a"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n32_k0.03125_b64_p16384_s2_pride_and_prejudice_e596dd60"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n64_k0.03125_b64_p16384_s2_pride_and_prejudice_da8b1ddf"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s0_afe40449"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n32_k0.03125_b64_p16384_s0_19549032"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n64_k0.03125_b64_p16384_s0_57badf6e"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s0_pride_and_prejudice_517f7c68"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n32_k0.03125_b64_p16384_s0_pride_and_prejudice_cb3408ee"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n64_k0.03125_b64_p16384_s0_pride_and_prejudice_8bbf3580"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s1_946babbe"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n32_k0.03125_b64_p16384_s1_c8dd87fa"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n64_k0.03125_b64_p16384_s1_741981a8"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s1_pride_and_prejudice_56ca4da9"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n32_k0.03125_b64_p16384_s1_pride_and_prejudice_2069c167"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 1,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n64_k0.03125_b64_p16384_s1_pride_and_prejudice_cf17d3f7"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s2_c3dab328"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n32_k0.03125_b64_p16384_s2_f4216b20"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n64_k0.03125_b64_p16384_s2_2a30481b"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 16,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n16_k0.03125_b64_p16384_s2_pride_and_prejudice_46c2eb5d"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n32_k0.03125_b64_p16384_s2_pride_and_prejudice_4c09b637"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": "data/docs/pride_and_prejudice.txt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 2,
+    "sibling_batch": 16,
+    "siblings": 64,
+    "steps": 128,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n64_k0.03125_b64_p16384_s2_pride_and_prejudice_5cd71172"
+  }
+ ],
+ "spec": {
+  "base": {
+   "block_size": 64,
+   "chunk": 2048,
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "prefix_tokens": 16384,
+   "sibling_batch": 16,
+   "steps": 128,
+   "temperature": 0.8,
+   "topk_ratio": 0.03125
+  },
+  "grids": [
+   {
+    "doc": [
+     null,
+     "data/docs/pride_and_prejudice.txt"
+    ],
+    "question": [
+     "Summarize this document in detail. Cite specific passages, names and details."
+    ],
+    "seed": [
+     0,
+     1,
+     2
+    ],
+    "siblings": [
+     16,
+     32,
+     64
+    ],
+    "workload": [
+     "best_of_n"
+    ]
+   },
+   {
+    "doc": [
+     null,
+     "data/docs/pride_and_prejudice.txt"
+    ],
+    "questions_file": [
+     "data/questions/general64.txt"
+    ],
+    "seed": [
+     0,
+     1,
+     2
+    ],
+    "siblings": [
+     16,
+     32,
+     64
+    ],
+    "workload": [
+     "many_questions"
+    ]
+   }
+  ],
+  "name": "overlap_groups",
+  "reference": {
+   "block_size": 64,
+   "prefix_tokens": 16384,
+   "siblings": 32,
+   "topk_ratio": 0.03125
+  }
+ }
+}

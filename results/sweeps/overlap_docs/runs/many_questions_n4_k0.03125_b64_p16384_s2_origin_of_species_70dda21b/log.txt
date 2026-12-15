@@ -1,0 +1,18 @@
+
+=== 2026-11-16T14:44:34-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 4 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 2 --prefix-tokens 16384 --tag many_questions_n4_k0.03125_b64_p16384_s2_origin_of_species_70dda21b --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data --doc data/docs/origin_of_species.txt --questions-file data/questions/general.txt
+[14:44:35 +2213s] workload many_questions: shared prefix: 16415 tokens, 4 siblings, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [18, 16, 16, 21]
+prefill 3.7s
+[14:44:39 +2216s] KV prefix 0.438 GiB -> 1.753 GiB after repeat for 4 siblings (x4.0)
+step    0  distinct=4  jaccard tok=0.424 blk=0.652  union_factor=1.42 (of 4; 1.43 w/o edges)  implied_o=0.861  mass@k=0.864  [0s]
+step   16  distinct=4  jaccard tok=0.286 blk=0.586  union_factor=1.50 (of 4; 1.51 w/o edges)  implied_o=0.835  mass@k=0.841  [2s]
+step   32  distinct=4  jaccard tok=0.228 blk=0.525  union_factor=1.61 (of 4; 1.62 w/o edges)  implied_o=0.797  mass@k=0.836  [4s]
+step   48  distinct=4  jaccard tok=0.253 blk=0.525  union_factor=1.63 (of 4; 1.64 w/o edges)  implied_o=0.790  mass@k=0.823  [6s]
+step   64  distinct=4  jaccard tok=0.226 blk=0.525  union_factor=1.60 (of 4; 1.61 w/o edges)  implied_o=0.800  mass@k=0.823  [8s]
+step   80  distinct=4  jaccard tok=0.221 blk=0.523  union_factor=1.59 (of 4; 1.60 w/o edges)  implied_o=0.802  mass@k=0.839  [10s]
+step   96  distinct=4  jaccard tok=0.264 blk=0.547  union_factor=1.58 (of 4; 1.59 w/o edges)  implied_o=0.808  mass@k=0.844  [11s]
+step  112  distinct=4  jaccard tok=0.175 blk=0.501  union_factor=1.64 (of 4; 1.65 w/o edges)  implied_o=0.786  mass@k=0.824  [13s]
+step  127  distinct=4  jaccard tok=0.205 blk=0.509  union_factor=1.60 (of 4; 1.61 w/o edges)  implied_o=0.799  mass@k=0.828  [15s]
+[14:44:54 +2232s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.69 kv_prefix_gib=0.438 kv_after_repeat_gib=1.753 kv_copy_factor=4.0 repeat_alloc_gib=1.314 decode_s=15.18 decode_ms_per_step=118.6 run_s=19.74 peak_alloc_gib=7.834 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data/overlap_many_questions_n4_k0.03125_b64_p16384_s2_origin_of_species_70dda21b.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data/overlap_many_questions_n4_k0.03125_b64_p16384_s2_origin_of_species_70dda21b.png

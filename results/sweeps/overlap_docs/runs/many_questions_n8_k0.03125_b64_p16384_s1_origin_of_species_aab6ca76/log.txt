@@ -1,0 +1,18 @@
+
+=== 2026-11-16T14:38:33-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 8 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 1 --prefix-tokens 16384 --tag many_questions_n8_k0.03125_b64_p16384_s1_origin_of_species_aab6ca76 --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data --doc data/docs/origin_of_species.txt --questions-file data/questions/general.txt
+[14:38:34 +1852s] workload many_questions: shared prefix: 16415 tokens, 8 siblings, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [23, 15, 18, 18, 18, 25, 17, 17]
+prefill 3.7s
+[14:38:38 +1855s] KV prefix 0.438 GiB -> 3.507 GiB after repeat for 8 siblings (x8.0)
+step    0  distinct=4  jaccard tok=0.520 blk=0.722  union_factor=1.45 (of 8; 1.46 w/o edges)  implied_o=0.936  mass@k=0.851  [0s]
+step   16  distinct=8  jaccard tok=0.240 blk=0.560  union_factor=1.74 (of 8; 1.75 w/o edges)  implied_o=0.894  mass@k=0.791  [3s]
+step   32  distinct=8  jaccard tok=0.208 blk=0.511  union_factor=1.84 (of 8; 1.86 w/o edges)  implied_o=0.880  mass@k=0.803  [6s]
+step   48  distinct=8  jaccard tok=0.174 blk=0.487  union_factor=1.87 (of 8; 1.89 w/o edges)  implied_o=0.875  mass@k=0.793  [9s]
+step   64  distinct=8  jaccard tok=0.188 blk=0.494  union_factor=1.85 (of 8; 1.86 w/o edges)  implied_o=0.879  mass@k=0.798  [12s]
+step   80  distinct=8  jaccard tok=0.172 blk=0.465  union_factor=1.91 (of 8; 1.92 w/o edges)  implied_o=0.871  mass@k=0.795  [15s]
+step   96  distinct=8  jaccard tok=0.166 blk=0.453  union_factor=1.96 (of 8; 1.97 w/o edges)  implied_o=0.863  mass@k=0.798  [17s]
+step  112  distinct=8  jaccard tok=0.165 blk=0.464  union_factor=1.91 (of 8; 1.92 w/o edges)  implied_o=0.871  mass@k=0.797  [20s]
+step  127  distinct=8  jaccard tok=0.179 blk=0.484  union_factor=1.85 (of 8; 1.87 w/o edges)  implied_o=0.878  mass@k=0.794  [23s]
+[14:39:01 +1879s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.69 kv_prefix_gib=0.438 kv_after_repeat_gib=3.507 kv_copy_factor=8.0 repeat_alloc_gib=3.066 decode_s=22.96 decode_ms_per_step=179.4 run_s=27.77 peak_alloc_gib=7.834 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data/overlap_many_questions_n8_k0.03125_b64_p16384_s1_origin_of_species_aab6ca76.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data/overlap_many_questions_n8_k0.03125_b64_p16384_s1_origin_of_species_aab6ca76.png

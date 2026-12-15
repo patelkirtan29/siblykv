@@ -1,0 +1,93 @@
+{
+ "runs": [
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": "Summarize this document in detail. Cite specific passages, names and details.",
+    "questions_file": null,
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "best_of_n"
+   },
+   "run_id": "best_of_n_n32_k0.03125_b64_p16384_s0_cf25f2d9"
+  },
+  {
+   "config": {
+    "block_size": 64,
+    "chunk": 2048,
+    "doc": null,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prefix_tokens": 16384,
+    "question": null,
+    "questions_file": "data/questions/general64.txt",
+    "save_selections": false,
+    "seed": 0,
+    "sibling_batch": 16,
+    "siblings": 32,
+    "steps": 8,
+    "temperature": 0.8,
+    "topk_ratio": 0.03125,
+    "workload": "many_questions"
+   },
+   "run_id": "many_questions_n32_k0.03125_b64_p16384_s0_35743fa8"
+  }
+ ],
+ "spec": {
+  "base": {
+   "block_size": 64,
+   "chunk": 2048,
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "prefix_tokens": 16384,
+   "sibling_batch": 16,
+   "steps": 8,
+   "temperature": 0.8,
+   "topk_ratio": 0.03125
+  },
+  "grids": [
+   {
+    "question": [
+     "Summarize this document in detail. Cite specific passages, names and details."
+    ],
+    "seed": [
+     0
+    ],
+    "siblings": [
+     32
+    ],
+    "workload": [
+     "best_of_n"
+    ]
+   },
+   {
+    "questions_file": [
+     "data/questions/general64.txt"
+    ],
+    "seed": [
+     0
+    ],
+    "siblings": [
+     32
+    ],
+    "workload": [
+     "many_questions"
+    ]
+   }
+  ],
+  "name": "overlap_groups_smoke_umiacs",
+  "reference": {
+   "block_size": 64,
+   "prefix_tokens": 16384,
+   "siblings": 32,
+   "topk_ratio": 0.03125
+  }
+ }
+}

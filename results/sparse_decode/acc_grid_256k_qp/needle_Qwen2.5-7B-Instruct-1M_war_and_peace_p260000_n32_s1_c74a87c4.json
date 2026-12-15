@@ -1,0 +1,422 @@
+{
+ "prefix_len": 259881,
+ "needles": [
+  [
+   "Theodora Thornbury",
+   "499721"
+  ],
+  [
+   "Ophelia Oakes",
+   "819830"
+  ],
+  [
+   "Juliet Jarvis",
+   "327120"
+  ],
+  [
+   "Gilbert Goodwin",
+   "542621"
+  ],
+  [
+   "Delphine Darrow",
+   "861111"
+  ],
+  [
+   "Eleanor Fairbanks",
+   "130451"
+  ],
+  [
+   "Sebastian Sinclair",
+   "653259"
+  ],
+  [
+   "Horace Ingram",
+   "332460"
+  ],
+  [
+   "Ignatius Irving",
+   "900798"
+  ],
+  [
+   "Phineas Pike",
+   "559158"
+  ],
+  [
+   "Florence Fitzroy",
+   "619896"
+  ],
+  [
+   "Harriet Holloway",
+   "679715"
+  ],
+  [
+   "Tobias Trelawney",
+   "344406"
+  ],
+  [
+   "Beatrix Blackwood",
+   "462493"
+  ],
+  [
+   "Octavia Pemberton",
+   "342081"
+  ],
+  [
+   "Gwendolyn Hartwell",
+   "809727"
+  ],
+  [
+   "Lysander Lowell",
+   "329408"
+  ],
+  [
+   "Bernard Calloway",
+   "897911"
+  ],
+  [
+   "Fiona Fairweather",
+   "581929"
+  ],
+  [
+   "Edmund Everhart",
+   "403858"
+  ],
+  [
+   "Quentin Quartermaine",
+   "122533"
+  ],
+  [
+   "Abigail Ashworth",
+   "536396"
+  ],
+  [
+   "Isaac Ironside",
+   "978264"
+  ],
+  [
+   "Wendell West",
+   "683484"
+  ],
+  [
+   "Percival Quinlan",
+   "773494"
+  ],
+  [
+   "Peregrine Price",
+   "204857"
+  ],
+  [
+   "Silas Snow",
+   "294936"
+  ],
+  [
+   "Winifred Whitlock",
+   "759924"
+  ],
+  [
+   "Bettina Barlow",
+   "858790"
+  ],
+  [
+   "Neville Nightingale",
+   "410787"
+  ],
+  [
+   "Matilda Merriweather",
+   "226762"
+  ],
+  [
+   "Ursula Upton",
+   "879245"
+  ]
+ ],
+ "prefill_s": 522.8,
+ "settings": {
+  "dense": {
+   "mode": "dense",
+   "topk_ratio": null,
+   "topk": 259881,
+   "block_size": null,
+   "accuracy": 0.9375,
+   "correct": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "answers": [
+    "The passcode of Theodora Thornbury is 499721.",
+    "The passcode of Ophelia Oakes is 819830.",
+    "The passcode of Juliet Jarvis is 327120.",
+    "The passcode of Gilbert Goodwin is 542621.",
+    "The passcode of Delphine Darrow is 861111.",
+    "The passcode of Eleanor Fairbanks is 130451.",
+    "The passcode of Sebastian Sinclair is 559158.",
+    "The passcode of Horace Ingram is 332460.",
+    "The passcode of Ignatius Irving is 900798.",
+    "The passcode of Phineas Pike is 559158.",
+    "The passcode of Florence Fitzroy is 619896.",
+    "The passcode of Harriet Holloway is 679715.",
+    "The passcode of Tobias Trelawney is 344406.",
+    "The passcode of Beatrix Blackwood is 462493.",
+    "The passcode of Octavia Pemberton is 342081.",
+    "The passcode of Gwendolyn Hartwell is 809727.",
+    "The passcode of Lysander Lowell is 329408.",
+    "The passcode of Bernard Calloway is 897911.",
+    "The passcode of Fiona Fairweather is 581929.",
+    "The passcode of Edmund Everhart is 403858.",
+    "The passcode of Quentin Quartermaine is 122533.",
+    "The passcode of Abigail Ashworth is 536396.",
+    "The passcode of Isaac Ironside is 978264.",
+    "The passcode of Wendell West is 683484.",
+    "The passcode of Percival Quinlan is 773494.",
+    "The passcode of Peregrine Price is 204857.",
+    "The passcode of Silas Snow is 604471.",
+    "The passcode of Winifred Whitlock is 759924.",
+    "The passcode of Bettina Barlow is 858790.",
+    "The passcode of Neville Nightingale is 410787.",
+    "The passcode of Matilda Merriweather is 226762.",
+    "The passcode of Ursula Upton is 879245."
+   ],
+   "prefix_tokens_attended": 259881
+  },
+  "topk_blk@k0.03125_b64": {
+   "mode": "topk_blk",
+   "topk_ratio": 0.03125,
+   "topk": 8121,
+   "block_size": 64,
+   "accuracy": 0.96875,
+   "correct": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "answers": [
+    "The passcode of Theodora Thornbury is 499721.",
+    "The passcode of Ophelia Oakes is 819830.",
+    "The passcode of Juliet Jarvis is 327120.",
+    "The passcode of Gilbert Goodwin is 542621.",
+    "The passcode of Delphine Darrow is 861111.",
+    "The passcode of Eleanor Fairbanks is 130451.",
+    "The passcode of Sebastian Sinclair is 653259.",
+    "The passcode of Horace Ingram is 332460.",
+    "The passcode of Ignatius Irving is 900798.",
+    "The passcode of Phineas Pike is 559158.",
+    "The passcode of Florence Fitzroy is 619896.",
+    "The passcode of Harriet Holloway is 679715.",
+    "The passcode of Tobias Trelawney is 344406.",
+    "The passcode of Beatrix Blackwood is 462493.",
+    "The passcode of Octavia Pemberton is 342081.",
+    "The passcode of Gwendolyn Hartwell is 809727.",
+    "The passcode of Lysander Lowell is 329408.",
+    "The passcode of Bernard Calloway is 897911.",
+    "The passcode of Fiona Fairweather is 581929.",
+    "The passcode of Edmund Everhart is 403858.",
+    "The passcode of Quentin Quartermaine is 122533.",
+    "The passcode of Abigail Ashworth is 536396.",
+    "The passcode of Isaac Ironside is 978264.",
+    "The passcode of Wendell West is 683484.",
+    "The passcode of Percival Quinlan is 773494.",
+    "The passcode of Peregrine Price is 204857.",
+    "The passcode of Silas Snow is 602327.",
+    "The passcode of Winifred Whitlock is 759924.",
+    "The passcode of Bettina Barlow is 858790.",
+    "The passcode of Neville Nightingale is 410787.",
+    "The passcode of Matilda Merriweather is 226762.",
+    "The passcode of Ursula Upton is 879245."
+   ],
+   "prefix_tokens_attended": 71931.2461267916,
+   "union_tokens_attended": 126712.3984962406,
+   "blocks_per_sibling": 1124.2845567402087,
+   "union_blocks": 1980.2406015037593,
+   "union_factor_blk": 1.761333987585261
+  },
+  "union_blk@k0.03125_b64": {
+   "mode": "union_blk",
+   "topk_ratio": 0.03125,
+   "topk": 8121,
+   "block_size": 64,
+   "accuracy": 0.96875,
+   "correct": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "answers": [
+    "The passcode of Theodora Thornbury is 499721.",
+    "The passcode of Ophelia Oakes is 819830.",
+    "The passcode of Juliet Jarvis is 327120.",
+    "The passcode of Gilbert Goodwin is 542621.",
+    "The passcode of Delphine Darrow is 861111.",
+    "The passcode of Eleanor Fairbanks is 130451.",
+    "The passcode of Sebastian Sinclair is 653259.",
+    "The passcode of Horace Ingram is 332460.",
+    "The passcode of Ignatius Irving is 900798.",
+    "The passcode of Phineas Pike is 559158.",
+    "The passcode of Florence Fitzroy is 619896.",
+    "The passcode of Harriet Holloway is 679715.",
+    "The passcode of Tobias Trelawney is 344406.",
+    "The passcode of Beatrix Blackwood is 462493.",
+    "The passcode of Octavia Pemberton is 342081.",
+    "The passcode of Gwendolyn Hartwell is 809727.",
+    "The passcode of Lysander Lowell is 329408.",
+    "The passcode of Bernard Calloway is 897911.",
+    "The passcode of Fiona Fairweather is 581929.",
+    "The passcode of Edmund Everhart is 403858.",
+    "The passcode of Quentin Quartermaine is 122533.",
+    "The passcode of Abigail Ashworth is 536396.",
+    "The passcode of Isaac Ironside is 978264.",
+    "The passcode of Wendell West is 683484.",
+    "The passcode of Percival Quinlan is 773494.",
+    "The passcode of Peregrine Price is 204857.",
+    "The passcode of Silas Snow is 602327.",
+    "The passcode of Winifred Whitlock is 759924.",
+    "The passcode of Bettina Barlow is 858790.",
+    "The passcode of Neville Nightingale is 410787.",
+    "The passcode of Matilda Merriweather is 226762.",
+    "The passcode of Ursula Upton is 879245."
+   ],
+   "prefix_tokens_attended": 126190.89522879464,
+   "union_tokens_attended": 126190.8947368421,
+   "blocks_per_sibling": 1126.6646261000096,
+   "union_blocks": 1972.092105263158,
+   "union_factor_blk": 1.750380778430602
+  }
+ },
+ "args": {
+  "task": "needle",
+  "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+  "device_map": "auto",
+  "doc": "data/docs/war_and_peace.txt",
+  "question": "Summarize this document in detail. Cite specific passages, names and details.",
+  "prefix_tokens": 260000,
+  "siblings": 32,
+  "steps": 64,
+  "answer_tokens": 24,
+  "save_pages": false,
+  "needle_style": "hard",
+  "topk_ratios": [
+   0.03125
+  ],
+  "block_sizes": [
+   64
+  ],
+  "modes": [
+   "dense",
+   "topk_blk",
+   "union_blk"
+  ],
+  "share_bonuses": [
+   0.1,
+   0.3
+  ],
+  "temperature": 0.8,
+  "chunk": 4096,
+  "seed": 1,
+  "selector": "indexer",
+  "indexer_ckpt": "~/sibylkv-ckpt/indexer_Qwen2.5-7B-Instruct-1M_long.pt",
+  "kv_precision": "int4_kc",
+  "kv_skip_layers": [
+   0,
+   1,
+   27
+  ],
+  "kv_keep_keys": false,
+  "kv_store": "real",
+  "kv_prefill": "quant",
+  "tag": null,
+  "outdir": "results/sparse_decode/acc_grid_256k_qp"
+ },
+ "run_s": 779.9,
+ "kv_store": "real",
+ "kv_prefill": "quant",
+ "prefix_store_gib": 5.069,
+ "gpu": "NVIDIA RTX A5000",
+ "peak_gib": 17.79
+}

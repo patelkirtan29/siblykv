@@ -1,0 +1,42 @@
+
+=== 2026-11-16T14:47:22-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 4 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag best_of_n_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_3b36c584 --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/bench_selections/data --doc data/docs/pride_and_prejudice.txt --question Summarize this document in detail. Cite specific passages, names and details. --save-selections
+--- Logging error ---
+Traceback (most recent call last):
+  File "/opt/local/stow/Python3-3.11.11/lib/python3.11/logging/__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/run_sweep.py", line 58, in <module>
+    sys.exit(main())
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/run_sweep.py", line 51, in main
+    c = run_sweep(spec, a.root, executor=executor, max_attempts=a.max_attempts, force=a.force, only=a.only,
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/../sibylkv_exp/runner.py", line 289, in run_sweep
+    rc = executor(cmd, paths.log(cfg.run_id), timeout)
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/../sibylkv_exp/runner.py", line 171, in __call__
+    self._load_main()(argv, models=self.models)
+  File "/fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py", line 137, in main
+    doc_ids = tok(load_document(a.doc), add_special_tokens=False).input_ids[: a.prefix_tokens]
+  File "/fs/classhomes/vpuranam/.venvs/sibylkv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2543, in __call__
+    encodings = self._encode_plus(
+  File "/fs/classhomes/vpuranam/.venvs/sibylkv/lib/python3.11/site-packages/transformers/tokenization_utils_tokenizers.py", line 1127, in _encode_plus
+    self._eventual_warn_about_too_long_sequence(input_ids, max_length, verbose)
+  File "/fs/classhomes/vpuranam/.venvs/sibylkv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2993, in _eventual_warn_about_too_long_sequence
+    logger.warning(
+Message: 'Token indices sequence length is longer than the specified maximum sequence length for this model (171750 > 131072). Running this sequence through the model will result in indexing errors'
+Arguments: ()
+[14:47:22 +202s] workload best_of_n: shared prefix: 16437 tokens, 4 siblings, top-k 512 (3.1%), block 64
+prefill 3.7s
+[14:47:26 +205s] KV prefix 0.439 GiB -> 1.756 GiB after repeat for 4 siblings (x4.0)
+step    0  distinct=2  jaccard tok=0.751 blk=0.819  union_factor=1.27 (of 4; 1.27 w/o edges)  implied_o=0.911  mass@k=0.911  [0s]
+step   16  distinct=4  jaccard tok=0.397 blk=0.572  union_factor=1.52 (of 4; 1.53 w/o edges)  implied_o=0.827  mass@k=0.871  [2s]
+step   32  distinct=4  jaccard tok=0.302 blk=0.519  union_factor=1.66 (of 4; 1.67 w/o edges)  implied_o=0.780  mass@k=0.835  [4s]
+step   48  distinct=4  jaccard tok=0.247 blk=0.518  union_factor=1.60 (of 4; 1.61 w/o edges)  implied_o=0.798  mass@k=0.816  [6s]
+step   64  distinct=4  jaccard tok=0.240 blk=0.492  union_factor=1.65 (of 4; 1.66 w/o edges)  implied_o=0.783  mass@k=0.824  [8s]
+step   80  distinct=4  jaccard tok=0.245 blk=0.492  union_factor=1.66 (of 4; 1.67 w/o edges)  implied_o=0.780  mass@k=0.793  [10s]
+step   96  distinct=4  jaccard tok=0.219 blk=0.463  union_factor=1.72 (of 4; 1.73 w/o edges)  implied_o=0.760  mass@k=0.801  [12s]
+step  112  distinct=4  jaccard tok=0.210 blk=0.443  union_factor=1.74 (of 4; 1.75 w/o edges)  implied_o=0.755  mass@k=0.822  [13s]
+step  127  distinct=4  jaccard tok=0.260 blk=0.477  union_factor=1.70 (of 4; 1.71 w/o edges)  implied_o=0.767  mass@k=0.839  [15s]
+[14:47:41 +220s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.69 kv_prefix_gib=0.439 kv_after_repeat_gib=1.756 kv_copy_factor=4.0 repeat_alloc_gib=1.316 decode_s=15.19 decode_ms_per_step=118.6 run_s=19.42 peak_alloc_gib=7.834 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/bench_selections/data/overlap_best_of_n_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_3b36c584_selections.pt
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/bench_selections/data/overlap_best_of_n_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_3b36c584.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/bench_selections/data/overlap_best_of_n_n4_k0.03125_b64_p16384_s0_pride_and_prejudice_3b36c584.png

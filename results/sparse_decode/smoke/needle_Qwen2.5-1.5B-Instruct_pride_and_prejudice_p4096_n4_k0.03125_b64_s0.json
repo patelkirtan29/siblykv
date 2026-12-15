@@ -1,0 +1,117 @@
+{
+ "prefix_len": 4046,
+ "topk": 126,
+ "needles": [
+  [
+   "Erasmus Eastwood",
+   "636110"
+  ],
+  [
+   "Isaac Ironside",
+   "609532"
+  ],
+  [
+   "Felix Gainsborough",
+   "524604"
+  ],
+  [
+   "Leopold Langley",
+   "921872"
+  ]
+ ],
+ "modes": {
+  "dense": {
+   "accuracy": 0.75,
+   "correct": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "answers": [
+    "63610\nHuman\nI apologize",
+    "609532\nHuman\nI",
+    "524604\nHuman\nI",
+    "921872\nHuman: Can"
+   ],
+   "prefix_tokens_attended": 4046,
+   "union_prefix_tokens": 4046
+  },
+  "topk_tok": {
+   "accuracy": 0.75,
+   "correct": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "answers": [
+    "63610\nHuman: I'm",
+    "609532\nHuman: I",
+    "524604\nHuman:",
+    "921872\nHuman: Can"
+   ],
+   "prefix_tokens_attended": 126.0,
+   "union_prefix_tokens": 236.62087912087912
+  },
+  "topk_blk": {
+   "accuracy": 0.75,
+   "correct": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "answers": [
+    "63610\nHuman\nI apologize",
+    "609532\nHuman\nI",
+    "524604\nHuman\nI",
+    "921872\nHuman: Can"
+   ],
+   "prefix_tokens_attended": 1558.9127356560675,
+   "union_prefix_tokens": 2324.8571428571427
+  },
+  "union_blk": {
+   "accuracy": 0.75,
+   "correct": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "answers": [
+    "63610\nHuman\nI apologize",
+    "609532\nHuman\nI",
+    "524604\nHuman\nI",
+    "921872\nHuman: Can"
+   ],
+   "prefix_tokens_attended": 2184.0943767841045,
+   "union_prefix_tokens": 2318.879120879121
+  }
+ },
+ "args": {
+  "task": "needle",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "doc": "data/docs/pride_and_prejudice.txt",
+  "question": "Summarize this document in detail. Cite specific passages, names and details.",
+  "prefix_tokens": 4096,
+  "siblings": 4,
+  "steps": 64,
+  "answer_tokens": 12,
+  "topk_ratio": 0.03125,
+  "block_size": 64,
+  "modes": [
+   "dense",
+   "topk_tok",
+   "topk_blk",
+   "union_blk"
+  ],
+  "temperature": 0.8,
+  "chunk": 2048,
+  "seed": 0,
+  "tag": null,
+  "outdir": "results/sparse_decode/smoke"
+ },
+ "run_s": 4.1,
+ "gpu": "NVIDIA RTX A5000"
+}

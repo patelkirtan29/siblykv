@@ -1,0 +1,18 @@
+
+=== 2026-11-16T14:40:39-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 16 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 1 --prefix-tokens 16384 --tag many_questions_n16_k0.03125_b64_p16384_s1_federalist_papers_6a5de931 --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data --doc data/docs/federalist_papers.txt --questions-file data/questions/general.txt
+[14:40:40 +1978s] workload many_questions: shared prefix: 16415 tokens, 16 siblings, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [23, 15, 18, 18, 18, 25, 17, 17, 16, 16, 20, 27, 18, 21, 19, 21]
+prefill 3.7s
+[14:40:44 +1981s] KV prefix 0.438 GiB -> 7.013 GiB after repeat for 16 siblings (x16.0)
+step    0  distinct=7  jaccard tok=0.540 blk=0.688  union_factor=1.71 (of 16; 1.73 w/o edges)  implied_o=0.952  mass@k=0.890  [0s]
+step   16  distinct=16  jaccard tok=0.256 blk=0.519  union_factor=2.09 (of 16; 2.11 w/o edges)  implied_o=0.928  mass@k=0.846  [5s]
+step   32  distinct=16  jaccard tok=0.215 blk=0.494  union_factor=2.08 (of 16; 2.10 w/o edges)  implied_o=0.928  mass@k=0.802  [10s]
+step   48  distinct=16  jaccard tok=0.207 blk=0.481  union_factor=2.10 (of 16; 2.12 w/o edges)  implied_o=0.927  mass@k=0.804  [15s]
+step   64  distinct=16  jaccard tok=0.197 blk=0.484  union_factor=2.08 (of 16; 2.09 w/o edges)  implied_o=0.928  mass@k=0.803  [20s]
+step   80  distinct=16  jaccard tok=0.199 blk=0.486  union_factor=2.06 (of 16; 2.08 w/o edges)  implied_o=0.929  mass@k=0.806  [24s]
+step   96  distinct=16  jaccard tok=0.197 blk=0.468  union_factor=2.12 (of 16; 2.14 w/o edges)  implied_o=0.926  mass@k=0.792  [29s]
+step  112  distinct=16  jaccard tok=0.201 blk=0.461  union_factor=2.14 (of 16; 2.16 w/o edges)  implied_o=0.924  mass@k=0.810  [34s]
+step  127  distinct=16  jaccard tok=0.179 blk=0.434  union_factor=2.19 (of 16; 2.21 w/o edges)  implied_o=0.921  mass@k=0.808  [39s]
+[14:41:23 +2020s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.69 kv_prefix_gib=0.438 kv_after_repeat_gib=7.013 kv_copy_factor=16.0 repeat_alloc_gib=6.573 decode_s=38.76 decode_ms_per_step=302.8 run_s=44.27 peak_alloc_gib=12.231 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data/overlap_many_questions_n16_k0.03125_b64_p16384_s1_federalist_papers_6a5de931.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data/overlap_many_questions_n16_k0.03125_b64_p16384_s1_federalist_papers_6a5de931.png

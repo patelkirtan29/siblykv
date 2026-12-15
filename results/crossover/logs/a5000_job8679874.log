@@ -1,0 +1,140 @@
+[16:36:43] job 8679874 on tron49.umiacs.umd.edu: 1 x NVIDIA RTX A5000, 620.70.06
+  	[4mGPU0	NIC0	NIC1	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+  GPU0	 X 	SYS	SYS	9-12	0		N/A
+  NIC0	SYS	 X 	PIX				
+  NIC1	SYS	PIX	 X 				
+  
+  Legend:
+  
+    X    = Self
+    SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+    NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+    PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+    PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+    PIX  = Connection traversing at most a single PCIe bridge
+    NV#  = Connection traversing a bonded set of # NVLinks
+  
+  NIC Legend:
+  
+    NIC0: mlx5_0
+    NIC1: mlx5_1
+  
+[16:36:44] GPU tests
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+../.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/cute_dsl/availability.py:136
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+tests/test_synth_select.py::test_bench_kernels_synthetic_gpu
+  /fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+358 passed, 4 skipped, 19 warnings in 176.34s (0:02:56)
+[16:39:44] pytest exit 0
+[16:39:44] grid d=1: lengths 65536,131072,262144 | siblings 4,8,16,32 | overlaps low,mid,high | kv bf16,fp8_token_head | sibyl_fi_union -> results/crossover/a5000_w1.csv
+/fs/classhomes/kpatel3/.venvs/sibylkv/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+synth_P65536_b64       n=4  L0  low      sibyl_fi_union         select   0.049  attn   0.043  total   0.093 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=4  L0  mid      sibyl_fi_union         select   0.050  attn   0.033  total   0.082 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=4  L0  high     sibyl_fi_union         select   0.049  attn   0.026  total   0.075 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=8  L0  low      sibyl_fi_union         select   0.062  attn   0.046  total   0.109 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=8  L0  mid      sibyl_fi_union         select   0.062  attn   0.036  total   0.099 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=8  L0  high     sibyl_fi_union         select   0.062  attn   0.028  total   0.091 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=16 L0  low      sibyl_fi_union         select   0.089  attn   0.052  total   0.141 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=16 L0  mid      sibyl_fi_union         select   0.089  attn   0.041  total   0.130 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=16 L0  high     sibyl_fi_union         select   0.089  attn   0.037  total   0.126 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=32 L0  low      sibyl_fi_union         select   0.140  attn   0.073  total   0.214 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=32 L0  mid      sibyl_fi_union         select   0.141  attn   0.054  total   0.195 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=32 L0  high     sibyl_fi_union         select   0.140  attn   0.047  total   0.188 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=4  L0  low      sibyl_fi_union         select   0.065  attn   0.065  total   0.130 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=4  L0  mid      sibyl_fi_union         select   0.065  attn   0.046  total   0.111 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=4  L0  high     sibyl_fi_union         select   0.065  attn   0.036  total   0.101 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=8  L0  low      sibyl_fi_union         select   0.093  attn   0.069  total   0.162 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=8  L0  mid      sibyl_fi_union         select   0.093  attn   0.050  total   0.143 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=8  L0  high     sibyl_fi_union         select   0.094  attn   0.040  total   0.133 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=16 L0  low      sibyl_fi_union         select   0.144  attn   0.074  total   0.218 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=16 L0  mid      sibyl_fi_union         select   0.144  attn   0.055  total   0.199 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=16 L0  high     sibyl_fi_union         select   0.144  attn   0.046  total   0.190 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=32 L0  low      sibyl_fi_union         select   0.241  attn   0.116  total   0.357 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=32 L0  mid      sibyl_fi_union         select   0.241  attn   0.079  total   0.320 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P131072_b64      n=32 L0  high     sibyl_fi_union         select   0.240  attn   0.061  total   0.301 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=4  L0  low      sibyl_fi_union         select   0.103  attn   0.107  total   0.210 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=4  L0  mid      sibyl_fi_union         select   0.100  attn   0.070  total   0.170 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=4  L0  high     sibyl_fi_union         select   0.099  attn   0.053  total   0.152 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=8  L0  low      sibyl_fi_union         select   0.153  attn   0.111  total   0.264 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=8  L0  mid      sibyl_fi_union         select   0.153  attn   0.075  total   0.228 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=8  L0  high     sibyl_fi_union         select   0.153  attn   0.056  total   0.209 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=16 L0  low      sibyl_fi_union         select   0.250  attn   0.117  total   0.367 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=16 L0  mid      sibyl_fi_union         select   0.250  attn   0.080  total   0.330 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=16 L0  high     sibyl_fi_union         select   0.250  attn   0.062  total   0.312 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=32 L0  low      sibyl_fi_union         select   0.444  attn   0.203  total   0.647 ms   group reads  10.9%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=32 L0  mid      sibyl_fi_union         select   0.443  attn   0.129  total   0.572 ms   group reads   6.2%   select=pages graphs=yes kv=bf16
+synth_P262144_b64      n=32 L0  high     sibyl_fi_union         select   0.444  attn   0.092  total   0.536 ms   group reads   3.9%   select=pages graphs=yes kv=bf16
+synth_P65536_b64       n=4  L0  low      sibyl_fi_union         select   0.048  attn   0.038  total   0.087 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=4  L0  mid      sibyl_fi_union         select   0.048  attn   0.028  total   0.077 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=4  L0  high     sibyl_fi_union         select   0.048  attn   0.027  total   0.075 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=8  L0  low      sibyl_fi_union         select   0.062  attn   0.039  total   0.101 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=8  L0  mid      sibyl_fi_union         select   0.062  attn   0.031  total   0.093 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=8  L0  high     sibyl_fi_union         select   0.062  attn   0.028  total   0.090 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=16 L0  low      sibyl_fi_union         select   0.089  attn   0.058  total   0.147 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=16 L0  mid      sibyl_fi_union         select   0.088  attn   0.043  total   0.131 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=16 L0  high     sibyl_fi_union         select   0.088  attn   0.040  total   0.128 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=32 L0  low      sibyl_fi_union         select   0.138  attn   0.084  total   0.222 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=32 L0  mid      sibyl_fi_union         select   0.138  attn   0.060  total   0.198 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P65536_b64       n=32 L0  high     sibyl_fi_union         select   0.138  attn   0.051  total   0.189 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=4  L0  low      sibyl_fi_union         select   0.068  attn   0.051  total   0.119 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=4  L0  mid      sibyl_fi_union         select   0.066  attn   0.039  total   0.105 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=4  L0  high     sibyl_fi_union         select   0.067  attn   0.032  total   0.099 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=8  L0  low      sibyl_fi_union         select   0.095  attn   0.052  total   0.147 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=8  L0  mid      sibyl_fi_union         select   0.092  attn   0.040  total   0.133 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=8  L0  high     sibyl_fi_union         select   0.093  attn   0.034  total   0.127 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=16 L0  low      sibyl_fi_union         select   0.144  attn   0.082  total   0.227 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=16 L0  mid      sibyl_fi_union         select   0.143  attn   0.059  total   0.202 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=16 L0  high     sibyl_fi_union         select   0.144  attn   0.050  total   0.193 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=32 L0  low      sibyl_fi_union         select   0.254  attn   0.137  total   0.391 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=32 L0  mid      sibyl_fi_union         select   0.243  attn   0.092  total   0.335 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P131072_b64      n=32 L0  high     sibyl_fi_union         select   0.241  attn   0.064  total   0.305 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=4  L0  low      sibyl_fi_union         select   0.101  attn   0.075  total   0.175 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=4  L0  mid      sibyl_fi_union         select   0.097  attn   0.051  total   0.148 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=4  L0  high     sibyl_fi_union         select   0.097  attn   0.041  total   0.138 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=8  L0  low      sibyl_fi_union         select   0.157  attn   0.074  total   0.231 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=8  L0  mid      sibyl_fi_union         select   0.148  attn   0.051  total   0.199 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=8  L0  high     sibyl_fi_union         select   0.148  attn   0.040  total   0.189 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=16 L0  low      sibyl_fi_union         select   0.263  attn   0.123  total   0.386 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=16 L0  mid      sibyl_fi_union         select   0.248  attn   0.080  total   0.329 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=16 L0  high     sibyl_fi_union         select   0.249  attn   0.059  total   0.308 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=32 L0  low      sibyl_fi_union         select   0.474  attn   0.227  total   0.702 ms   group reads  10.9%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=32 L0  mid      sibyl_fi_union         select   0.445  attn   0.139  total   0.584 ms   group reads   6.2%   select=pages graphs=yes kv=fp8_token_head
+synth_P262144_b64      n=32 L0  high     sibyl_fi_union         select   0.445  attn   0.101  total   0.546 ms   group reads   3.9%   select=pages graphs=yes kv=fp8_token_head
+wrote results/crossover/a5000_w1.csv (72 rows)
+[16:39:58] grid exit 0

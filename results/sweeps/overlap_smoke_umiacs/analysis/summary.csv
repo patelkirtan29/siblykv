@@ -1,0 +1,5 @@
+workload,siblings,topk_ratio,block_size,prefix_tokens,n_seeds,jaccard_tok_mean,jaccard_tok_std,jaccard_blk_mean,jaccard_blk_std,union_factor_blk_mean,union_factor_blk_std,implied_overlap_blk_mean,implied_overlap_blk_std,blocks_per_sibling_mean,blocks_per_sibling_std,prefix_mass_in_topk_mean,prefix_mass_in_topk_std,union_factor_pred_mean,union_factor_pred_std,gather_savings_mean,gather_savings_std
+best_of_n,2,0.03125,64,4096,1,0.445837,0,0.630513,0,1.23635,0,0.76365,0,24.5,0,0.885656,0,1.23634,0,1.6305,0
+best_of_n,16,0.03125,64,16384,1,0.676362,0,0.787006,0,1.40827,0,0.972781,0,102.744,0,0.912694,0,2.94247,0,12.0925,0
+many_questions,2,0.03125,64,4096,1,0.3641,0,0.624563,0,1.2327,0,0.7673,0,26.4375,0,0.889325,0,1.23267,0,1.62452,0
+many_questions,16,0.03125,64,16384,1,0.415081,0,0.6098,0,1.85878,0,0.94275,0,100.125,0,0.909175,0,4.64134,0,8.61305,0

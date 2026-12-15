@@ -1,0 +1,11 @@
+{
+  "name": "overlap_smoke_umiacs",
+  "description": "4-config UMIACS smoke test: both workloads at the cheapest (n=2, 4K) and the most memory-hungry (n=16, 16K, the largest point in overlap_main) settings, 8 steps. Run before overlap_main to check memory headroom on a 24 GB A5000 and to time prefill/decode.",
+  "base": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "steps": 8, "temperature": 0.8, "chunk": 2048,
+           "topk_ratio": 0.03125, "block_size": 64},
+  "grids": [
+    {"seed": [0], "workload": ["best_of_n", "many_questions"], "siblings": [2], "prefix_tokens": [4096]},
+    {"seed": [0], "workload": ["best_of_n", "many_questions"], "siblings": [16], "prefix_tokens": [16384]}
+  ],
+  "reference": {"siblings": 16, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384}
+}

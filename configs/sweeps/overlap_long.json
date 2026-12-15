@@ -1,0 +1,14 @@
+{
+  "name": "overlap_long",
+  "description": "Long decodes for Zaratan: does overlap keep falling after step 128? 1024 steps, code + narrative documents x both workloads x n in {8, 16} x 2 seeds = 16 runs, a few minutes each. Same questions as overlap_docs, so its first 128 steps are directly comparable.",
+  "base": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "steps": 1024, "temperature": 0.8, "chunk": 2048,
+           "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384},
+  "grids": [
+    {"seed": [0, 1], "doc": [null, "data/docs/pride_and_prejudice.txt"],
+     "workload": ["best_of_n"], "siblings": [8, 16],
+     "question": ["Summarize this document in detail. Cite specific passages, names and details."]},
+    {"seed": [0, 1], "doc": [null, "data/docs/pride_and_prejudice.txt"],
+     "workload": ["many_questions"], "siblings": [8, 16], "questions_file": ["data/questions/general.txt"]}
+  ],
+  "reference": {"siblings": 8, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384}
+}

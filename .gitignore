@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.out
+*.err
+.DS_Store
+venv/
+.venv/
+*.tar
+# raw per-run outputs (per-step CSVs, samples, saved selections): large, kept on the clusters
+results/sweeps/*/data/
+results/zaratan/*/data/
+results/*/*/.lock_*
+/README.md
+/SibylKV.pdf
+/data/docs/README.md

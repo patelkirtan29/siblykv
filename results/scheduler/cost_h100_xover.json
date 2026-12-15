@@ -1,0 +1,2536 @@
+{
+ "kind": "sibylkv.cost_model",
+ "version": 2,
+ "gpu": "h100_80gb_hbm3",
+ "method": "sibyl_fi_union",
+ "num_layers": 28,
+ "model": {
+  "num_layers": 28,
+  "num_q_heads": 28,
+  "num_kv_heads": 4,
+  "head_dim": 128,
+  "weight_bytes": 15200000000.0
+ },
+ "params": {
+  "bf16": {
+   "coef": {
+    "fixed": 0.04436143288030422,
+    "sel_scan": 6.573963676820963e-08,
+    "sel_scan_n": 1.4311988372459267e-08,
+    "attn_union": 4.3372864221927505e-05,
+    "attn_union_n": 1.1352143976543187e-06,
+    "comm_fixed@d2": 0.1732737797255214,
+    "comm_n@d2": 0.0,
+    "comm_fixed@d4": 0.16665823971251031,
+    "comm_n@d4": 0.0
+   },
+   "worlds": [
+    1,
+    2,
+    4
+   ],
+   "imbalance": {
+    "2": 1.05,
+    "4": 1.1464285714285714
+   },
+   "n_rows": 180,
+   "ranges": {
+    "prefix_len": [
+     65536,
+     262144
+    ],
+    "siblings": [
+     4,
+     32
+    ],
+    "union_pages": [
+     40.0,
+     448.0
+    ]
+   },
+   "dropped": []
+  },
+  "fp8_token_head": {
+   "coef": {
+    "fixed": 0.04547393632793762,
+    "sel_scan": 8.499426938355085e-08,
+    "sel_scan_n": 1.3045071042588499e-08,
+    "attn_union": 3.0878748969395385e-05,
+    "attn_union_n": 2.7448407933742747e-06,
+    "comm_fixed@d2": 0.16655869450759703,
+    "comm_n@d2": 0.0,
+    "comm_fixed@d4": 0.17192684098831085,
+    "comm_n@d4": 0.0
+   },
+   "worlds": [
+    1,
+    2,
+    4
+   ],
+   "imbalance": {
+    "2": 1.05,
+    "4": 1.1464285714285714
+   },
+   "n_rows": 180,
+   "ranges": {
+    "prefix_len": [
+     65536,
+     262144
+    ],
+    "siblings": [
+     4,
+     32
+    ],
+    "union_pages": [
+     40.0,
+     448.0
+    ]
+   },
+   "dropped": []
+  }
+ },
+ "meta": {
+  "csvs": [
+   "results/crossover/h100_w1.csv",
+   "results/crossover/h100_w2.csv",
+   "results/crossover/h100_w4.csv"
+  ],
+  "filters": {
+   "gpu": "h100",
+   "method": "sibyl_fi_union",
+   "page": "64",
+   "graphs": "yes",
+   "select": "pages",
+   "collective": "allgather"
+  },
+  "holdout": {
+   "fraction": 0.25,
+   "seed": 0
+  },
+  "coverage": {
+   "bf16|d=1": {
+    "65536": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "131072": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "262144": [
+     4,
+     8,
+     16,
+     32
+    ]
+   },
+   "bf16|d=2": {
+    "65536": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "131072": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "262144": [
+     4,
+     8,
+     16,
+     32
+    ]
+   },
+   "bf16|d=4": {
+    "65536": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "131072": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "262144": [
+     4,
+     8,
+     16,
+     32
+    ]
+   },
+   "fp8_token_head|d=1": {
+    "65536": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "131072": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "262144": [
+     4,
+     8,
+     16,
+     32
+    ]
+   },
+   "fp8_token_head|d=2": {
+    "65536": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "131072": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "262144": [
+     4,
+     8,
+     16,
+     32
+    ]
+   },
+   "fp8_token_head|d=4": {
+    "65536": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "131072": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "262144": [
+     4,
+     8,
+     16,
+     32
+    ]
+   }
+  }
+ },
+ "validation": {
+  "holdout": {
+   "n_rows": 90,
+   "mape": 0.05440533977956934,
+   "per_d_mape": {
+    "1": 0.030085472012934676,
+    "2": 0.11238122446812603,
+    "4": 0.06938905839091664
+   },
+   "max_ape": 0.27684570965645205,
+   "crossover_agreement": 1.0,
+   "n_crossover_cells": 18,
+   "decisive_agreement": 1.0,
+   "n_decisive_cells": 16,
+   "tie_margin": 0.05,
+   "crossover_regret": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "cells": [
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 1.4550666666666665,
+      "2": 7.168,
+      "4": 6.4344
+     },
+     "predicted_ms": {
+      "1": 1.5319780599813662,
+      "2": 6.2934384001138985,
+      "4": 6.016663687631694
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.422065426555485,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 1.5110666666666666,
+      "2": 6.6528,
+      "4": 6.244
+     },
+     "predicted_ms": {
+      "1": 1.5775020858761266,
+      "2": 6.196688911583303,
+      "4": 6.255300467294791
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.132180358245831,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 1.5390666666666666,
+      "2": 6.8544,
+      "4": 6.804
+     },
+     "predicted_ms": {
+      "1": 1.628063861928151,
+      "2": 6.34388344613596,
+      "4": 6.044288355691395
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.4208611279563375,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 1.6043999999999998,
+      "2": 6.6332,
+      "4": 6.2048
+     },
+     "predicted_ms": {
+      "1": 1.662245209384185,
+      "2": 6.241179051425034,
+      "4": 6.279664115303358
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.867364746945899,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 1.4802666666666666,
+      "2": 7.159599999999999,
+      "4": 6.454000000000001
+     },
+     "predicted_ms": {
+      "1": 1.5640066606302947,
+      "2": 6.310253415454586,
+      "4": 6.025871910318261
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.360025220680959,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 1.5222666666666667,
+      "2": 6.72,
+      "4": 6.2384
+     },
+     "predicted_ms": {
+      "1": 1.605749793712146,
+      "2": 6.211518958197214,
+      "4": 6.263421683297648
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.098099325567137,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 2.5368,
+      "2": 6.6836,
+      "4": 6.188
+     },
+     "predicted_ms": {
+      "1": 2.484413921856958,
+      "2": 6.771892513372416,
+      "4": 6.2581269265816735
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.4392935982339954,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 2.5657333333333336,
+      "2": 6.6752,
+      "4": 6.2048
+     },
+     "predicted_ms": {
+      "1": 2.5522706832264057,
+      "2": 6.686928436109601,
+      "4": 6.503275455409098
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.418333939614405,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 2.7710666666666666,
+      "2": 6.7116,
+      "4": 6.2272
+     },
+     "predicted_ms": {
+      "1": 2.7415048508956223,
+      "2": 6.906865251117714,
+      "4": 6.332040568680289
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.2472212866284944,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 2.8597333333333337,
+      "2": 6.5771999999999995,
+      "4": 6.2104
+     },
+     "predicted_ms": {
+      "1": 2.842590068017864,
+      "2": 6.839346113125116,
+      "4": 6.586742278536643
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.1716710182767622,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 2.582533333333333,
+      "2": 6.8096,
+      "4": 6.2048
+     },
+     "predicted_ms": {
+      "1": 2.57011089820318,
+      "2": 6.816883425954182,
+      "4": 6.282764807281212
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.4026020961329961,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 2.6180000000000003,
+      "2": 6.6164000000000005,
+      "4": 6.244
+     },
+     "predicted_ms": {
+      "1": 2.649043811490225,
+      "2": 6.737734328448107,
+      "4": 6.531097729784947
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.3850267379679142,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 5.3078666666666665,
+      "2": 7.7056000000000004,
+      "4": 6.3056
+     },
+     "predicted_ms": {
+      "1": 5.521989039103654,
+      "2": 8.29665519879334,
+      "4": 7.026483396089714
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.1879725690170564,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 5.399333333333333,
+      "2": 6.5968,
+      "4": 6.4036
+     },
+     "predicted_ms": {
+      "1": 5.638764055844226,
+      "2": 8.238682637495256,
+      "4": 7.2876600711786725
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.1859982713915298,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 6.132933333333333,
+      "2": 6.804,
+      "4": 6.190799999999999
+     },
+     "predicted_ms": {
+      "1": 6.209289097567902,
+      "2": 8.65748772948707,
+      "4": 7.224082162898185
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.009435397960736447,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 6.552,
+      "2": 6.8236,
+      "4": 6.7312
+     },
+     "predicted_ms": {
+      "1": 6.541624526161387,
+      "2": 8.712684384411766,
+      "4": 7.547232456394855
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.027350427350427475,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 5.596266666666667,
+      "2": 6.6668,
+      "4": 6.2132
+     },
+     "predicted_ms": {
+      "1": 5.751089058591735,
+      "2": 8.416932709024584,
+      "4": 7.092349651692537
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.11024016010673776,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 5.769866666666666,
+      "2": 6.6444,
+      "4": 6.6388
+     },
+     "predicted_ms": {
+      "1": 5.9397175459499465,
+      "2": 8.39668321980076,
+      "4": 7.374184199584066
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.15059851180847628,
+     "regret": 0.0
+    }
+   ],
+   "skipped": {
+    "method": 0,
+    "gpu": 0,
+    "precision": 0,
+    "unfitted": 0
+   },
+   "held_out_cells": [
+    [
+     65536,
+     4
+    ],
+    [
+     131072,
+     16
+    ],
+    [
+     262144,
+     32
+    ]
+   ],
+   "train_rows": 270
+  },
+  "in_sample": {
+   "n_rows": 360,
+   "mape": 0.04035824237209979,
+   "per_d_mape": {
+    "1": 0.02765557915523822,
+    "2": 0.07617743381678498,
+    "4": 0.04264704057799931
+   },
+   "max_ape": 0.2913478956756383,
+   "crossover_agreement": 1.0,
+   "n_crossover_cells": 72,
+   "decisive_agreement": 1.0,
+   "n_decisive_cells": 70,
+   "tie_margin": 0.05,
+   "crossover_regret": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "cells": [
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 1.4550666666666665,
+      "2": 7.168,
+      "4": 6.4344
+     },
+     "predicted_ms": {
+      "1": 1.5214667011028062,
+      "2": 6.2348008274010125,
+      "4": 5.980351940306693
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.422065426555485,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 1.5110666666666666,
+      "2": 6.6528,
+      "4": 6.244
+     },
+     "predicted_ms": {
+      "1": 1.5718677059501367,
+      "2": 6.087384434918913,
+      "4": 6.163587319644787
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.132180358245831,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 1.5390666666666666,
+      "2": 6.8544,
+      "4": 6.804
+     },
+     "predicted_ms": {
+      "1": 1.6180607642768963,
+      "2": 6.28551271056741,
+      "4": 6.0080364887699815
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.4208611279563375,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 1.6043999999999998,
+      "2": 6.6332,
+      "4": 6.2048
+     },
+     "predicted_ms": {
+      "1": 1.656253660030208,
+      "2": 6.13168706081095,
+      "4": 6.1877729368409495
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.867364746945899,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 1.4802666666666666,
+      "2": 7.159599999999999,
+      "4": 6.454000000000001
+     },
+     "predicted_ms": {
+      "1": 1.553664722160836,
+      "2": 6.251704788456479,
+      "4": 5.989580123127789
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.360025220680959,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 4,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 1.5222666666666667,
+      "2": 6.72,
+      "4": 6.2384
+     },
+     "predicted_ms": {
+      "1": 1.5999963573101603,
+      "2": 6.102151976882925,
+      "4": 6.171649192043508
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.098099325567137,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 8,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 1.6305333333333332,
+      "2": 8.876,
+      "4": 6.4092
+     },
+     "predicted_ms": {
+      "1": 1.6316029142417763,
+      "2": 6.289996077983035,
+      "4": 6.008072168752651
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.93073840870063,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 8,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 1.6557333333333335,
+      "2": 6.6948,
+      "4": 6.2692
+     },
+     "predicted_ms": {
+      "1": 1.6799158315993263,
+      "2": 6.141715919912366,
+      "4": 6.191049504947197
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.7863585118376544,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 8,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 1.6828000000000003,
+      "2": 6.9719999999999995,
+      "4": 6.3644
+     },
+     "predicted_ms": {
+      "1": 1.737351346318551,
+      "2": 6.345514004823342,
+      "4": 6.038380424731798
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.782029950083194,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 8,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 1.7257333333333336,
+      "2": 6.6415999999999995,
+      "4": 6.2664
+     },
+     "predicted_ms": {
+      "1": 1.7864361818371677,
+      "2": 6.197639103787232,
+      "4": 6.221578998185008
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.631151974040021,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 8,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 1.6090666666666666,
+      "2": 7.134400000000001,
+      "4": 6.5016
+     },
+     "predicted_ms": {
+      "1": 1.6668523916007014,
+      "2": 6.30850205359647,
+      "4": 6.0181749207457
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 3.0406032482598606,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 8,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 1.647333333333333,
+      "2": 6.7452000000000005,
+      "4": 6.2188
+     },
+     "predicted_ms": {
+      "1": 1.7154226150119405,
+      "2": 6.160356981203988,
+      "4": 6.201226002693134
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.7750708215297455,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 16,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 1.9086666666666667,
+      "2": 7.103599999999999,
+      "4": 6.5604000000000005
+     },
+     "predicted_ms": {
+      "1": 1.8518753405197168,
+      "2": 6.400386579147081,
+      "4": 6.063512625644567
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.4371638141809293,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 16,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 1.9879999999999998,
+      "2": 6.857200000000001,
+      "4": 6.2860000000000005
+     },
+     "predicted_ms": {
+      "1": 1.896012082897706,
+      "2": 6.250378889899271,
+      "4": 6.245973875552019
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.161971830985916,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 16,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 2.0440000000000005,
+      "2": 6.868399999999999,
+      "4": 6.2692
+     },
+     "predicted_ms": {
+      "1": 1.9759325104018604,
+      "2": 6.465516593335206,
+      "4": 6.099068296655431
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.0671232876712318,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 16,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 2.101866666666667,
+      "2": 6.6304,
+      "4": 6.2272
+     },
+     "predicted_ms": {
+      "1": 2.046801225451088,
+      "2": 6.3295431897397965,
+      "4": 6.289191120873122
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.962699822380106,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 16,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 1.9366666666666668,
+      "2": 7.120400000000001,
+      "4": 6.5408
+     },
+     "predicted_ms": {
+      "1": 1.8932277304804312,
+      "2": 6.422096583876455,
+      "4": 6.075364515981522
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.3773493975903612,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 16,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 2.002,
+      "2": 6.6724000000000006,
+      "4": 6.291600000000001
+     },
+     "predicted_ms": {
+      "1": 1.9462751304154997,
+      "2": 6.276766989846113,
+      "4": 6.260379623992387
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.142657342657343,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 32,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 2.4444,
+      "2": 6.9803999999999995,
+      "4": 6.3252
+     },
+     "predicted_ms": {
+      "1": 2.292420193075598,
+      "2": 6.62116758147517,
+      "4": 6.174393539428398
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.5876288659793816,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 32,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 40.0,
+     "measured_ms": {
+      "1": 2.4873333333333334,
+      "2": 6.7144,
+      "4": 6.2048
+     },
+     "predicted_ms": {
+      "1": 2.3282045854944644,
+      "2": 6.467704829873083,
+      "4": 6.355822616761662
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.494559099437148,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 32,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 2.6590666666666665,
+      "2": 6.9832,
+      "4": 6.2943999999999996
+     },
+     "predicted_ms": {
+      "1": 2.453094838568479,
+      "2": 6.705521770358933,
+      "4": 6.220444040502698
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.367146367146367,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 32,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 112.0,
+     "measured_ms": {
+      "1": 2.7888,
+      "2": 6.8348,
+      "4": 6.2356
+     },
+     "predicted_ms": {
+      "1": 2.567531312678927,
+      "2": 6.593351361644925,
+      "4": 6.424415366249352
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.2359437751004014,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 32,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 2.501333333333333,
+      "2": 6.8852,
+      "4": 6.3252
+     },
+     "predicted_ms": {
+      "1": 2.345978408239892,
+      "2": 6.649285644436424,
+      "4": 6.189743706453164
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.528731343283582,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 65536,
+     "siblings": 32,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 64.0,
+     "measured_ms": {
+      "1": 2.5349333333333335,
+      "2": 6.7256,
+      "4": 6.3224
+     },
+     "predicted_ms": {
+      "1": 2.4079801612226186,
+      "2": 6.509587007130364,
+      "4": 6.3786868665908925
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.4941089837997055,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 4,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 1.8181333333333332,
+      "2": 6.72,
+      "4": 6.188
+     },
+     "predicted_ms": {
+      "1": 1.800813281557094,
+      "2": 6.375815701838908,
+      "4": 6.0521530480145795
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.4034907597535935,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 4,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 1.8806666666666667,
+      "2": 6.635999999999999,
+      "4": 6.23
+     },
+     "predicted_ms": {
+      "1": 1.8704651947180202,
+      "2": 6.237855206442855,
+      "4": 6.239952874434616
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.3126550868486353,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 4,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 1.9599999999999997,
+      "2": 6.7872,
+      "4": 6.2104
+     },
+     "predicted_ms": {
+      "1": 1.9940014079052744,
+      "2": 6.477239468171703,
+      "4": 6.107522144941156
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.168571428571429,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 4,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 2.0692000000000004,
+      "2": 6.7256,
+      "4": 6.1823999999999995
+     },
+     "predicted_ms": {
+      "1": 2.039237102878163,
+      "2": 6.326460458226931,
+      "4": 6.288324108826942
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.9878213802435716,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 4,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 1.8536,
+      "2": 6.7872,
+      "4": 7.1652000000000005
+     },
+     "predicted_ms": {
+      "1": 1.8652093236731542,
+      "2": 6.40962362394984,
+      "4": 6.070609413656772
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.661631419939577,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 4,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 1.8927999999999998,
+      "2": 6.6136,
+      "4": 6.1572000000000005
+     },
+     "predicted_ms": {
+      "1": 1.9267224974380677,
+      "2": 6.26739029037088,
+      "4": 6.256076619232059
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.2529585798816574,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 8,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 1.9982666666666669,
+      "2": 6.8236,
+      "4": 6.16
+     },
+     "predicted_ms": {
+      "1": 2.0210857078350344,
+      "2": 6.486206203002952,
+      "4": 6.107593504906495
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.0826716487622603,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 8,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 2.0589333333333335,
+      "2": 6.6332,
+      "4": 6.1572000000000005
+     },
+     "predicted_ms": {
+      "1": 2.0865614460163995,
+      "2": 6.346518176429761,
+      "4": 6.294877245039437
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.9904805077062555,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 8,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 2.1541333333333337,
+      "2": 6.6752,
+      "4": 6.179600000000001
+     },
+     "predicted_ms": {
+      "1": 2.232582571988584,
+      "2": 6.597242056683566,
+      "4": 6.16821001686479
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.8687175043327553,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 8,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 2.2568,
+      "2": 6.8768,
+      "4": 6.2244
+     },
+     "predicted_ms": {
+      "1": 2.2996021464920826,
+      "2": 6.458364544179495,
+      "4": 6.355936231515058
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.758064516129032,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 8,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 2.026266666666667,
+      "2": 6.747999999999999,
+      "4": 6.2244
+     },
+     "predicted_ms": {
+      "1": 2.091584662552884,
+      "2": 6.523218154229824,
+      "4": 6.127799008892594
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 2.0718562874251494,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 8,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 2.0813333333333333,
+      "2": 7.0952,
+      "4": 6.2272
+     },
+     "predicted_ms": {
+      "1": 2.1575750128416273,
+      "2": 6.383800299013005,
+      "4": 6.31523024053131
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.991928251121076,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 2.5368,
+      "2": 6.6836,
+      "4": 6.188
+     },
+     "predicted_ms": {
+      "1": 2.4616305603909154,
+      "2": 6.706987205331043,
+      "4": 6.2184744186903265
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.4392935982339954,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 2.5657333333333336,
+      "2": 6.6752,
+      "4": 6.2048
+     },
+     "predicted_ms": {
+      "1": 2.5187539486131576,
+      "2": 6.563844116403573,
+      "4": 6.4047259862490815
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.418333939614405,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 2.7710666666666666,
+      "2": 6.7116,
+      "4": 6.2272
+     },
+     "predicted_ms": {
+      "1": 2.709744900155203,
+      "2": 6.837247233707293,
+      "4": 6.289585760712056
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.2472212866284944,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 2.8597333333333337,
+      "2": 6.5771999999999995,
+      "4": 6.2104
+     },
+     "predicted_ms": {
+      "1": 2.8203322337199217,
+      "2": 6.722172716084623,
+      "4": 6.491160476891287
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.1716710182767622,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 2.582533333333333,
+      "2": 6.8096,
+      "4": 6.2048
+     },
+     "predicted_ms": {
+      "1": 2.5443353403123448,
+      "2": 6.750407214789792,
+      "4": 6.242178199364236
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.4026020961329961,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 16,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 2.6180000000000003,
+      "2": 6.6164000000000005,
+      "4": 6.244
+     },
+     "predicted_ms": {
+      "1": 2.6192800436487462,
+      "2": 6.616620316297256,
+      "4": 6.433537483129816
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.3850267379679142,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 32,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 3.322666666666666,
+      "2": 6.6528,
+      "4": 6.2467999999999995
+     },
+     "predicted_ms": {
+      "1": 3.3427202655026775,
+      "2": 7.148549209987222,
+      "4": 6.4402362462579905
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.8800561797752811,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 32,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 80.0,
+     "measured_ms": {
+      "1": 3.4075999999999995,
+      "2": 7.909999999999999,
+      "4": 6.8628
+     },
+     "predicted_ms": {
+      "1": 3.3831389538066765,
+      "2": 6.998495996351195,
+      "4": 6.624423468668367
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.0139687756778968,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 32,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 3.731466666666667,
+      "2": 6.6612,
+      "4": 6.1656
+     },
+     "predicted_ms": {
+      "1": 3.6640695564884407,
+      "2": 7.317257587754748,
+      "4": 6.532337248406588
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.6523261630815407,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 32,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 224.0,
+     "measured_ms": {
+      "1": 3.9452,
+      "2": 6.6332,
+      "4": 6.7872
+     },
+     "predicted_ms": {
+      "1": 3.8617924081756003,
+      "2": 7.249789059894879,
+      "4": 6.761608967643746
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.6813342796309441,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 32,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 3.4365333333333328,
+      "2": 6.6612,
+      "4": 6.16
+     },
+     "predicted_ms": {
+      "1": 3.449836695831266,
+      "2": 7.2047853359097305,
+      "4": 6.470936580307523
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.7925040738728955,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 131072,
+     "siblings": 32,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 128.0,
+     "measured_ms": {
+      "1": 3.5504,
+      "2": 6.6724000000000006,
+      "4": 6.6612
+     },
+     "predicted_ms": {
+      "1": 3.542690105262984,
+      "2": 7.082260350865757,
+      "4": 6.670151968326826
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.8761829652996846,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 4,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 2.435066666666667,
+      "2": 6.7424,
+      "4": 6.2048
+     },
+     "predicted_ms": {
+      "1": 2.35950644246567,
+      "2": 6.657845450714698,
+      "4": 6.195755263430352
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.5481027213491751,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 4,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 2.582533333333333,
+      "2": 6.6612,
+      "4": 8.7836
+     },
+     "predicted_ms": {
+      "1": 2.4676601722537868,
+      "2": 6.538796749490741,
+      "4": 6.392683984014274
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.5793277918323096,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 4,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 2.9232,
+      "2": 6.6892,
+      "4": 6.2244
+     },
+     "predicted_ms": {
+      "1": 2.745882695162031,
+      "2": 6.8606929833802885,
+      "4": 6.306493457283505
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.1293103448275863,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 4,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 2.9567999999999994,
+      "2": 6.5771999999999995,
+      "4": 7.4872000000000005
+     },
+     "predicted_ms": {
+      "1": 2.805203988574072,
+      "2": 6.716007253058891,
+      "4": 6.489426452798928
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.2244318181818183,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 4,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 2.482666666666667,
+      "2": 6.7032,
+      "4": 6.062
+     },
+     "predicted_ms": {
+      "1": 2.4882985266977906,
+      "2": 6.7254612949365615,
+      "4": 6.2326679947147365
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.4417293233082709,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 4,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 2.5657333333333336,
+      "2": 6.6752,
+      "4": 6.7508
+     },
+     "predicted_ms": {
+      "1": 2.5801747776938826,
+      "2": 6.597866917346791,
+      "4": 6.424931473609159
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.6016733357584574,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 8,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 2.8196000000000003,
+      "2": 6.6499999999999995,
+      "4": 6.1376
+     },
+     "predicted_ms": {
+      "1": 2.80005129502155,
+      "2": 6.878626453042789,
+      "4": 6.306636177214183
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.176762661370407,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 8,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 2.938133333333333,
+      "2": 6.635999999999999,
+      "4": 6.8992
+     },
+     "predicted_ms": {
+      "1": 2.8998526748505458,
+      "2": 6.756122689464552,
+      "4": 6.502532725223919
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.2585768742058447,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 8,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 3.3273333333333333,
+      "2": 6.5771999999999995,
+      "4": 6.179600000000001
+     },
+     "predicted_ms": {
+      "1": 3.2230450233286496,
+      "2": 7.100698160404015,
+      "4": 6.427869201130772
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.8572230014025248,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 8,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 3.3207999999999998,
+      "2": 6.7116,
+      "4": 6.9132
+     },
+     "predicted_ms": {
+      "1": 3.3259340758019116,
+      "2": 6.979815424964019,
+      "4": 6.624650698175158
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.021079258010118,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 8,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 2.8802666666666665,
+      "2": 6.6108,
+      "4": 6.2076
+     },
+     "predicted_ms": {
+      "1": 2.9410492044572507,
+      "2": 6.95265035549653,
+      "4": 6.34704718518638
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.155217109526896,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 8,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 2.9605333333333332,
+      "2": 6.5771999999999995,
+      "4": 6.8348
+     },
+     "predicted_ms": {
+      "1": 3.041879808501001,
+      "2": 6.830686934631041,
+      "4": 6.543238716207665
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 1.2216267339218159,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 16,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 3.7520000000000002,
+      "2": 6.678,
+      "4": 6.2216000000000005
+     },
+     "predicted_ms": {
+      "1": 3.681141000133313,
+      "2": 7.320188457698967,
+      "4": 6.528398004781847
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.6582089552238806,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 16,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 3.822,
+      "2": 6.635999999999999,
+      "4": 6.7396
+     },
+     "predicted_ms": {
+      "1": 3.7642376800440633,
+      "2": 7.1907745694121745,
+      "4": 6.722230207643205
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.7362637362637361,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 16,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 4.218666666666666,
+      "2": 6.736800000000001,
+      "4": 6.1936
+     },
+     "predicted_ms": {
+      "1": 4.177369679661887,
+      "2": 7.5807085144514685,
+      "4": 6.670620688825305
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.4681415929203543,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 16,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 4.3764,
+      "2": 6.6724000000000006,
+      "4": 6.7732
+     },
+     "predicted_ms": {
+      "1": 4.36739425025759,
+      "2": 7.507431768774277,
+      "4": 6.895099188927617
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.524632117722329,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 16,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 3.907866666666666,
+      "2": 6.6415999999999995,
+      "4": 6.3084
+     },
+     "predicted_ms": {
+      "1": 3.8465505599761713,
+      "2": 7.407028476616468,
+      "4": 6.575805566129666
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.6142823023644617,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 16,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 3.958266666666667,
+      "2": 6.747999999999999,
+      "4": 6.8628
+     },
+     "predicted_ms": {
+      "1": 3.965289870115239,
+      "2": 7.296326969199541,
+      "4": 6.779853201404675
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.704786606932327,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "high",
+     "precision": "bf16",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 5.3078666666666665,
+      "2": 7.7056000000000004,
+      "4": 6.3056
+     },
+     "predicted_ms": {
+      "1": 5.443320410356838,
+      "2": 8.203312467011326,
+      "4": 6.971921659917173
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.1879725690170564,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "high",
+     "precision": "fp8_token_head",
+     "union_pages": 160.0,
+     "measured_ms": {
+      "1": 5.399333333333333,
+      "2": 6.5968,
+      "4": 6.4036
+     },
+     "predicted_ms": {
+      "1": 5.493007690431098,
+      "2": 8.06007832930742,
+      "4": 7.161625172481777
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.1859982713915298,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "low",
+     "precision": "bf16",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 6.132933333333333,
+      "2": 6.804,
+      "4": 6.190799999999999
+     },
+     "predicted_ms": {
+      "1": 6.086018992328363,
+      "2": 8.540729222546378,
+      "4": 7.156123664214369
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.009435397960736447,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "low",
+     "precision": "fp8_token_head",
+     "union_pages": 448.0,
+     "measured_ms": {
+      "1": 6.552,
+      "2": 6.8236,
+      "4": 6.7312
+     },
+     "predicted_ms": {
+      "1": 6.450314599168949,
+      "2": 8.562664456394788,
+      "4": 7.435996170432537
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.027350427350427475,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "mid",
+     "precision": "bf16",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 5.596266666666667,
+      "2": 6.6668,
+      "4": 6.2132
+     },
+     "predicted_ms": {
+      "1": 5.657553271014013,
+      "2": 8.315784718856342,
+      "4": 7.033322328016237
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.11024016010673776,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 262144,
+     "siblings": 32,
+     "overlap": "mid",
+     "precision": "fp8_token_head",
+     "union_pages": 256.0,
+     "measured_ms": {
+      "1": 5.769866666666666,
+      "2": 6.6444,
+      "4": 6.6388
+     },
+     "predicted_ms": {
+      "1": 5.812109993343716,
+      "2": 8.227607038336542,
+      "4": 7.253082171798697
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.15059851180847628,
+     "regret": 0.0
+    }
+   ],
+   "skipped": {
+    "method": 0,
+    "gpu": 0,
+    "precision": 0,
+    "unfitted": 0
+   }
+  },
+  "seed_sweep": [
+   {
+    "seed": 0,
+    "held_out": [
+     [
+      65536,
+      4
+     ],
+     [
+      131072,
+      16
+     ],
+     [
+      262144,
+      32
+     ]
+    ],
+    "mape": 0.05440533977956934,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 1,
+    "held_out": [
+     [
+      65536,
+      8
+     ],
+     [
+      65536,
+      16
+     ],
+     [
+      262144,
+      8
+     ]
+    ],
+    "mape": 0.04246231879495978,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 2,
+    "held_out": [
+     [
+      65536,
+      4
+     ],
+     [
+      65536,
+      8
+     ],
+     [
+      262144,
+      16
+     ]
+    ],
+    "mape": 0.06795621104089354,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 3,
+    "held_out": [
+     [
+      65536,
+      32
+     ],
+     [
+      262144,
+      4
+     ],
+     [
+      262144,
+      8
+     ]
+    ],
+    "mape": 0.044179659244160285,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 4,
+    "held_out": [
+     [
+      65536,
+      8
+     ],
+     [
+      65536,
+      32
+     ],
+     [
+      131072,
+      4
+     ]
+    ],
+    "mape": 0.05162900925710499,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 5,
+    "held_out": [
+     [
+      131072,
+      4
+     ],
+     [
+      131072,
+      8
+     ],
+     [
+      262144,
+      8
+     ]
+    ],
+    "mape": 0.02938186640695488,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 6,
+    "held_out": [
+     [
+      65536,
+      8
+     ],
+     [
+      131072,
+      32
+     ],
+     [
+      262144,
+      8
+     ]
+    ],
+    "mape": 0.039221527688877954,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 7,
+    "held_out": [
+     [
+      65536,
+      16
+     ],
+     [
+      131072,
+      8
+     ],
+     [
+      131072,
+      16
+     ]
+    ],
+    "mape": 0.03235770687112628,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 8,
+    "held_out": [
+     [
+      65536,
+      32
+     ],
+     [
+      131072,
+      8
+     ],
+     [
+      131072,
+      16
+     ]
+    ],
+    "mape": 0.03916824868687371,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 9,
+    "held_out": [
+     [
+      131072,
+      8
+     ],
+     [
+      131072,
+      32
+     ],
+     [
+      262144,
+      8
+     ]
+    ],
+    "mape": 0.030744926950126372,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 18,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   }
+  ]
+ }
+}

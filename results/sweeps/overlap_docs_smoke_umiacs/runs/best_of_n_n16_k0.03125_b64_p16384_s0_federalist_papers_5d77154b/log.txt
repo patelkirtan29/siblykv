@@ -1,0 +1,10 @@
+
+=== 2026-11-16T14:10:17-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 16 --steps 8 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag best_of_n_n16_k0.03125_b64_p16384_s0_federalist_papers_5d77154b --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs_smoke_umiacs/data --doc data/docs/federalist_papers.txt --question Summarize this document in detail. Cite specific passages, names and details.
+[14:10:18 +160s] workload best_of_n: shared prefix: 16437 tokens, 16 siblings, top-k 512 (3.1%), block 64
+prefill 3.6s
+[14:10:21 +164s] KV prefix 0.439 GiB -> 7.023 GiB after repeat for 16 siblings (x16.0)
+step    0  distinct=3  jaccard tok=0.813 blk=0.853  union_factor=1.39 (of 16; 1.40 w/o edges)  implied_o=0.974  mass@k=0.926  [0s]
+step    7  distinct=11  jaccard tok=0.518 blk=0.669  union_factor=1.92 (of 16; 1.94 w/o edges)  implied_o=0.939  mass@k=0.878  [2s]
+[14:10:24 +166s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.65 kv_prefix_gib=0.439 kv_after_repeat_gib=7.023 kv_copy_factor=16.0 repeat_alloc_gib=6.582 decode_s=2.38 decode_ms_per_step=297.4 run_s=6.83 peak_alloc_gib=11.782 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs_smoke_umiacs/data/overlap_best_of_n_n16_k0.03125_b64_p16384_s0_federalist_papers_5d77154b.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs_smoke_umiacs/data/overlap_best_of_n_n16_k0.03125_b64_p16384_s0_federalist_papers_5d77154b.png

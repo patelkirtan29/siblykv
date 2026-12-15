@@ -1,0 +1,17 @@
+
+=== 2026-11-16T14:17:42-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 4 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 1 --prefix-tokens 16384 --tag best_of_n_n4_k0.03125_b64_p16384_s1_pride_and_prejudice_b57f55ee --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data --doc data/docs/pride_and_prejudice.txt --question Summarize this document in detail. Cite specific passages, names and details.
+[14:17:43 +600s] workload best_of_n: shared prefix: 16437 tokens, 4 siblings, top-k 512 (3.1%), block 64
+prefill 3.7s
+[14:17:46 +604s] KV prefix 0.439 GiB -> 1.756 GiB after repeat for 4 siblings (x4.0)
+step    0  distinct=3  jaccard tok=0.641 blk=0.744  union_factor=1.30 (of 4; 1.31 w/o edges)  implied_o=0.900  mass@k=0.916  [0s]
+step   16  distinct=4  jaccard tok=0.415 blk=0.602  union_factor=1.48 (of 4; 1.49 w/o edges)  implied_o=0.839  mass@k=0.867  [2s]
+step   32  distinct=4  jaccard tok=0.203 blk=0.432  union_factor=1.79 (of 4; 1.80 w/o edges)  implied_o=0.738  mass@k=0.843  [4s]
+step   48  distinct=4  jaccard tok=0.219 blk=0.491  union_factor=1.66 (of 4; 1.67 w/o edges)  implied_o=0.781  mass@k=0.834  [6s]
+step   64  distinct=4  jaccard tok=0.268 blk=0.521  union_factor=1.61 (of 4; 1.62 w/o edges)  implied_o=0.798  mass@k=0.812  [8s]
+step   80  distinct=4  jaccard tok=0.211 blk=0.495  union_factor=1.64 (of 4; 1.65 w/o edges)  implied_o=0.788  mass@k=0.829  [10s]
+step   96  distinct=4  jaccard tok=0.265 blk=0.523  union_factor=1.60 (of 4; 1.61 w/o edges)  implied_o=0.800  mass@k=0.824  [11s]
+step  112  distinct=4  jaccard tok=0.214 blk=0.483  union_factor=1.65 (of 4; 1.67 w/o edges)  implied_o=0.782  mass@k=0.818  [13s]
+step  127  distinct=4  jaccard tok=0.227 blk=0.504  union_factor=1.62 (of 4; 1.63 w/o edges)  implied_o=0.793  mass@k=0.810  [15s]
+[14:18:02 +619s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.7 kv_prefix_gib=0.439 kv_after_repeat_gib=1.756 kv_copy_factor=4.0 repeat_alloc_gib=1.316 decode_s=15.18 decode_ms_per_step=118.6 run_s=19.35 peak_alloc_gib=7.834 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data/overlap_best_of_n_n4_k0.03125_b64_p16384_s1_pride_and_prejudice_b57f55ee.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs/data/overlap_best_of_n_n4_k0.03125_b64_p16384_s1_pride_and_prejudice_b57f55ee.png

@@ -1,0 +1,33 @@
+{
+ "base": {
+  "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+  "prefix_tokens": 260000,
+  "doc": "data/docs/war_and_peace.txt",
+  "topk_ratios": [
+   0.03125,
+   0.015625
+  ],
+  "block_sizes": [
+   64,
+   16
+  ],
+  "modes": [
+   "dense",
+   "shared_blk"
+  ],
+  "outdir": "results/sparse_decode/qwen7b1m_256k_shared_pages",
+  "device_map": "auto",
+  "share_bonuses": [
+   0.1
+  ]
+ },
+ "runs": [
+  {
+   "task": "fidelity",
+   "siblings": 32,
+   "steps": 128,
+   "seed": 0,
+   "save_pages": true
+  }
+ ]
+}

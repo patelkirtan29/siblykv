@@ -1,0 +1,30 @@
+
+=== 2026-11-18T18:01:47-05:00  (in-process) /tmp/sibyl_24126999_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model meta-llama/Llama-3.1-8B-Instruct --workload best_of_n --siblings 16 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 1024 --seed 1 --prefix-tokens 16384 --tag best_of_n_n16_k0.03125_b64_p16384_s1_origin_of_species_23a1e746 --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama/data --doc data/docs/origin_of_species.txt --question Summarize this document in detail. Cite specific passages, names and details. --sibling-batch 4 --save-selections
+[18:01:47 +712s] workload best_of_n: shared prefix: 16443 tokens, 16 siblings in batches of 4, top-k 512 (3.1%), block 64
+prefill 5.9s
+[18:01:53 +718s] KV prefix 2.007 GiB -> 8.029 GiB after repeat for 4 siblings (x4.0)
+[18:01:53 +718s] siblings 0-3: step    0 [0s]
+[18:02:02 +726s] siblings 0-3: step   64 [9s]
+[18:02:10 +734s] siblings 0-3: step  127 [17s]
+[18:02:10 +735s] siblings 4-7: step    0 [0s]
+[18:02:18 +743s] siblings 4-7: step   64 [9s]
+[18:02:27 +751s] siblings 4-7: step  127 [17s]
+[18:02:27 +751s] siblings 8-11: step    0 [0s]
+[18:02:35 +760s] siblings 8-11: step   64 [9s]
+[18:02:44 +768s] siblings 8-11: step  127 [17s]
+[18:02:44 +768s] siblings 12-15: step    0 [0s]
+[18:02:52 +777s] siblings 12-15: step   64 [9s]
+[18:03:00 +785s] siblings 12-15: step  127 [17s]
+step    0  distinct=2  jaccard tok=0.953 blk=0.975  union_factor=1.11 (of 16; 1.11 w/o edges)  implied_o=0.993  mass@k=0.927
+step   16  distinct=12  jaccard tok=0.514 blk=0.742  union_factor=1.50 (of 16; 1.51 w/o edges)  implied_o=0.967  mass@k=0.912
+step   32  distinct=16  jaccard tok=0.314 blk=0.616  union_factor=1.76 (of 16; 1.77 w/o edges)  implied_o=0.950  mass@k=0.893
+step   48  distinct=16  jaccard tok=0.314 blk=0.595  union_factor=1.84 (of 16; 1.86 w/o edges)  implied_o=0.944  mass@k=0.898
+step   64  distinct=16  jaccard tok=0.282 blk=0.574  union_factor=1.88 (of 16; 1.90 w/o edges)  implied_o=0.941  mass@k=0.891
+step   80  distinct=16  jaccard tok=0.268 blk=0.552  union_factor=1.92 (of 16; 1.94 w/o edges)  implied_o=0.938  mass@k=0.884
+step   96  distinct=16  jaccard tok=0.239 blk=0.531  union_factor=1.92 (of 16; 1.94 w/o edges)  implied_o=0.939  mass@k=0.891
+step  112  distinct=16  jaccard tok=0.222 blk=0.510  union_factor=2.00 (of 16; 2.01 w/o edges)  implied_o=0.934  mass@k=0.887
+step  127  distinct=16  jaccard tok=0.219 blk=0.505  union_factor=2.01 (of 16; 2.03 w/o edges)  implied_o=0.933  mass@k=0.886
+[18:03:06 +791s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=14.965 prefill_s=5.9 kv_prefix_gib=2.007 sibling_batch=4 kv_after_repeat_gib=8.029 kv_copy_factor=4.0 repeat_alloc_gib=8.029 decode_s=67.48 decode_ms_per_step=527.2 run_s=79.83 peak_alloc_gib=26.355 peak_reserved_gib=38.277 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama/data/overlap_best_of_n_n16_k0.03125_b64_p16384_s1_origin_of_species_23a1e746_selections.pt
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama/data/overlap_best_of_n_n16_k0.03125_b64_p16384_s1_origin_of_species_23a1e746.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama/data/overlap_best_of_n_n16_k0.03125_b64_p16384_s1_origin_of_species_23a1e746.png

@@ -1,0 +1,28 @@
+{
+ "args": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "doc": "C:\\Users\\akhil\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\asyncio",
+  "question": "Explain how the event loop schedules and runs callbacks and coroutines. Cite the specific classes and functions involved.",
+  "prefix_tokens": 16384,
+  "siblings": 8,
+  "steps": 128,
+  "topk": 512,
+  "block_size": 64,
+  "temperature": 0.8,
+  "chunk": 2048,
+  "seed": 0,
+  "tag": null,
+  "outdir": "results"
+ },
+ "prefix_tokens": 16442,
+ "samples": [
+  "The asyncio event loop schedules and runs callbacks and coroutines across multiple threads and processes. Key concepts and classes involved are:\n\n1. _ready queue: Threads waiting for a callback scheduled to run.\n\n2. _scheduled queue: Future callbacks to run at a later time\n\n3. Selector: Pollss for I/O events. \n\n4. _run_once: Iterates through ready callbacks. polls events, schedules, and runs future\n\n5. _add_callback: Adds callback to ready queue and writes to self-pipe\n\n6. _add_callback_signalsafe: Add callback to safe for signals. calls _add_callback\n\n7. _",
+  "The event loop schedules and runs callbacks and coroutines through a combination of loop iteration, `call_later()`, and built-in Python mechanisms.\n\nKey points:\n\n1. The event loop maintains a queue of callbacks to run (`_ready`) and a queue of scheduled callbacks (`_scheduled`). \n\n2. The event loop runs callbacks in the following order:\n   * _ready\n   * poll for I/O events\n   * schedule callbacks\n   * run scheduled callbacks\n\n3. Timers are notified periodically (using `call_soon_threadsafe`)\n\n4. The `_run_once()` method waits until there are no more callbacks, then",
+  "The event loop manages callbacks and coroutines by scheduling them into various queues and timelines. It uses a model where it adds callbacks to a queue, wakes them up periodically (via the `call_soon` method), and schedules coroutines. Here's how:\n\n1. Handling callbacks:\n   - The event loop calls `call_soon` which a callback is added to the queue.\n   - `call_soon` adds the callback to the `_ready` deque.\n   - If the queue is empty (`len(self._ready) == 0`), the event loop waits for a callback to arrive.\n   - The queue is a",
+  "The event loop in asyncio is responsible for managing callbacks and coroutines by scheduling them for execution. It works through a combination of a selector (like select or poll for real-time I/O), and a queue of to handle asynchronous I/O. Here's how it schedules and runs callbacks and coroutines:\n\n### Callbacks and Coroutines\n\n### Callbacks\n\n1. **Handle Class**: Each callback is represented by a `Handle` object, which a class dedicated to keeping track of pending callbacks.\n\n   ```python\n   class _SendfileFallbackProtocol(protocols.Protocol):\n       def __init__(self, transp):\n           self._transport =",
+  "The event loop in asyncio schedules and runs callbacks and coroutines in a structured manner. Here's a breakdown of how this works:\n\n1. Callbacks are added to various queues:\n\n- `_ready` queue: for ready callbacks after the initial event loop run.\n- `_scheduled` queue: for callbacks that are ready but not yet run.\n- `_current_handle` queue: for callbacks that are not ready but are ready to run.\n\n2. The event loop runs in cycles:\n\n- Run_once: This call:\n  - Checks the `_scheduled` queue for callbacks ready to run\n  - Checks the `_ready` queue for ready callbacks\n",
+  "The event loop in this asyncio package schedules and runs callbacks and coroutines using a combination of several classes and functions. \n\n1. The `_run_once` method is the main loop that runs one iteration of the event loop. It checks: if all callbacks in the ready queue are cancelled, and if there are scheduled callbacks to run.\n\n2. It calls the `select` method to check for IO and other conditions.\n\n3. It processes events that have been scheduled. This includes running callbacks that are ready to be run.\n\n4. It checks if timers are scheduled and if they have passed, then it cancels them.\n\n5. It runs",
+  "The asyncio event loop schedules and runs callbacks and coroutines through a combination of internal event loops and a coroutine scheduler. Here's a detailed explanation of how it works:\n\n1. Event Loop and Task Management:\n   - The event loop is responsible for managing tasks and callbacks.\n   - It uses a task scheduler to run tasks sequentially.\n\n2. Task Scheduling:\n   - Tasks are created using `create_task()` or `run_in_executor()`.\n   - The event loop dispatchs these tasks to the task scheduler.\n\n3. Callbacks:\n   - Callbacks are used for non-blocking operations.\n   - These are added to the event loop's",
+  "The event loop in the asyncio library manages callbacks and coroutines through a combination of callbacks, futures, and thread pools. Here's a high-level overview of how it handles them:\n\n1. Callbacks:\n- Event loops maintain a list of ready callbacks\n- The loop processes these callbacks in the order they were added\n- Callbacks are called by the loop when necessary and the time is right\n\n2. Futures:\n- Futures are a way to delay returning the result of a computation until sometime in the future\n- Futures are automatically created when a generator is closed\n- Futures belong to the loop, not the code that created them \n\n3"
+ ]
+}

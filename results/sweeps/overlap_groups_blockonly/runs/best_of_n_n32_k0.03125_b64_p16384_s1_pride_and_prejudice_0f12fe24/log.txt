@@ -1,0 +1,23 @@
+
+=== 2026-11-17T13:42:55-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 32 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 1 --prefix-tokens 16384 --tag best_of_n_n32_k0.03125_b64_p16384_s1_pride_and_prejudice_0f12fe24 --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_groups/data --doc data/docs/pride_and_prejudice.txt --question Summarize this document in detail. Cite specific passages, names and details. --sibling-batch 16
+[13:42:55 +497s] workload best_of_n: shared prefix: 16437 tokens, 32 siblings in batches of 16, top-k 512 (3.1%), block 64
+prefill 3.7s
+[13:42:59 +501s] KV prefix 0.439 GiB -> 7.023 GiB after repeat for 16 siblings (x16.0)
+[13:42:59 +501s] siblings 0-15: step    0 [0s]
+[13:43:16 +518s] siblings 0-15: step   64 [17s]
+[13:43:33 +535s] siblings 0-15: step  127 [34s]
+[13:43:34 +536s] siblings 16-31: step    0 [0s]
+[13:43:51 +553s] siblings 16-31: step   64 [17s]
+[13:44:08 +570s] siblings 16-31: step  127 [34s]
+step    0  distinct=8  jaccard tok=0.627 blk=0.735  union_factor=1.70 (of 32; 1.72 w/o edges)  implied_o=0.977  mass@k=0.907
+step   16  distinct=32  jaccard tok=0.347 blk=0.554  union_factor=2.11 (of 32; 2.13 w/o edges)  implied_o=0.964  mass@k=0.873
+step   32  distinct=32  jaccard tok=0.271 blk=0.501  union_factor=2.19 (of 32; 2.21 w/o edges)  implied_o=0.962  mass@k=0.840
+step   48  distinct=32  jaccard tok=0.265 blk=0.519  union_factor=2.12 (of 32; 2.14 w/o edges)  implied_o=0.964  mass@k=0.836
+step   64  distinct=32  jaccard tok=0.246 blk=0.499  union_factor=2.13 (of 32; 2.15 w/o edges)  implied_o=0.964  mass@k=0.831
+step   80  distinct=32  jaccard tok=0.225 blk=0.485  union_factor=2.13 (of 32; 2.15 w/o edges)  implied_o=0.964  mass@k=0.824
+step   96  distinct=32  jaccard tok=0.235 blk=0.486  union_factor=2.15 (of 32; 2.17 w/o edges)  implied_o=0.963  mass@k=0.817
+step  112  distinct=32  jaccard tok=0.224 blk=0.480  union_factor=2.16 (of 32; 2.19 w/o edges)  implied_o=0.962  mass@k=0.820
+step  127  distinct=32  jaccard tok=0.217 blk=0.485  union_factor=2.14 (of 32; 2.16 w/o edges)  implied_o=0.963  mass@k=0.814
+[13:44:13 +575s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.71 kv_prefix_gib=0.439 sibling_batch=16 kv_after_repeat_gib=7.023 kv_copy_factor=16.0 repeat_alloc_gib=7.023 decode_s=68.67 decode_ms_per_step=536.5 run_s=78.4 peak_alloc_gib=12.285 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_groups/data/overlap_best_of_n_n32_k0.03125_b64_p16384_s1_pride_and_prejudice_0f12fe24.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_groups/data/overlap_best_of_n_n32_k0.03125_b64_p16384_s1_pride_and_prejudice_0f12fe24.png

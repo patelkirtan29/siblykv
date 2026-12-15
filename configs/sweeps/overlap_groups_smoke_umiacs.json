@@ -1,0 +1,12 @@
+{
+  "name": "overlap_groups_smoke_umiacs",
+  "description": "Smoke test for overlap_groups: n=32 in two batches of 16, 8 decode steps, one run per workload (~2 min). Checks batched decoding and the 64-question bank before the full sweep.",
+  "base": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "steps": 8, "temperature": 0.8, "chunk": 2048,
+           "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384, "sibling_batch": 16},
+  "grids": [
+    {"seed": [0], "workload": ["best_of_n"], "siblings": [32],
+     "question": ["Summarize this document in detail. Cite specific passages, names and details."]},
+    {"seed": [0], "workload": ["many_questions"], "siblings": [32], "questions_file": ["data/questions/general64.txt"]}
+  ],
+  "reference": {"siblings": 32, "topk_ratio": 0.03125, "block_size": 64, "prefix_tokens": 16384}
+}

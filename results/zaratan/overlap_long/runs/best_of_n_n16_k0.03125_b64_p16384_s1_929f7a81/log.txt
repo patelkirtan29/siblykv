@@ -1,0 +1,90 @@
+
+=== 2026-11-18T16:55:22-05:00  (in-process) /tmp/sibyl_24127177_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 16 --steps 1024 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 1 --prefix-tokens 16384 --tag best_of_n_n16_k0.03125_b64_p16384_s1_929f7a81 --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_long/data --question Summarize this document in detail. Cite specific passages, names and details.
+[16:55:23 +525s] workload best_of_n: shared prefix: 16436 tokens, 16 siblings, top-k 512 (3.1%), block 64
+prefill 1.8s
+[16:55:24 +527s] KV prefix 0.439 GiB -> 7.022 GiB after repeat for 16 siblings (x16.0)
+[16:55:25 +527s] siblings 0-15: step    0 [0s]
+[16:55:34 +536s] siblings 0-15: step   64 [9s]
+[16:55:43 +545s] siblings 0-15: step  128 [19s]
+[16:55:52 +555s] siblings 0-15: step  192 [28s]
+[16:56:02 +564s] siblings 0-15: step  256 [37s]
+[16:56:11 +573s] siblings 0-15: step  320 [47s]
+[16:56:20 +583s] siblings 0-15: step  384 [56s]
+[16:56:30 +592s] siblings 0-15: step  448 [65s]
+[16:56:39 +602s] siblings 0-15: step  512 [75s]
+[16:56:49 +611s] siblings 0-15: step  576 [84s]
+[16:56:58 +621s] siblings 0-15: step  640 [94s]
+[16:57:08 +630s] siblings 0-15: step  704 [103s]
+[16:57:17 +640s] siblings 0-15: step  768 [113s]
+[16:57:27 +650s] siblings 0-15: step  832 [123s]
+[16:57:37 +659s] siblings 0-15: step  896 [132s]
+[16:57:46 +669s] siblings 0-15: step  960 [142s]
+[16:57:56 +678s] siblings 0-15: step 1023 [152s]
+step    0  distinct=2  jaccard tok=0.874 blk=0.894  union_factor=1.13 (of 16; 1.13 w/o edges)  implied_o=0.991  mass@k=0.920
+step   16  distinct=16  jaccard tok=0.386 blk=0.582  union_factor=1.96 (of 16; 1.98 w/o edges)  implied_o=0.936  mass@k=0.866
+step   32  distinct=16  jaccard tok=0.370 blk=0.550  union_factor=2.09 (of 16; 2.11 w/o edges)  implied_o=0.927  mass@k=0.866
+step   48  distinct=16  jaccard tok=0.323 blk=0.529  union_factor=2.07 (of 16; 2.09 w/o edges)  implied_o=0.929  mass@k=0.849
+step   64  distinct=16  jaccard tok=0.336 blk=0.535  union_factor=2.14 (of 16; 2.16 w/o edges)  implied_o=0.924  mass@k=0.845
+step   80  distinct=16  jaccard tok=0.326 blk=0.541  union_factor=2.03 (of 16; 2.05 w/o edges)  implied_o=0.931  mass@k=0.835
+step   96  distinct=16  jaccard tok=0.281 blk=0.511  union_factor=2.12 (of 16; 2.14 w/o edges)  implied_o=0.925  mass@k=0.830
+step  112  distinct=16  jaccard tok=0.286 blk=0.514  union_factor=2.16 (of 16; 2.18 w/o edges)  implied_o=0.923  mass@k=0.835
+step  128  distinct=16  jaccard tok=0.267 blk=0.508  union_factor=2.10 (of 16; 2.13 w/o edges)  implied_o=0.926  mass@k=0.819
+step  144  distinct=16  jaccard tok=0.269 blk=0.501  union_factor=2.14 (of 16; 2.17 w/o edges)  implied_o=0.924  mass@k=0.828
+step  160  distinct=16  jaccard tok=0.256 blk=0.508  union_factor=2.09 (of 16; 2.12 w/o edges)  implied_o=0.927  mass@k=0.823
+step  176  distinct=16  jaccard tok=0.283 blk=0.510  union_factor=2.13 (of 16; 2.15 w/o edges)  implied_o=0.925  mass@k=0.824
+step  192  distinct=16  jaccard tok=0.262 blk=0.519  union_factor=2.04 (of 16; 2.06 w/o edges)  implied_o=0.931  mass@k=0.825
+step  208  distinct=16  jaccard tok=0.253 blk=0.503  union_factor=2.08 (of 16; 2.10 w/o edges)  implied_o=0.928  mass@k=0.827
+step  224  distinct=16  jaccard tok=0.280 blk=0.512  union_factor=2.10 (of 16; 2.12 w/o edges)  implied_o=0.927  mass@k=0.818
+step  240  distinct=16  jaccard tok=0.276 blk=0.498  union_factor=2.14 (of 16; 2.16 w/o edges)  implied_o=0.924  mass@k=0.830
+step  256  distinct=16  jaccard tok=0.278 blk=0.504  union_factor=2.17 (of 16; 2.19 w/o edges)  implied_o=0.922  mass@k=0.832
+step  272  distinct=16  jaccard tok=0.257 blk=0.482  union_factor=2.14 (of 16; 2.16 w/o edges)  implied_o=0.924  mass@k=0.828
+step  288  distinct=16  jaccard tok=0.257 blk=0.472  union_factor=2.22 (of 16; 2.25 w/o edges)  implied_o=0.918  mass@k=0.832
+step  304  distinct=16  jaccard tok=0.262 blk=0.481  union_factor=2.19 (of 16; 2.22 w/o edges)  implied_o=0.920  mass@k=0.840
+step  320  distinct=16  jaccard tok=0.255 blk=0.487  union_factor=2.21 (of 16; 2.23 w/o edges)  implied_o=0.919  mass@k=0.835
+step  336  distinct=16  jaccard tok=0.270 blk=0.508  union_factor=2.15 (of 16; 2.18 w/o edges)  implied_o=0.923  mass@k=0.829
+step  352  distinct=16  jaccard tok=0.275 blk=0.507  union_factor=2.12 (of 16; 2.15 w/o edges)  implied_o=0.925  mass@k=0.838
+step  368  distinct=16  jaccard tok=0.263 blk=0.494  union_factor=2.16 (of 16; 2.18 w/o edges)  implied_o=0.923  mass@k=0.834
+step  384  distinct=16  jaccard tok=0.256 blk=0.491  union_factor=2.15 (of 16; 2.17 w/o edges)  implied_o=0.923  mass@k=0.828
+step  400  distinct=16  jaccard tok=0.252 blk=0.480  union_factor=2.17 (of 16; 2.20 w/o edges)  implied_o=0.922  mass@k=0.829
+step  416  distinct=16  jaccard tok=0.255 blk=0.499  union_factor=2.14 (of 16; 2.16 w/o edges)  implied_o=0.924  mass@k=0.833
+step  432  distinct=16  jaccard tok=0.239 blk=0.486  union_factor=2.17 (of 16; 2.19 w/o edges)  implied_o=0.922  mass@k=0.833
+step  448  distinct=16  jaccard tok=0.258 blk=0.498  union_factor=2.14 (of 16; 2.17 w/o edges)  implied_o=0.924  mass@k=0.829
+step  464  distinct=16  jaccard tok=0.266 blk=0.511  union_factor=2.10 (of 16; 2.12 w/o edges)  implied_o=0.927  mass@k=0.836
+step  480  distinct=16  jaccard tok=0.262 blk=0.508  union_factor=2.05 (of 16; 2.07 w/o edges)  implied_o=0.930  mass@k=0.830
+step  496  distinct=16  jaccard tok=0.263 blk=0.504  union_factor=2.13 (of 16; 2.15 w/o edges)  implied_o=0.925  mass@k=0.837
+step  512  distinct=16  jaccard tok=0.256 blk=0.502  union_factor=2.09 (of 16; 2.11 w/o edges)  implied_o=0.927  mass@k=0.824
+step  528  distinct=16  jaccard tok=0.261 blk=0.503  union_factor=2.15 (of 16; 2.18 w/o edges)  implied_o=0.923  mass@k=0.832
+step  544  distinct=16  jaccard tok=0.247 blk=0.497  union_factor=2.10 (of 16; 2.12 w/o edges)  implied_o=0.927  mass@k=0.835
+step  560  distinct=16  jaccard tok=0.274 blk=0.501  union_factor=2.13 (of 16; 2.15 w/o edges)  implied_o=0.925  mass@k=0.842
+step  576  distinct=16  jaccard tok=0.261 blk=0.516  union_factor=2.06 (of 16; 2.08 w/o edges)  implied_o=0.929  mass@k=0.833
+step  592  distinct=16  jaccard tok=0.247 blk=0.499  union_factor=2.11 (of 16; 2.13 w/o edges)  implied_o=0.926  mass@k=0.837
+step  608  distinct=16  jaccard tok=0.246 blk=0.510  union_factor=2.04 (of 16; 2.06 w/o edges)  implied_o=0.930  mass@k=0.835
+step  624  distinct=16  jaccard tok=0.244 blk=0.517  union_factor=2.05 (of 16; 2.07 w/o edges)  implied_o=0.930  mass@k=0.837
+step  640  distinct=16  jaccard tok=0.250 blk=0.501  union_factor=2.12 (of 16; 2.14 w/o edges)  implied_o=0.926  mass@k=0.832
+step  656  distinct=16  jaccard tok=0.262 blk=0.512  union_factor=2.09 (of 16; 2.11 w/o edges)  implied_o=0.928  mass@k=0.837
+step  672  distinct=16  jaccard tok=0.263 blk=0.521  union_factor=2.03 (of 16; 2.05 w/o edges)  implied_o=0.931  mass@k=0.833
+step  688  distinct=16  jaccard tok=0.244 blk=0.514  union_factor=2.06 (of 16; 2.08 w/o edges)  implied_o=0.929  mass@k=0.835
+step  704  distinct=16  jaccard tok=0.263 blk=0.504  union_factor=2.11 (of 16; 2.13 w/o edges)  implied_o=0.926  mass@k=0.843
+step  720  distinct=16  jaccard tok=0.269 blk=0.505  union_factor=2.11 (of 16; 2.13 w/o edges)  implied_o=0.926  mass@k=0.847
+step  736  distinct=16  jaccard tok=0.263 blk=0.519  union_factor=2.08 (of 16; 2.10 w/o edges)  implied_o=0.928  mass@k=0.845
+step  752  distinct=16  jaccard tok=0.260 blk=0.519  union_factor=2.07 (of 16; 2.09 w/o edges)  implied_o=0.929  mass@k=0.848
+step  768  distinct=16  jaccard tok=0.260 blk=0.506  union_factor=2.10 (of 16; 2.12 w/o edges)  implied_o=0.927  mass@k=0.846
+step  784  distinct=16  jaccard tok=0.271 blk=0.520  union_factor=2.08 (of 16; 2.10 w/o edges)  implied_o=0.928  mass@k=0.845
+step  800  distinct=16  jaccard tok=0.251 blk=0.509  union_factor=2.07 (of 16; 2.09 w/o edges)  implied_o=0.929  mass@k=0.849
+step  816  distinct=16  jaccard tok=0.268 blk=0.527  union_factor=2.04 (of 16; 2.05 w/o edges)  implied_o=0.931  mass@k=0.841
+step  832  distinct=16  jaccard tok=0.274 blk=0.517  union_factor=2.09 (of 16; 2.11 w/o edges)  implied_o=0.927  mass@k=0.848
+step  848  distinct=16  jaccard tok=0.269 blk=0.522  union_factor=2.06 (of 16; 2.08 w/o edges)  implied_o=0.929  mass@k=0.843
+step  864  distinct=16  jaccard tok=0.272 blk=0.530  union_factor=2.07 (of 16; 2.09 w/o edges)  implied_o=0.929  mass@k=0.847
+step  880  distinct=16  jaccard tok=0.267 blk=0.537  union_factor=2.00 (of 16; 2.02 w/o edges)  implied_o=0.933  mass@k=0.843
+step  896  distinct=16  jaccard tok=0.255 blk=0.541  union_factor=1.99 (of 16; 2.01 w/o edges)  implied_o=0.934  mass@k=0.852
+step  912  distinct=16  jaccard tok=0.268 blk=0.542  union_factor=1.99 (of 16; 2.01 w/o edges)  implied_o=0.934  mass@k=0.849
+step  928  distinct=16  jaccard tok=0.253 blk=0.534  union_factor=2.01 (of 16; 2.03 w/o edges)  implied_o=0.933  mass@k=0.846
+step  944  distinct=16  jaccard tok=0.267 blk=0.538  union_factor=2.01 (of 16; 2.03 w/o edges)  implied_o=0.933  mass@k=0.839
+step  960  distinct=16  jaccard tok=0.272 blk=0.538  union_factor=2.02 (of 16; 2.04 w/o edges)  implied_o=0.932  mass@k=0.843
+step  976  distinct=16  jaccard tok=0.257 blk=0.529  union_factor=2.02 (of 16; 2.04 w/o edges)  implied_o=0.932  mass@k=0.847
+step  992  distinct=16  jaccard tok=0.269 blk=0.536  union_factor=2.03 (of 16; 2.05 w/o edges)  implied_o=0.931  mass@k=0.844
+step 1008  distinct=16  jaccard tok=0.272 blk=0.528  union_factor=2.02 (of 16; 2.03 w/o edges)  implied_o=0.932  mass@k=0.843
+step 1023  distinct=16  jaccard tok=0.273 blk=0.528  union_factor=2.05 (of 16; 2.07 w/o edges)  implied_o=0.930  mass@k=0.845
+[16:58:38 +720s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=2.884 prefill_s=1.81 kv_prefix_gib=0.439 sibling_batch=16 kv_after_repeat_gib=7.022 kv_copy_factor=16.0 repeat_alloc_gib=6.581 decode_s=151.85 decode_ms_per_step=148.3 run_s=195.25 peak_alloc_gib=12.337 peak_reserved_gib=19.043 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_long/data/overlap_best_of_n_n16_k0.03125_b64_p16384_s1_929f7a81.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_long/data/overlap_best_of_n_n16_k0.03125_b64_p16384_s1_929f7a81.png

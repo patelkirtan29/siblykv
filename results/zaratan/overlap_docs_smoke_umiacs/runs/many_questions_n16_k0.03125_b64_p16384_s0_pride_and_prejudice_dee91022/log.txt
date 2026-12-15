@@ -1,0 +1,11 @@
+
+=== 2026-11-17T13:02:24-05:00  (in-process) /tmp/sibyl_24105929_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 16 --steps 8 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag many_questions_n16_k0.03125_b64_p16384_s0_pride_and_prejudice_dee91022 --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_docs_smoke_umiacs/data --doc data/docs/pride_and_prejudice.txt --questions-file data/questions/general.txt
+[13:02:25 +62s] workload many_questions: shared prefix: 16415 tokens, 16 siblings, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [15, 18, 25, 27, 19, 23, 17, 16, 21, 16, 17, 21, 18, 18, 20, 18]
+prefill 1.8s
+[13:02:27 +64s] KV prefix 0.438 GiB -> 7.013 GiB after repeat for 16 siblings (x16.0)
+step    0  distinct=5  jaccard tok=0.543 blk=0.702  union_factor=1.67 (of 16; 1.68 w/o edges)  implied_o=0.956  mass@k=0.861  [0s]
+step    7  distinct=16  jaccard tok=0.312 blk=0.552  union_factor=2.03 (of 16; 2.05 w/o edges)  implied_o=0.931  mass@k=0.836  [1s]
+[13:02:28 +66s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=2.884 prefill_s=1.81 kv_prefix_gib=0.438 kv_after_repeat_gib=7.013 kv_copy_factor=16.0 repeat_alloc_gib=6.572 decode_s=1.42 decode_ms_per_step=177.4 run_s=4.24 peak_alloc_gib=12.239 peak_reserved_gib=17.48 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_docs_smoke_umiacs/data/overlap_many_questions_n16_k0.03125_b64_p16384_s0_pride_and_prejudice_dee91022.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_docs_smoke_umiacs/data/overlap_many_questions_n16_k0.03125_b64_p16384_s0_pride_and_prejudice_dee91022.png

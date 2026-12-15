@@ -1,0 +1,21 @@
+
+=== 2026-11-18T17:04:28-05:00  (in-process) /tmp/sibyl_24127176_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 16 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 1 --prefix-tokens 16384 --tag many_questions_n16_k0.03125_b64_p16384_s1_origin_of_species_cf755c18 --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_docs/data --doc data/docs/origin_of_species.txt --questions-file data/questions/general.txt
+[17:04:29 +1208s] workload many_questions: shared prefix: 16415 tokens, 16 siblings, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [23, 15, 18, 18, 18, 25, 17, 17, 16, 16, 20, 27, 18, 21, 19, 21]
+prefill 1.8s
+[17:04:31 +1209s] KV prefix 0.438 GiB -> 7.013 GiB after repeat for 16 siblings (x16.0)
+[17:04:31 +1210s] siblings 0-15: step    0 [0s]
+[17:04:41 +1219s] siblings 0-15: step   64 [9s]
+[17:04:50 +1228s] siblings 0-15: step  127 [19s]
+step    0  distinct=7  jaccard tok=0.504 blk=0.714  union_factor=1.62 (of 16; 1.63 w/o edges)  implied_o=0.959  mass@k=0.858
+step   16  distinct=16  jaccard tok=0.226 blk=0.535  union_factor=1.95 (of 16; 1.97 w/o edges)  implied_o=0.937  mass@k=0.820
+step   32  distinct=16  jaccard tok=0.202 blk=0.511  union_factor=2.03 (of 16; 2.05 w/o edges)  implied_o=0.931  mass@k=0.810
+step   48  distinct=16  jaccard tok=0.199 blk=0.488  union_factor=2.06 (of 16; 2.08 w/o edges)  implied_o=0.929  mass@k=0.794
+step   64  distinct=16  jaccard tok=0.174 blk=0.466  union_factor=2.10 (of 16; 2.12 w/o edges)  implied_o=0.926  mass@k=0.803
+step   80  distinct=16  jaccard tok=0.191 blk=0.489  union_factor=2.04 (of 16; 2.06 w/o edges)  implied_o=0.930  mass@k=0.808
+step   96  distinct=16  jaccard tok=0.189 blk=0.493  union_factor=2.02 (of 16; 2.04 w/o edges)  implied_o=0.932  mass@k=0.805
+step  112  distinct=16  jaccard tok=0.179 blk=0.475  union_factor=2.02 (of 16; 2.04 w/o edges)  implied_o=0.932  mass@k=0.783
+step  127  distinct=16  jaccard tok=0.204 blk=0.494  union_factor=2.05 (of 16; 2.07 w/o edges)  implied_o=0.930  mass@k=0.806
+[17:04:55 +1233s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=2.884 prefill_s=1.82 kv_prefix_gib=0.438 sibling_batch=16 kv_after_repeat_gib=7.013 kv_copy_factor=16.0 repeat_alloc_gib=6.572 decode_s=18.86 decode_ms_per_step=147.4 run_s=26.7 peak_alloc_gib=12.231 peak_reserved_gib=17.48 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_docs/data/overlap_many_questions_n16_k0.03125_b64_p16384_s1_origin_of_species_cf755c18.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_docs/data/overlap_many_questions_n16_k0.03125_b64_p16384_s1_origin_of_species_cf755c18.png

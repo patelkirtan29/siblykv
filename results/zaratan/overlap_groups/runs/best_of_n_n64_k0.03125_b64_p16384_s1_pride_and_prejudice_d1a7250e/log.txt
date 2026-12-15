@@ -1,0 +1,29 @@
+
+=== 2026-11-18T17:29:15-05:00  (in-process) /tmp/sibyl_24127178_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 64 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 1 --prefix-tokens 16384 --tag best_of_n_n64_k0.03125_b64_p16384_s1_pride_and_prejudice_d1a7250e --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_groups/data --doc data/docs/pride_and_prejudice.txt --question Summarize this document in detail. Cite specific passages, names and details. --sibling-batch 16
+[17:29:15 +587s] workload best_of_n: shared prefix: 16437 tokens, 64 siblings in batches of 16, top-k 512 (3.1%), block 64
+prefill 1.8s
+[17:29:17 +589s] KV prefix 0.439 GiB -> 7.023 GiB after repeat for 16 siblings (x16.0)
+[17:29:17 +589s] siblings 0-15: step    0 [0s]
+[17:29:27 +599s] siblings 0-15: step   64 [9s]
+[17:29:36 +608s] siblings 0-15: step  127 [19s]
+[17:29:36 +608s] siblings 16-31: step    0 [0s]
+[17:29:45 +617s] siblings 16-31: step   64 [9s]
+[17:29:54 +626s] siblings 16-31: step  127 [18s]
+[17:29:55 +627s] siblings 32-47: step    0 [0s]
+[17:30:04 +636s] siblings 32-47: step   64 [9s]
+[17:30:13 +645s] siblings 32-47: step  127 [19s]
+[17:30:13 +645s] siblings 48-63: step    0 [0s]
+[17:30:22 +654s] siblings 48-63: step   64 [9s]
+[17:30:31 +664s] siblings 48-63: step  127 [19s]
+step    0  distinct=10  jaccard tok=0.651 blk=0.749  union_factor=1.76 (of 64; 1.78 w/o edges)  implied_o=0.988  mass@k=0.916
+step   16  distinct=62  jaccard tok=0.344 blk=0.553  union_factor=2.20 (of 64; 2.22 w/o edges)  implied_o=0.981  mass@k=0.867
+step   32  distinct=64  jaccard tok=0.276 blk=0.510  union_factor=2.21 (of 64; 2.23 w/o edges)  implied_o=0.981  mass@k=0.837
+step   48  distinct=64  jaccard tok=0.243 blk=0.498  union_factor=2.21 (of 64; 2.23 w/o edges)  implied_o=0.981  mass@k=0.829
+step   64  distinct=64  jaccard tok=0.230 blk=0.485  union_factor=2.22 (of 64; 2.24 w/o edges)  implied_o=0.981  mass@k=0.825
+step   80  distinct=64  jaccard tok=0.220 blk=0.482  union_factor=2.20 (of 64; 2.22 w/o edges)  implied_o=0.981  mass@k=0.811
+step   96  distinct=64  jaccard tok=0.214 blk=0.482  union_factor=2.19 (of 64; 2.21 w/o edges)  implied_o=0.981  mass@k=0.810
+step  112  distinct=64  jaccard tok=0.203 blk=0.478  union_factor=2.20 (of 64; 2.22 w/o edges)  implied_o=0.981  mass@k=0.800
+step  127  distinct=64  jaccard tok=0.220 blk=0.497  union_factor=2.17 (of 64; 2.19 w/o edges)  implied_o=0.981  mass@k=0.802
+[17:30:37 +669s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=2.884 prefill_s=1.81 kv_prefix_gib=0.439 sibling_batch=16 kv_after_repeat_gib=7.023 kv_copy_factor=16.0 repeat_alloc_gib=7.023 decode_s=74.27 decode_ms_per_step=580.2 run_s=81.72 peak_alloc_gib=12.296 peak_reserved_gib=17.48 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_groups/data/overlap_best_of_n_n64_k0.03125_b64_p16384_s1_pride_and_prejudice_d1a7250e.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_groups/data/overlap_best_of_n_n64_k0.03125_b64_p16384_s1_pride_and_prejudice_d1a7250e.png

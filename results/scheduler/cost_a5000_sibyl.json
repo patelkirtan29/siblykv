@@ -1,0 +1,1164 @@
+{
+ "kind": "sibylkv.cost_model",
+ "version": 2,
+ "gpu": "rtx_a5000",
+ "method": "sibyl",
+ "num_layers": 28,
+ "model": {
+  "num_layers": 28,
+  "num_q_heads": 28,
+  "num_kv_heads": 4,
+  "head_dim": 128,
+  "weight_bytes": 15200000000.0
+ },
+ "params": {
+  "bf16": {
+   "coef": {
+    "fixed": 0.11497340905709029,
+    "sel_scan": 4.5921714055527976e-07,
+    "sel_scan_n": 3.698036918991607e-08,
+    "attn_union": 7.572886434105792e-05,
+    "attn_union_n": 1.878011828149166e-05,
+    "comm_fixed@d2": 0.29795045863140485,
+    "comm_n@d2": 0.0
+   },
+   "worlds": [
+    1,
+    2
+   ],
+   "imbalance": {
+    "2": 1.268073218832014
+   },
+   "n_rows": 288,
+   "ranges": {
+    "prefix_len": [
+     65578,
+     260043
+    ],
+    "siblings": [
+     4,
+     32
+    ],
+    "union_pages": [
+     185.0,
+     2073.0
+    ]
+   },
+   "dropped": []
+  }
+ },
+ "meta": {
+  "csvs": [
+   "results/bench_kernels/a5000_128k_base.csv",
+   "results/bench_kernels/a5000_128k_pages_graphs.csv",
+   "results/bench_kernels/a5000_128k_shared_graphs_bf16.csv",
+   "results/bench_kernels/a5000_128k_shared_graphs_fp8.csv",
+   "results/bench_kernels/a5000_128k_shared_graphs_fp8th.csv",
+   "results/bench_kernels/a5000_128k_shared_pages_graphs.csv",
+   "results/bench_kernels/a5000_256k_shared_graphs_bf16.csv",
+   "results/bench_kernels/a5000_256k_shared_graphs_fp8.csv",
+   "results/bench_kernels/a5000_256k_shared_graphs_fp8th.csv",
+   "results/bench_kernels/a5000_256k_shared_pages_graphs.csv",
+   "results/bench_kernels/a5000_base.csv",
+   "results/bench_kernels/a5000_graphs.csv",
+   "results/bench_kernels/a5000_pages.csv",
+   "results/bench_kernels/a5000_pages_graphs.csv",
+   "results/bench_kernels/NVIDIA_RTX_A5000.csv",
+   "results/bench_sharded/a5000_256k_fused_graphs_pages.csv"
+  ],
+  "filters": {
+   "gpu": "a5000",
+   "method": "sibyl",
+   "page": "64",
+   "graphs": "yes",
+   "select": "pages",
+   "collective": "allgather"
+  },
+  "holdout": {
+   "fraction": 0.25,
+   "seed": 0
+  },
+  "coverage": {
+   "bf16|d=1": {
+    "65578": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "131115": [
+     4,
+     8,
+     16,
+     32
+    ],
+    "260043": [
+     4,
+     8,
+     16,
+     32
+    ]
+   },
+   "bf16|d=2": {
+    "260043": [
+     4,
+     8,
+     16,
+     32
+    ]
+   }
+  }
+ },
+ "validation": {
+  "holdout": {
+   "n_rows": 72,
+   "mape": 0.07781887147646835,
+   "per_d_mape": {
+    "1": 0.0779863274367232,
+    "2": 0.07597685591366499
+   },
+   "max_ape": 0.2655090788825021,
+   "crossover_agreement": 1.0,
+   "n_crossover_cells": 2,
+   "decisive_agreement": 1.0,
+   "n_decisive_cells": 2,
+   "tie_margin": 0.05,
+   "crossover_regret": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "cells": [
+    {
+     "prefix_len": 65578,
+     "siblings": 4,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 420.3333333333333,
+     "measured_ms": {
+      "1": 6.895466666666667
+     },
+     "predicted_ms": {
+      "1": 6.009503292950638
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 65578,
+     "siblings": 4,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 582.3333333333334,
+     "measured_ms": {
+      "1": 7.5170666666666675
+     },
+     "predicted_ms": {
+      "1": 6.688492749136388
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 16,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 600.3333333333334,
+     "measured_ms": {
+      "1": 13.614766666666668
+     },
+     "predicted_ms": {
+      "1": 13.136521250141477
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 16,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 914.0,
+     "measured_ms": {
+      "1": 18.3169
+     },
+     "predicted_ms": {
+      "1": 16.34401217311182
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 16,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 1165.3333333333333,
+     "measured_ms": {
+      "1": 17.8864
+     },
+     "predicted_ms": {
+      "1": 18.914095229349485
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 16,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1453.3333333333333,
+     "measured_ms": {
+      "1": 21.670133333333332
+     },
+     "predicted_ms": {
+      "1": 21.85912408954755
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 32,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 1171.0,
+     "measured_ms": {
+      "1": 39.85557333333333,
+      "2": 33.628800197800246
+     },
+     "predicted_ms": {
+      "1": 36.39136821321042,
+      "2": 31.027686541176138
+     },
+     "winner_measured": 2,
+     "winner_predicted": 2,
+     "agree": true,
+     "margin_measured": 0.1851619177284951,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 32,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1783.6666666666667,
+     "measured_ms": {
+      "1": 51.41938666666666,
+      "2": 40.66463192692126
+     },
+     "predicted_ms": {
+      "1": 47.585889137753135,
+      "2": 38.12542263220974
+     },
+     "winner_measured": 2,
+     "winner_predicted": 2,
+     "agree": true,
+     "margin_measured": 0.26447441499219426,
+     "regret": 0.0
+    }
+   ],
+   "skipped": {
+    "method": 0,
+    "gpu": 0,
+    "precision": 0,
+    "unfitted": 0
+   },
+   "held_out_cells": [
+    [
+     65578,
+     4
+    ],
+    [
+     131115,
+     16
+    ],
+    [
+     260043,
+     32
+    ]
+   ],
+   "train_rows": 216
+  },
+  "in_sample": {
+   "n_rows": 288,
+   "mape": 0.06493939188099482,
+   "per_d_mape": {
+    "1": 0.0653013641759919,
+    "2": 0.06095769663602691
+   },
+   "max_ape": 0.24805590226603405,
+   "crossover_agreement": 1.0,
+   "n_crossover_cells": 8,
+   "decisive_agreement": 1.0,
+   "n_decisive_cells": 7,
+   "tie_margin": 0.05,
+   "crossover_regret": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "cells": [
+    {
+     "prefix_len": 65578,
+     "siblings": 4,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 420.3333333333333,
+     "measured_ms": {
+      "1": 6.895466666666667
+     },
+     "predicted_ms": {
+      "1": 6.109469804256252
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 65578,
+     "siblings": 4,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 582.3333333333334,
+     "measured_ms": {
+      "1": 7.5170666666666675
+     },
+     "predicted_ms": {
+      "1": 6.793722399006676
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 65578,
+     "siblings": 8,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 519.0,
+     "measured_ms": {
+      "1": 7.8624
+     },
+     "predicted_ms": {
+      "1": 7.889478004914166
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 65578,
+     "siblings": 8,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 684.0,
+     "measured_ms": {
+      "1": 7.973466666666667
+     },
+     "predicted_ms": {
+      "1": 8.933458529853787
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 65578,
+     "siblings": 16,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 599.6666666666666,
+     "measured_ms": {
+      "1": 11.368933333333333
+     },
+     "predicted_ms": {
+      "1": 11.465736229739267
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 65578,
+     "siblings": 16,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 758.3333333333334,
+     "measured_ms": {
+      "1": 12.1324
+     },
+     "predicted_ms": {
+      "1": 13.137115218815653
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 65578,
+     "siblings": 32,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 682.0,
+     "measured_ms": {
+      "1": 18.504266666666666
+     },
+     "predicted_ms": {
+      "1": 19.157473842636133
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 65578,
+     "siblings": 32,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 816.0,
+     "measured_ms": {
+      "1": 20.909466666666667
+     },
+     "predicted_ms": {
+      "1": 21.696424662992804
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 4,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 520.3333333333334,
+     "measured_ms": {
+      "1": 7.995633333333334
+     },
+     "predicted_ms": {
+      "1": 7.645969168927067
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 4,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 798.0,
+     "measured_ms": {
+      "1": 9.176533333333333
+     },
+     "predicted_ms": {
+      "1": 8.818772484620693
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 4,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 849.3333333333334,
+     "measured_ms": {
+      "1": 9.851333333333331
+     },
+     "predicted_ms": {
+      "1": 9.035593265673299
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 4,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1167.6666666666667,
+     "measured_ms": {
+      "1": 11.955066666666667
+     },
+     "predicted_ms": {
+      "1": 10.380163693629376
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 8,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 588.3333333333334,
+     "measured_ms": {
+      "1": 8.865266666666667
+     },
+     "predicted_ms": {
+      "1": 9.713723185335652
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 8,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 899.3333333333334,
+     "measured_ms": {
+      "1": 11.898366666666668
+     },
+     "predicted_ms": {
+      "1": 11.681468295979423
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 8,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 1005.6666666666666,
+     "measured_ms": {
+      "1": 12.259333333333332
+     },
+     "predicted_ms": {
+      "1": 12.354255745384952
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 8,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1311.6666666666667,
+     "measured_ms": {
+      "1": 13.089066666666668
+     },
+     "predicted_ms": {
+      "1": 14.290365082545701
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 16,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 600.3333333333334,
+     "measured_ms": {
+      "1": 13.614766666666668
+     },
+     "predicted_ms": {
+      "1": 13.40120375537829
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 16,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 914.0,
+     "measured_ms": {
+      "1": 18.3169
+     },
+     "predicted_ms": {
+      "1": 16.70533742916165
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 16,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 1165.3333333333333,
+     "measured_ms": {
+      "1": 17.8864
+     },
+     "predicted_ms": {
+      "1": 19.352857928664996
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 16,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1453.3333333333333,
+     "measured_ms": {
+      "1": 21.670133333333332
+     },
+     "predicted_ms": {
+      "1": 22.38662147186247
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 32,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 662.3333333333334,
+     "measured_ms": {
+      "1": 21.8771
+     },
+     "predicted_ms": {
+      "1": 21.79905162201458
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 32,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 988.6666666666666,
+     "measured_ms": {
+      "1": 29.27773333333333
+     },
+     "predicted_ms": {
+      "1": 27.982217923330936
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 32,
+     "overlap": "recorded:topk_blk@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 1309.3333333333333,
+     "measured_ms": {
+      "1": 31.60546666666667
+     },
+     "predicted_ms": {
+      "1": 34.058015657617275
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 131115,
+     "siblings": 32,
+     "overlap": "recorded:topk_blk@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1572.3333333333333,
+     "measured_ms": {
+      "1": 37.65813333333333
+     },
+     "predicted_ms": {
+      "1": 39.04118032742178
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": null,
+     "margin_measured": null,
+     "regret": null
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 4,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 1008.0,
+     "measured_ms": {
+      "1": 12.69072,
+      "2": 17.187664825435597
+     },
+     "predicted_ms": {
+      "1": 11.897527283215869,
+      "2": 16.471674685189793
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.3543490696694589,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 4,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1567.0,
+     "measured_ms": {
+      "1": 14.996053333333334,
+      "2": 19.57732875052774
+     },
+     "predicted_ms": {
+      "1": 14.258621113249736,
+      "2": 17.968694611697515
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.30549874125954957,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 8,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 1049.0,
+     "measured_ms": {
+      "1": 14.744799999999998,
+      "2": 18.367451273293113
+     },
+     "predicted_ms": {
+      "1": 15.35418730755228,
+      "2": 18.518960032814455
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.24569009232360672,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 8,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1619.0,
+     "measured_ms": {
+      "1": 17.470133333333333,
+      "2": 20.325455123266792
+     },
+     "predicted_ms": {
+      "1": 18.96066548461642,
+      "2": 20.805599228133023
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.16344018305146268,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 16,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 1101.3333333333333,
+     "measured_ms": {
+      "1": 22.982026666666666,
+      "2": 23.1339433965416
+     },
+     "predicted_ms": {
+      "1": 22.472431439764247,
+      "2": 22.743460099178627
+     },
+     "winner_measured": 1,
+     "winner_predicted": 1,
+     "agree": true,
+     "margin_measured": 0.006610240779820975,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 16,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1748.6666666666667,
+     "measured_ms": {
+      "1": 29.488293333333335,
+      "2": 26.3253161867826
+     },
+     "predicted_ms": {
+      "1": 29.29137681116411,
+      "2": 27.06692110225397
+     },
+     "winner_measured": 2,
+     "winner_predicted": 2,
+     "agree": true,
+     "margin_measured": 0.12014963558685765,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 32,
+     "overlap": "recorded:shared_blk~0.1@k0.015625_b64",
+     "precision": "bf16",
+     "union_pages": 1171.0,
+     "measured_ms": {
+      "1": 39.85557333333333,
+      "2": 33.628800197800246
+     },
+     "predicted_ms": {
+      "1": 37.36667930727336,
+      "2": 31.609503900457906
+     },
+     "winner_measured": 2,
+     "winner_predicted": 2,
+     "agree": true,
+     "margin_measured": 0.1851619177284951,
+     "regret": 0.0
+    },
+    {
+     "prefix_len": 260043,
+     "siblings": 32,
+     "overlap": "recorded:shared_blk~0.1@k0.03125_b64",
+     "precision": "bf16",
+     "union_pages": 1783.6666666666667,
+     "measured_ms": {
+      "1": 51.41938666666666,
+      "2": 40.66463192692126
+     },
+     "predicted_ms": {
+      "1": 48.975116142635414,
+      "2": 38.96967783217076
+     },
+     "winner_measured": 2,
+     "winner_predicted": 2,
+     "agree": true,
+     "margin_measured": 0.26447441499219426,
+     "regret": 0.0
+    }
+   ],
+   "skipped": {
+    "method": 0,
+    "gpu": 0,
+    "precision": 0,
+    "unfitted": 0
+   }
+  },
+  "seed_sweep": [
+   {
+    "seed": 0,
+    "held_out": [
+     [
+      65578,
+      4
+     ],
+     [
+      131115,
+      16
+     ],
+     [
+      260043,
+      32
+     ]
+    ],
+    "mape": 0.07781887147646835,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 2,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 1,
+    "held_out": [
+     [
+      65578,
+      8
+     ],
+     [
+      65578,
+      16
+     ],
+     [
+      260043,
+      8
+     ]
+    ],
+    "mape": 0.09315588905155359,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 2,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 2,
+    "held_out": [
+     [
+      65578,
+      4
+     ],
+     [
+      65578,
+      8
+     ],
+     [
+      260043,
+      16
+     ]
+    ],
+    "mape": 0.06051773371757494,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 2,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 3,
+    "held_out": [
+     [
+      65578,
+      32
+     ],
+     [
+      260043,
+      4
+     ],
+     [
+      260043,
+      8
+     ]
+    ],
+    "mape": 0.08232883709919654,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 4,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 4,
+    "held_out": [
+     [
+      65578,
+      8
+     ],
+     [
+      65578,
+      32
+     ],
+     [
+      131115,
+      4
+     ]
+    ],
+    "mape": 0.07552904656397319,
+    "crossover_agreement": null,
+    "n_crossover_cells": 0,
+    "decisive_agreement": null,
+    "regret": null
+   },
+   {
+    "seed": 5,
+    "held_out": [
+     [
+      131115,
+      4
+     ],
+     [
+      131115,
+      8
+     ],
+     [
+      260043,
+      8
+     ]
+    ],
+    "mape": 0.08755163413082394,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 2,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 6,
+    "held_out": [
+     [
+      65578,
+      8
+     ],
+     [
+      131115,
+      32
+     ],
+     [
+      260043,
+      8
+     ]
+    ],
+    "mape": 0.0739154828219846,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 2,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   },
+   {
+    "seed": 7,
+    "held_out": [
+     [
+      65578,
+      16
+     ],
+     [
+      131115,
+      8
+     ],
+     [
+      131115,
+      16
+     ]
+    ],
+    "mape": 0.08782738906512041,
+    "crossover_agreement": null,
+    "n_crossover_cells": 0,
+    "decisive_agreement": null,
+    "regret": null
+   },
+   {
+    "seed": 8,
+    "held_out": [
+     [
+      65578,
+      32
+     ],
+     [
+      131115,
+      8
+     ],
+     [
+      131115,
+      16
+     ]
+    ],
+    "mape": 0.08466143426298339,
+    "crossover_agreement": null,
+    "n_crossover_cells": 0,
+    "decisive_agreement": null,
+    "regret": null
+   },
+   {
+    "seed": 9,
+    "held_out": [
+     [
+      131115,
+      8
+     ],
+     [
+      131115,
+      32
+     ],
+     [
+      260043,
+      8
+     ]
+    ],
+    "mape": 0.08502037677764658,
+    "crossover_agreement": 1.0,
+    "n_crossover_cells": 2,
+    "decisive_agreement": 1.0,
+    "regret": {
+     "mean": 0.0,
+     "max": 0.0
+    }
+   }
+  ]
+ }
+}

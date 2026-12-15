@@ -1,0 +1,17 @@
+
+=== 2026-11-13T23:11:04-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 8 --steps 128 --topk 256 --block-size 64 --temperature 0.8 --chunk 2048 --seed 2 --prefix-tokens 8192 --tag best_of_n_n8_k0.03125_b64_p8192_s2_81531680 --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data
+[23:11:04 +1698s] workload best_of_n: shared prefix: 8251 tokens, 8 siblings, top-k 256 (3.1%), block 64
+prefill 1.2s
+[23:11:05 +1699s] KV prefix 0.22 GiB -> 1.763 GiB after repeat for 8 siblings (x8.0)
+step    0  distinct=2  jaccard tok=0.921 blk=0.943  union_factor=1.11 (of 8)  implied_o=0.984  mass@k=0.889  [0s]
+step   16  distinct=8  jaccard tok=0.336 blk=0.591  union_factor=1.68 (of 8)  implied_o=0.903  mass@k=0.830  [2s]
+step   32  distinct=8  jaccard tok=0.262 blk=0.546  union_factor=1.74 (of 8)  implied_o=0.895  mass@k=0.837  [3s]
+step   48  distinct=8  jaccard tok=0.271 blk=0.577  union_factor=1.64 (of 8)  implied_o=0.908  mass@k=0.808  [4s]
+step   64  distinct=8  jaccard tok=0.247 blk=0.540  union_factor=1.73 (of 8)  implied_o=0.896  mass@k=0.801  [6s]
+step   80  distinct=8  jaccard tok=0.279 blk=0.567  union_factor=1.68 (of 8)  implied_o=0.903  mass@k=0.796  [7s]
+step   96  distinct=8  jaccard tok=0.230 blk=0.552  union_factor=1.68 (of 8)  implied_o=0.903  mass@k=0.803  [9s]
+step  112  distinct=8  jaccard tok=0.254 blk=0.555  union_factor=1.69 (of 8)  implied_o=0.902  mass@k=0.794  [10s]
+step  127  distinct=8  jaccard tok=0.244 blk=0.556  union_factor=1.68 (of 8)  implied_o=0.903  mass@k=0.796  [12s]
+[23:11:17 +1711s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=1.21 kv_prefix_gib=0.22 kv_after_repeat_gib=1.763 kv_copy_factor=8.0 repeat_alloc_gib=1.541 decode_s=11.57 decode_ms_per_step=90.4 run_s=13.06 peak_alloc_gib=5.659 peak_reserved_gib=7.719 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data/overlap_best_of_n_n8_k0.03125_b64_p8192_s2_81531680.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_main/data/overlap_best_of_n_n8_k0.03125_b64_p8192_s2_81531680.png

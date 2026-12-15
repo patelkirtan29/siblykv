@@ -1,0 +1,9 @@
+{
+ "_meta": {"source": "results/sparse_decode/quant3_64k (Nexus job 8675389), Qwen2.5-7B-Instruct-1M, 64K, trained long-window indexer, topk_blk k=1/32 page 64, needle 32 siblings seed 0; drop vs BF16 0.969 in the same setting (1 question = 3.1 points)",
+           "fp8": "fp8 per-vector (one scale per 128-value head vector), layers 0, 1 and 27 kept in BF16 -> 9.08 effective bits",
+           "int4": "int4_kc (KIVI-style: keys per channel over 128 tokens, values per token over 32 channels), layers 0, 1 and 27 kept in BF16 -> 5.56 effective bits",
+           "note": "without keeping layers 0/1/27 in BF16 every arm scored 0.000 even with dense attention (key outliers of 70-420 in those layers; scripts/diag_kv_quant.py)"},
+ "bf16": {"needle_drop": 0.0},
+ "fp8":  {"needle_drop": 0.0, "needle": 0.969, "fidelity_top1_topk_blk": 0.962, "fidelity_top1_union_blk": 0.979},
+ "int4": {"needle_drop": 6.3, "needle": 0.906, "fidelity_top1_topk_blk": 0.935, "fidelity_top1_union_blk": 0.954}
+}

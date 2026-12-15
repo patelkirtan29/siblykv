@@ -1,0 +1,16 @@
+
+=== 2026-11-18T16:41:53-05:00  (in-process) /tmp/sibyl_24126997_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model meta-llama/Llama-3.1-8B-Instruct --workload many_questions --siblings 8 --steps 8 --topk 512 --block-size 64 --temperature 0.8 --chunk 1024 --seed 0 --prefix-tokens 16384 --tag many_questions_n8_k0.03125_b64_p16384_s0_pride_and_prejudice_0388f4b8 --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama_smoke/data --doc data/docs/pride_and_prejudice.txt --questions-file data/questions/general.txt --sibling-batch 4 --save-selections
+[16:41:53 +164s] workload many_questions: shared prefix: 16421 tokens, 8 siblings in batches of 4, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [15, 18, 25, 27, 19, 23, 17, 16]
+prefill 5.9s
+[16:41:59 +170s] KV prefix 2.005 GiB -> 8.018 GiB after repeat for 4 siblings (x4.0)
+[16:42:00 +170s] siblings 0-3: step    0 [0s]
+[16:42:01 +171s] siblings 0-3: step    7 [1s]
+[16:42:01 +171s] siblings 4-7: step    0 [0s]
+[16:42:02 +172s] siblings 4-7: step    7 [1s]
+step    0  distinct=3  jaccard tok=0.547 blk=0.736  union_factor=1.40 (of 8; 1.41 w/o edges)  implied_o=0.942  mass@k=0.914
+step    7  distinct=8  jaccard tok=0.316 blk=0.608  union_factor=1.63 (of 8; 1.65 w/o edges)  implied_o=0.910  mass@k=0.900
+[16:42:02 +173s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=14.965 prefill_s=5.89 kv_prefix_gib=2.005 sibling_batch=4 kv_after_repeat_gib=8.018 kv_copy_factor=4.0 repeat_alloc_gib=8.018 decode_s=2.86 decode_ms_per_step=357.9 run_s=9.68 peak_alloc_gib=26.543 peak_reserved_gib=38.277 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama_smoke/data/overlap_many_questions_n8_k0.03125_b64_p16384_s0_pride_and_prejudice_0388f4b8_selections.pt
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama_smoke/data/overlap_many_questions_n8_k0.03125_b64_p16384_s0_pride_and_prejudice_0388f4b8.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_llama_smoke/data/overlap_many_questions_n8_k0.03125_b64_p16384_s0_pride_and_prejudice_0388f4b8.png

@@ -1,0 +1,21 @@
+
+=== 2026-11-18T17:09:17-05:00  (in-process) /tmp/sibyl_24127176_0/venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 4 --steps 128 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 2 --prefix-tokens 16384 --tag many_questions_n4_k0.03125_b64_p16384_s2_federalist_papers_ef7f6507 --outdir /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_docs/data --doc data/docs/federalist_papers.txt --questions-file data/questions/general.txt
+[17:09:18 +1496s] workload many_questions: shared prefix: 16415 tokens, 4 siblings, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [18, 16, 16, 21]
+prefill 1.8s
+[17:09:19 +1498s] KV prefix 0.438 GiB -> 1.753 GiB after repeat for 4 siblings (x4.0)
+[17:09:20 +1498s] siblings 0-3: step    0 [0s]
+[17:09:23 +1501s] siblings 0-3: step   64 [3s]
+[17:09:26 +1504s] siblings 0-3: step  127 [6s]
+step    0  distinct=4  jaccard tok=0.483 blk=0.661  union_factor=1.41 (of 4; 1.41 w/o edges)  implied_o=0.865  mass@k=0.897
+step   16  distinct=4  jaccard tok=0.333 blk=0.588  union_factor=1.50 (of 4; 1.51 w/o edges)  implied_o=0.832  mass@k=0.869
+step   32  distinct=4  jaccard tok=0.206 blk=0.496  union_factor=1.65 (of 4; 1.66 w/o edges)  implied_o=0.784  mass@k=0.812
+step   48  distinct=4  jaccard tok=0.238 blk=0.523  union_factor=1.60 (of 4; 1.61 w/o edges)  implied_o=0.801  mass@k=0.785
+step   64  distinct=4  jaccard tok=0.206 blk=0.498  union_factor=1.63 (of 4; 1.64 w/o edges)  implied_o=0.789  mass@k=0.808
+step   80  distinct=4  jaccard tok=0.191 blk=0.483  union_factor=1.67 (of 4; 1.68 w/o edges)  implied_o=0.776  mass@k=0.798
+step   96  distinct=4  jaccard tok=0.202 blk=0.480  union_factor=1.68 (of 4; 1.69 w/o edges)  implied_o=0.774  mass@k=0.782
+step  112  distinct=4  jaccard tok=0.179 blk=0.446  union_factor=1.77 (of 4; 1.79 w/o edges)  implied_o=0.743  mass@k=0.806
+step  127  distinct=4  jaccard tok=0.223 blk=0.493  union_factor=1.68 (of 4; 1.69 w/o edges)  implied_o=0.775  mass@k=0.837
+[17:09:31 +1510s] perf gpu=NVIDIA A100-SXM4-40GB model_gib=2.884 prefill_s=1.81 kv_prefix_gib=0.438 sibling_batch=4 kv_after_repeat_gib=1.753 kv_copy_factor=4.0 repeat_alloc_gib=1.313 decode_s=6.35 decode_ms_per_step=49.6 run_s=13.9 peak_alloc_gib=7.837 peak_reserved_gib=17.48 total_gib=39.49
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_docs/data/overlap_many_questions_n4_k0.03125_b64_p16384_s2_federalist_papers_ef7f6507.csv
+wrote /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/results/sweeps/overlap_docs/data/overlap_many_questions_n4_k0.03125_b64_p16384_s2_federalist_papers_ef7f6507.png

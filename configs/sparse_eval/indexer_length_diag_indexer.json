@@ -1,0 +1,60 @@
+{
+ "base": {
+  "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+  "doc": "data/docs/pride_and_prejudice.txt",
+  "topk_ratios": [
+   0.03125,
+   0.015625
+  ],
+  "block_sizes": [
+   64,
+   16
+  ],
+  "needle_style": "hard",
+  "answer_tokens": 24,
+  "outdir": "results/sparse_decode/indexer_length_diag",
+  "selector": "indexer",
+  "indexer_ckpt": "~/sibylkv-ckpt/indexer_Qwen2.5-7B-Instruct-1M.pt"
+ },
+ "runs": [
+  {
+   "task": "needle",
+   "siblings": 32,
+   "seed": 0,
+   "prefix_tokens": 8192
+  },
+  {
+   "task": "fidelity",
+   "siblings": 8,
+   "steps": 64,
+   "seed": 0,
+   "prefix_tokens": 8192
+  },
+  {
+   "task": "needle",
+   "siblings": 32,
+   "seed": 0,
+   "prefix_tokens": 16384
+  },
+  {
+   "task": "fidelity",
+   "siblings": 8,
+   "steps": 64,
+   "seed": 0,
+   "prefix_tokens": 16384
+  },
+  {
+   "task": "needle",
+   "siblings": 32,
+   "seed": 0,
+   "prefix_tokens": 32768
+  },
+  {
+   "task": "fidelity",
+   "siblings": 8,
+   "steps": 64,
+   "seed": 0,
+   "prefix_tokens": 32768
+  }
+ ]
+}

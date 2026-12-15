@@ -1,0 +1,48 @@
+
+=== 2026-11-11T02:54:17-05:00  /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 2 --steps 8 --topk 128 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 4096 --tag best_of_n_n2_k0.03125_b64_p4096_s0_a59d629f --outdir results/sweeps/overlap_smoke/data
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/transformers/modeling_utils.py", line 673, in _get_resolved_checkpoint_files
+    resolved_archive_file = cached_file(pretrained_model_name_or_path, filename, **cached_file_kwargs)
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/transformers/utils/hub.py", line 370, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/transformers/utils/hub.py", line 634, in cached_files
+    raise e
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/transformers/utils/hub.py", line 537, in cached_files
+    hf_hub_download(
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1285, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 2017, in _download_to_tmp_and_move
+    xet_get(
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 589, in xet_get
+    with session.new_file_download_group(
+RuntimeError: Task error: File reconstruction error: CAS Client Error: Request middleware error: error sending request for url (https://cas-server.xethub.hf.co/v2/reconstructions/46ea4ba5786759efecf127c64dee654df39a3f02fdeaafc67734a06574619467)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py", line 225, in <module>
+    main()
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py", line 83, in main
+    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16,
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 411, in from_pretrained
+    return model_class.from_pretrained(
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4251, in from_pretrained
+    checkpoint_files, sharded_metadata = _get_resolved_checkpoint_files(
+  File "/scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/lib/python3.10/site-packages/transformers/modeling_utils.py", line 753, in _get_resolved_checkpoint_files
+    raise OSError(
+OSError: Can't load the model for 'Qwen/Qwen2.5-1.5B-Instruct'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'Qwen/Qwen2.5-1.5B-Instruct' is the correct path to a directory containing a file named pytorch_model.bin.
+
+=== 2026-11-11T17:02:55-05:00  /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/.venv/bin/python /scratch/zt1/project/cmsc828/user/vpuranam/sibylkv-project/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload best_of_n --siblings 2 --steps 8 --topk 128 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 4096 --tag best_of_n_n2_k0.03125_b64_p4096_s0_a59d629f --outdir results/sweeps/overlap_smoke/data
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   3%|▎         | 9/338 [00:00<00:09, 33.80it/s]Loading weights:   4%|▍         | 13/338 [00:02<01:20,  4.04it/s]Loading weights:   4%|▍         | 15/338 [00:06<03:05,  1.74it/s]Loading weights:   5%|▍         | 16/338 [00:06<02:45,  1.94it/s]Loading weights:   9%|▊         | 29/338 [00:06<00:48,  6.41it/s]Loading weights:  10%|▉         | 33/338 [00:06<00:38,  7.97it/s]Loading weights:  11%|█         | 37/338 [00:09<01:33,  3.22it/s]Loading weights:  12%|█▏        | 40/338 [00:10<01:33,  3.20it/s]Loading weights:  12%|█▏        | 42/338 [00:12<01:48,  2.73it/s]Loading weights:  13%|█▎        | 44/338 [00:12<01:33,  3.14it/s]Loading weights:  14%|█▎        | 46/338 [00:14<02:10,  2.25it/s]Loading weights:  19%|█▊        | 63/338 [00:15<00:50,  5.46it/s]Loading weights:  19%|█▉        | 64/338 [00:17<01:23,  3.29it/s]Loading weights:  19%|█▉        | 65/338 [00:18<01:38,  2.78it/s]Loading weights:  26%|██▌       | 88/338 [00:19<00:27,  9.03it/s]Loading weights:  28%|██▊       | 96/338 [00:19<00:22, 10.93it/s]Loading weights:  29%|██▉       | 99/338 [00:19<00:20, 11.50it/s]Loading weights:  33%|███▎      | 110/338 [00:22<00:33,  6.91it/s]Loading weights:  35%|███▌      | 119/338 [00:23<00:34,  6.38it/s]Loading weights:  36%|███▌      | 121/338 [00:24<00:33,  6.48it/s]Loading weights:  39%|███▉      | 132/338 [00:24<00:20, 10.16it/s]Loading weights:  41%|████      | 137/338 [00:24<00:16, 12.20it/s]Loading weights:  42%|████▏     | 141/338 [00:24<00:14, 13.22it/s]Loading weights:  43%|████▎     | 144/338 [00:24<00:13, 14.29it/s]Loading weights:  46%|████▌     | 155/338 [00:24<00:07, 24.18it/s]Loading weights:  47%|████▋     | 160/338 [00:26<00:15, 11.48it/s]Loading weights:  49%|████▊     | 164/338 [00:26<00:13, 12.75it/s]Loading weights:  50%|████▉     | 168/338 [00:26<00:15, 11.16it/s]Loading weights:  51%|█████     | 171/338 [00:27<00:14, 11.33it/s]Loading weights:  55%|█████▌    | 186/338 [00:27<00:06, 23.59it/s]Loading weights:  57%|█████▋    | 191/338 [00:27<00:06, 24.06it/s]Loading weights:  58%|█████▊    | 195/338 [00:27<00:05, 25.41it/s]Loading weights:  59%|█████▉    | 200/338 [00:27<00:06, 22.64it/s]Loading weights:  60%|██████    | 204/338 [00:27<00:05, 23.43it/s]Loading weights:  63%|██████▎   | 214/338 [00:28<00:03, 32.76it/s]Loading weights:  65%|██████▌   | 221/338 [00:28<00:03, 32.66it/s]Loading weights:  67%|██████▋   | 226/338 [00:28<00:03, 32.68it/s]Loading weights:  69%|██████▉   | 233/338 [00:28<00:03, 32.15it/s]Loading weights:  70%|███████   | 238/338 [00:28<00:03, 27.11it/s]Loading weights:  74%|███████▍  | 250/338 [00:29<00:02, 35.41it/s]Loading weights:  75%|███████▌  | 254/338 [00:29<00:02, 35.33it/s]Loading weights:  76%|███████▋  | 258/338 [00:29<00:02, 36.12it/s]Loading weights:  78%|███████▊  | 265/338 [00:29<00:01, 42.42it/s]Loading weights:  80%|███████▉  | 270/338 [00:29<00:01, 41.57it/s]Loading weights:  81%|████████▏ | 275/338 [00:29<00:01, 39.04it/s]Loading weights:  83%|████████▎ | 280/338 [00:29<00:01, 41.11it/s]Loading weights:  85%|████████▍ | 286/338 [00:30<00:01, 43.51it/s]Loading weights:  87%|████████▋ | 295/338 [00:31<00:04, 10.75it/s]Loading weights:  88%|████████▊ | 299/338 [00:31<00:03, 11.88it/s]Loading weights:  90%|████████▉ | 303/338 [00:32<00:02, 12.69it/s]Loading weights:  91%|█████████ | 307/338 [00:32<00:02, 13.63it/s]Loading weights:  93%|█████████▎| 316/338 [00:32<00:01, 19.52it/s]Loading weights:  95%|█████████▌| 322/338 [00:32<00:00, 20.56it/s]Loading weights: 100%|██████████| 338/338 [00:32<00:00, 10.27it/s]
+workload best_of_n: shared prefix: 4154 tokens, 2 siblings, top-k 128 (3.1%), block 64
+prefill 11.5s
+step    0  distinct=1  jaccard tok=1.000 blk=1.000  union_factor=1.00 (of 2)  implied_o=1.000  mass@k=0.888  [1s]
+step    7  distinct=2  jaccard tok=0.331 blk=0.558  union_factor=1.29 (of 2)  implied_o=0.712  mass@k=0.856  [1s]
+wrote results/sweeps/overlap_smoke/data/overlap_best_of_n_n2_k0.03125_b64_p4096_s0_a59d629f.csv

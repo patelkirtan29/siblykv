@@ -1,0 +1,11 @@
+
+=== 2026-11-16T14:10:41-05:00  (in-process) /fs/classhomes/vpuranam/.venvs/sibylkv/bin/python /fs/classhomes/vpuranam/sibylkv/scripts/measure_overlap.py --model Qwen/Qwen2.5-1.5B-Instruct --workload many_questions --siblings 16 --steps 8 --topk 512 --block-size 64 --temperature 0.8 --chunk 2048 --seed 0 --prefix-tokens 16384 --tag many_questions_n16_k0.03125_b64_p16384_s0_origin_of_species_c540556c --outdir /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs_smoke_umiacs/data --doc data/docs/origin_of_species.txt --questions-file data/questions/general.txt
+[14:10:42 +184s] workload many_questions: shared prefix: 16415 tokens, 16 siblings, top-k 512 (3.1%), block 64
+per-sibling suffix tokens: [15, 18, 25, 27, 19, 23, 17, 16, 21, 16, 17, 21, 18, 18, 20, 18]
+prefill 3.6s
+[14:10:45 +188s] KV prefix 0.438 GiB -> 7.013 GiB after repeat for 16 siblings (x16.0)
+step    0  distinct=8  jaccard tok=0.451 blk=0.677  union_factor=1.68 (of 16; 1.69 w/o edges)  implied_o=0.955  mass@k=0.858  [0s]
+step    7  distinct=16  jaccard tok=0.306 blk=0.589  union_factor=1.85 (of 16; 1.87 w/o edges)  implied_o=0.943  mass@k=0.829  [2s]
+[14:10:48 +191s] perf gpu=NVIDIA RTX A5000 model_gib=2.876 prefill_s=3.65 kv_prefix_gib=0.438 kv_after_repeat_gib=7.013 kv_copy_factor=16.0 repeat_alloc_gib=6.573 decode_s=2.39 decode_ms_per_step=298.8 run_s=7.71 peak_alloc_gib=12.231 peak_reserved_gib=17.469 total_gib=23.55
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs_smoke_umiacs/data/overlap_many_questions_n16_k0.03125_b64_p16384_s0_origin_of_species_c540556c.csv
+wrote /fs/classhomes/vpuranam/sibylkv/results/sweeps/overlap_docs_smoke_umiacs/data/overlap_many_questions_n16_k0.03125_b64_p16384_s0_origin_of_species_c540556c.png
